@@ -6,6 +6,7 @@
 
 - `index.html` —— 页面本体（HTML + 内联 CSS/JS，由 `_app.js` + `_body.html` + `_style.css` 经 `tools/webgen/_sync_inline.py` 重建）。
 - `payload.js` —— **schema 11 / v1.8.0** 载荷（deflate-raw + base64；由 `tools/webgen/_emit_payload.py` 从 `已过实拍/*/*.json` 生成）。
+- `native_serial.js` —— 安卓 USB 串口桥接脚本，桌面浏览器检测不到 `window.NativeUsb` 时直接跳过；随网页一起发布，避免运行时 404。
 
 `_app.js`、`_body.html`、`_style.css`、本 README 是源分片/说明；GitHub Pages 工作流只发布运行期文件。
 

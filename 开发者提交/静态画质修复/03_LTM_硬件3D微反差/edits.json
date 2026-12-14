@@ -1,0 +1,82 @@
+{
+  "name": "still_fix_03_LTM_硬件_3D_微反差",
+  "target_model": "DC-S9",
+  "target_fw": "0210",
+  "feature_id": "03",
+  "feature_title": "LTM 硬件 3D 微反差",
+  "source_pack": "still_master_leica_v2_1",
+  "description": "LTM_YSBPOF_1..5 → 0x140（320=1.25x），LTM_YSBNOF_1..5 → 0x110（272=1.06x，修复原厂砍半 0.5x）。",
+  "post_action": "拔掉 USB 线切换一次照片风格重载 R2Y/LTM，即享 100% 对称无分块超精细 Q97 JPG + 真 14-bit RAW",
+  "edits": [
+    {
+      "va": "0x11D3AB6E4",
+      "kind": "arm64",
+      "expected": "0xD2800002",
+      "patched": "0xD2802802",
+      "note": "LTM_YSBPOF_1: mov x2,#0x140 (320=1.25x)"
+    },
+    {
+      "va": "0x11D3AB6E8",
+      "kind": "arm64",
+      "expected": "0x79400023",
+      "patched": "0xF2A02802",
+      "note": "LTM_YSBPOF_2: movk x2,#0x140,lsl #16"
+    },
+    {
+      "va": "0x11D3AB6EC",
+      "kind": "arm64",
+      "expected": "0xB3402062",
+      "patched": "0xF2C02802",
+      "note": "LTM_YSBPOF_3: movk x2,#0x140,lsl #32"
+    },
+    {
+      "va": "0x11D3AB6F0",
+      "kind": "arm64",
+      "expected": "0x79400423",
+      "patched": "0xF2E02802",
+      "note": "LTM_YSBPOF_4: movk x2,#0x140,lsl #48"
+    },
+    {
+      "va": "0x11D3AB6F4",
+      "kind": "arm64",
+      "expected": "0xB3702062",
+      "patched": "0x14000005",
+      "note": "LTM_YSBPOF_5: b 0x11d3ab708 (直接写入YSBPOF0/1=0x01400140，常驻P06不怕开关机)"
+    },
+    {
+      "va": "0x11D3AB7E4",
+      "kind": "arm64",
+      "expected": "0xD2800002",
+      "patched": "0xD2802202",
+      "note": "LTM_YSBNOF_1: mov x2,#0x110 (272=1.06x 修复原厂砍半0.5x)"
+    },
+    {
+      "va": "0x11D3AB7E8",
+      "kind": "arm64",
+      "expected": "0x79400023",
+      "patched": "0xF2A02202",
+      "note": "LTM_YSBNOF_2: movk x2,#0x110,lsl #16"
+    },
+    {
+      "va": "0x11D3AB7EC",
+      "kind": "arm64",
+      "expected": "0xB3402062",
+      "patched": "0xF2C02202",
+      "note": "LTM_YSBNOF_3: movk x2,#0x110,lsl #32"
+    },
+    {
+      "va": "0x11D3AB7F0",
+      "kind": "arm64",
+      "expected": "0x79400423",
+      "patched": "0xF2E02202",
+      "note": "LTM_YSBNOF_4: movk x2,#0x110,lsl #48"
+    },
+    {
+      "va": "0x11D3AB7F4",
+      "kind": "arm64",
+      "expected": "0xB3702062",
+      "patched": "0x14000005",
+      "note": "LTM_YSBNOF_5: b 0x11d3ab808 (直接写入YSBNOF0/1=0x01100110，常驻P06不怕开关机)"
+    }
+  ]
+}

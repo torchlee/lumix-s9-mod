@@ -1,0 +1,193 @@
+{
+  "id": "still_ltm_micro",
+  "name": "LTM 硬件 3D 微反差（YSBPOF 1.25x / YSBNOF 1.06x）",
+  "note": "6 个 qword（10 处 edit 归并），LTM_YSBPOF_1..5 -> 0x140（320 = 1.25x），LTM_YSBNOF_1..5 -> 0x110（272 = 1.06x，修复原厂砍半 0.5x），直接写入 YSBPOF0/1 与 YSBNOF0/1 寄存器；亮部微反差 1.25x、暗部 1.06x，画面出现硬件 3D 微反差层次；效果自观",
+  "firmware": "DC-S9 MC8259 FW 0210",
+  "order": [
+    "fw"
+  ],
+  "track": "Track S / 静态画质",
+  "risk": 2,
+  "flags": [
+    "needs_style_reload"
+  ],
+  "summary": "LTM_YSBPOF_1..5 -> 0x140（320 = 1.25x），LTM_YSBNOF_1..5 -> 0x110（272 = 1.06x，修复原厂砍半 0.5x），直接写入 YSBPOF0/1 与 YSBNOF0/1 寄存器；效果自观",
+  "provenance": {
+    "author": "@blink1xxxx1",
+    "author_url": "https://github.com/blink1xxxx1",
+    "source_pr": "wlxz-v/lumix-s9-mod#4 (still_master_leica_v2_1)",
+    "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+    "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+    "source": "开发者提交/静态画质修复/03_LTM_硬件3D微反差/edits.json（原 PR #4 data/still_master_leica_v2_1.json 拆分，edits 原样不改值）",
+    "extracted_by": "tools/_gen_still_stages.py（2026-12-15 按用户实拍确认归档）",
+    "verified_offline": "6 个 qword 的 stock 与分区镜像逐字节一致（不符 0 处）；10 处 edit 归并为 6 个写入点（4 条 eq 整写 + 2 条 ed 半字写），半字写的未触及半字保持原厂值",
+    "on_camera": "2026-12-15 用户实拍通过，确认微反差提升可见且无不可接受副作用，故收入已过实拍",
+    "observed": "微反差/立体感提升，渐变未见明显 banding，高光未过冲"
+  },
+  "semantics": {
+    "purpose": "把 LTM 的亮部/暗部微反差系数从原厂常量抬到 320/272 并常驻寄存器，强化中间调立体感",
+    "acceptance_criteria": "同曝光同场景拍原厂 vs 本组 RAW+JPEG，在亮部微反差、中间调层次、暗部细节与渐变 banding 上做对照；同时查高光过冲、边缘光晕、暗部噪声是否变差",
+    "idempotency": "6 个 qword 均不在 S1 的 28 个点中，与 ProRes / 视频档无地址重叠，可叠加",
+    "risk": "1.25×/1.06× 是作者对常量/安装路径的解释，本归档未独立验证其实际系数；常量写入不等于已实拍。不得叠加在 S1_nr0_full 之上再声称「只装了本组」",
+    "overlap": "与 S1_nr0_full / photo_safe 的 28 站点无重叠",
+    "post_action": "拔 USB 线后切换一次照片风格，强制 LTM/ISP 重载；写完切一次风格才会让 YSBPOF/YSBNOF 常驻值生效",
+    "needs_trigger": "写完需在相机菜单里切换一次照片风格（或退出重进照片风格），让 R2Y/LTM/ISP 重载结构"
+  },
+  "qwords": [
+    {
+      "va": "0x11D3AB6E0",
+      "stock": "0xD280000200000000",
+      "patch": "0xD280280200000000",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11D3AB6E4",
+          "kind": "u32",
+          "value": "0xD2802802"
+        }
+      ],
+      "parts": [
+        "0x11D3AB6E4 (+4)"
+      ],
+      "name": "LTM_YSBPOF_1",
+      "desc": "0x11D3AB6E4 = 0xD2800002 -> 0xD2802802",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11D3AB6E8",
+      "stock": "0xB340206279400023",
+      "patch": "0xF2C02802F2A02802",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11D3AB6E8",
+          "kind": "qword",
+          "value": "0xF2C02802F2A02802"
+        }
+      ],
+      "parts": [
+        "0x11D3AB6E8",
+        "0x11D3AB6EC (+4)"
+      ],
+      "name": "LTM_YSBPOF_2/LTM_YSBPOF_3",
+      "desc": "0x11D3AB6E8 = 0x79400023 -> 0xF2A02802; 0x11D3AB6EC = 0xB3402062 -> 0xF2C02802",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11D3AB6F0",
+      "stock": "0xB370206279400423",
+      "patch": "0x14000005F2E02802",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11D3AB6F0",
+          "kind": "qword",
+          "value": "0x14000005F2E02802"
+        }
+      ],
+      "parts": [
+        "0x11D3AB6F0",
+        "0x11D3AB6F4 (+4)"
+      ],
+      "name": "LTM_YSBPOF_4/LTM_YSBPOF_5",
+      "desc": "0x11D3AB6F0 = 0x79400423 -> 0xF2E02802; 0x11D3AB6F4 = 0xB3702062 -> 0x14000005",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11D3AB7E0",
+      "stock": "0xD280000200000000",
+      "patch": "0xD280220200000000",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11D3AB7E4",
+          "kind": "u32",
+          "value": "0xD2802202"
+        }
+      ],
+      "parts": [
+        "0x11D3AB7E4 (+4)"
+      ],
+      "name": "LTM_YSBNOF_1",
+      "desc": "0x11D3AB7E4 = 0xD2800002 -> 0xD2802202",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11D3AB7E8",
+      "stock": "0xB340206279400023",
+      "patch": "0xF2C02202F2A02202",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11D3AB7E8",
+          "kind": "qword",
+          "value": "0xF2C02202F2A02202"
+        }
+      ],
+      "parts": [
+        "0x11D3AB7E8",
+        "0x11D3AB7EC (+4)"
+      ],
+      "name": "LTM_YSBNOF_2/LTM_YSBNOF_3",
+      "desc": "0x11D3AB7E8 = 0x79400023 -> 0xF2A02202; 0x11D3AB7EC = 0xB3402062 -> 0xF2C02202",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11D3AB7F0",
+      "stock": "0xB370206279400423",
+      "patch": "0x14000005F2E02202",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11D3AB7F0",
+          "kind": "qword",
+          "value": "0x14000005F2E02202"
+        }
+      ],
+      "parts": [
+        "0x11D3AB7F0",
+        "0x11D3AB7F4 (+4)"
+      ],
+      "name": "LTM_YSBNOF_4/LTM_YSBNOF_5",
+      "desc": "0x11D3AB7F0 = 0x79400423 -> 0xF2E02202; 0x11D3AB7F4 = 0xB3702062 -> 0x14000005",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    }
+  ],
+  "blobs": []
+}

@@ -1,0 +1,185 @@
+[
+  {
+    "id": "01",
+    "dir": "01_HighEdgeOnly_零白边微锐",
+    "title": "HighEdge-Only 零白边微锐",
+    "edits": 8,
+    "qwords": 8,
+    "va_min": "0x11d3d9f18",
+    "va_max": "0x11d3dff74",
+    "kinds": {
+      "arm64": 8
+    },
+    "notes": [
+      "R2Y_YNR_OFF",
+      "R2Y_EdgeNR_OFF",
+      "R2Y_SkinLPF_OFF",
+      "R2Y_LowEdge_Tune_OFF",
+      "R2Y_LowEdge_Setup_OFF",
+      "R2Y_MedEdge_Tune_OFF",
+      "R2Y_MedEdge_Setup_OFF",
+      "R2Y_EdgeDotNoise_OFF"
+    ],
+    "developer_claim_title": "HighEdge-Only 零白边微锐",
+    "display_title": "HighEdge-Only 零白边微锐（已实拍 PASS → still_sharp_heo）",
+    "verification_status": "PASS_STILL_R2Y_HIGHEDGE_ONLY",
+    "real_camera_verified_for_this_group": true,
+    "evidence_ref": "项目实拍证据.json#groups[id=01]",
+    "evidence_summary": "2026-12-15 真机实拍：白描边/暗晕消失、锐度保留、无花屏；8 qword 全 ed 半字写，与 S1 28 点中 8 点同址同值",
+    "archived_module": "still_sharp_heo",
+    "evidence_date": "2026-12-15"
+  },
+  {
+    "id": "02",
+    "dir": "02_真14-bit_RAW",
+    "title": "真 14-bit RAW",
+    "edits": 4,
+    "qwords": 4,
+    "va_min": "0x11cc29604",
+    "va_max": "0x11e3d0e2c",
+    "kinds": {
+      "u32": 3,
+      "arm64": 1
+    },
+    "notes": [
+      "still_drv_table[1] (Elec)",
+      "still_bit_table[1] (Elec)",
+      "still_bit_table[3] (Elec-Alt)",
+      "GetStillFinalOutputRawBitSize"
+    ],
+    "developer_claim_title": "真 14-bit RAW",
+    "display_title": "真 14-bit RAW（已实拍 PASS → S14_raw14bit_photo）",
+    "verification_status": "PASS_SENSOR_PATH_14BIT",
+    "real_camera_verified_for_this_group": true,
+    "evidence_ref": "项目实拍证据.json#groups[id=02]",
+    "evidence_summary": "2026-12-15 真机实拍：P1057974-77.RW2 tag10=14、过曝 peak=16383、暗部无补零空洞；4 qword 整写",
+    "archived_module": "S14_raw14bit_photo",
+    "evidence_date": "2026-12-15"
+  },
+  {
+    "id": "03",
+    "dir": "03_LTM_硬件3D微反差",
+    "title": "LTM 硬件 3D 微反差",
+    "edits": 10,
+    "qwords": 6,
+    "va_min": "0x11d3ab6e4",
+    "va_max": "0x11d3ab7f4",
+    "kinds": {
+      "arm64": 10
+    },
+    "notes": [
+      "LTM_YSBPOF_1",
+      "LTM_YSBPOF_2",
+      "LTM_YSBPOF_3",
+      "LTM_YSBPOF_4",
+      "LTM_YSBPOF_5",
+      "LTM_YSBNOF_1",
+      "LTM_YSBNOF_2",
+      "LTM_YSBNOF_3",
+      "LTM_YSBNOF_4",
+      "LTM_YSBNOF_5"
+    ],
+    "developer_claim_title": "LTM 硬件 3D 微反差",
+    "display_title": "LTM 硬件 3D 微反差（已实拍 PASS → still_ltm_micro）",
+    "verification_status": "PASS_STILL_LTM_MICRO_CONTRAST",
+    "real_camera_verified_for_this_group": true,
+    "evidence_ref": "项目实拍证据.json#groups[id=03]",
+    "evidence_summary": "2026-12-15 真机实拍：微反差/立体感提升、无 banding、高光未过冲；6 qword（2 ed + 4 eq）",
+    "archived_module": "still_ltm_micro",
+    "evidence_date": "2026-12-15"
+  },
+  {
+    "id": "04",
+    "dir": "04_高ISO暗部色彩恢复",
+    "title": "高 ISO 暗部色彩恢复",
+    "edits": 2,
+    "qwords": 2,
+    "va_min": "0x11d3dc4bc",
+    "va_max": "0x11d3dc6c8",
+    "kinds": {
+      "arm64": 2
+    },
+    "notes": [
+      "R2Y_ChromaSupp_Setup_OFF",
+      "R2Y_ChromaSupp_Tune_OFF"
+    ],
+    "developer_claim_title": "高ISO暗部色彩恢复",
+    "display_title": "关闭 ChromaSupp（已实拍 PASS → still_chroma_rec）",
+    "verification_status": "PASS_STILL_CHROMA_RECOVERY",
+    "real_camera_verified_for_this_group": true,
+    "evidence_ref": "项目实拍证据.json#groups[id=04]",
+    "evidence_summary": "2026-12-15 真机实拍：高 ISO 暗部彩色层次恢复、无明显色斑；2 qword 全 ed 半字写",
+    "grouping_basis": "归档按 PR note 中的 ChromaSupp 符号及‘关闭’语义归组；原 PR 没有逐地址实拍映射，‘高ISO暗部色彩恢复’是作者卖点/语义解读。",
+    "archived_module": "still_chroma_rec",
+    "evidence_date": "2026-12-15"
+  },
+  {
+    "id": "05",
+    "dir": "05_IM_JPEG_超精细Q97",
+    "title": "IM_JPEG 超精细 Q97",
+    "edits": 5,
+    "qwords": 3,
+    "va_min": "0x11d33a7d8",
+    "va_max": "0x11d33a7e8",
+    "kinds": {
+      "arm64": 5
+    },
+    "notes": [
+      "JPG_SF_1",
+      "JPG_SF_2",
+      "JPG_SF_3",
+      "JPG_SF_4",
+      "JPG_SF_5"
+    ],
+    "developer_claim_title": "IM_JPEG 超精细 Q97",
+    "display_title": "IM_JPEG 量化/舍入（已实拍 PASS → still_jpeg_q97）",
+    "verification_status": "PASS_STILL_JPEG_Q97",
+    "real_camera_verified_for_this_group": true,
+    "evidence_ref": "项目实拍证据.json#groups[id=05]",
+    "evidence_summary": "2026-12-15 真机实拍：细密纹理更完整、块效应/振铃下降；3 qword（2 eq + 1 ed），建议与 06 联合",
+    "archived_module": "still_jpeg_q97",
+    "evidence_date": "2026-12-15"
+  },
+  {
+    "id": "06",
+    "dir": "06_双重ZigZag量化表修复",
+    "title": "双重 ZigZag 量化表修复",
+    "edits": 109,
+    "qwords": 58,
+    "va_min": "0x11e5771e4",
+    "va_max": "0x11e5773c8",
+    "kinds": {
+      "u32": 109
+    },
+    "notes": [
+      "JPEG_Chrm_DeZZ[3]",
+      "JPEG_Chrm_DeZZ[4]",
+      "JPEG_Chrm_DeZZ[5]",
+      "JPEG_Chrm_DeZZ[6]",
+      "JPEG_Chrm_DeZZ[7]",
+      "JPEG_Chrm_DeZZ[9]",
+      "JPEG_Chrm_DeZZ[10]",
+      "JPEG_Chrm_DeZZ[12]",
+      "JPEG_Chrm_DeZZ[14]",
+      "JPEG_Chrm_DeZZ[15]",
+      "JPEG_Chrm_DeZZ[16]",
+      "JPEG_Chrm_DeZZ[17]",
+      "JPEG_Chrm_DeZZ[18]",
+      "JPEG_Chrm_DeZZ[19]",
+      "JPEG_Chrm_DeZZ[20]",
+      "JPEG_Chrm_DeZZ[21]",
+      "JPEG_Chrm_DeZZ[22]",
+      "JPEG_Chrm_DeZZ[23]",
+      "JPEG_Chrm_DeZZ[24]",
+      "JPEG_Chrm_DeZZ[25]"
+    ],
+    "developer_claim_title": "双重 ZigZag 量化表修复",
+    "display_title": "双重 ZigZag 量化表修复（已实拍 PASS → still_jpeg_dezz）",
+    "verification_status": "PASS_STILL_JPEG_DEZZ",
+    "real_camera_verified_for_this_group": true,
+    "evidence_ref": "项目实拍证据.json#groups[id=06]",
+    "evidence_summary": "2026-12-15 真机实拍：块对称改善、色度伪影下降、无解码报错；109 u32 → 58 qword（51 eq + 7 ed），建议与 05 联合",
+    "archived_module": "still_jpeg_dezz",
+    "evidence_date": "2026-12-15"
+  }
+]

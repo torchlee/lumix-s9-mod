@@ -33,7 +33,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * S9 Mod —— 把 dist_web/index.html 打进 assets 用 WebView 跑，另配一层原生
+ * S9 Mod —— 把 dist/web/index.html 打进 assets 用 WebView 跑，另配一层原生
  * USB CDC-ACM 桥，让页面在手机上不再依赖 Chrome 的 WebUSB（安卓 Chrome 的
  * WebUSB 需要 oauth 授权 + 每次插拔重新授权，实测不可用）。
  *

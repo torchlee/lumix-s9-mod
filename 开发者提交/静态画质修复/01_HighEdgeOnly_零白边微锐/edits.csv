@@ -1,0 +1,9 @@
+index,va,kind,expected,patched,note
+0,0x11D3D9F18,arm64,0xB92F0003,0xB92F001F,"R2Y_YNR_OFF: str w3,[x0,#0x2f00] -> str wzr,[x0,#0x2f00]"
+1,0x11D3DA060,arm64,0x39400023,0x52800003,"R2Y_EdgeNR_OFF: ldrb w3,[x1] -> mov w3,#0"
+2,0x11D3DFF74,arm64,0xB9330002,0xB933001F,"R2Y_SkinLPF_OFF: str w2,[x0,#0x3300] -> str wzr,[x0,#0x3300]"
+3,0x11D3DB680,arm64,0x39400025,0x52800005,"R2Y_LowEdge_Tune_OFF: ldrb w5,[x1] -> mov w5,#0"
+4,0x11D3DB2E8,arm64,0x33000122,0x121F7842,"R2Y_LowEdge_Setup_OFF: bfxil w2,w9,#0,#1 -> and w2,w2,#0xfffffffe"
+5,0x11D3DAE54,arm64,0x39400026,0x52800006,"R2Y_MedEdge_Tune_OFF: ldrb w6,[x1] -> mov w6,#0"
+6,0x11D3DAACC,arm64,0x33000222,0x121F7842,"R2Y_MedEdge_Setup_OFF: bfxil w2,w17,#0,#1 -> and w2,w2,#0xfffffffe"
+7,0x11D3DB9E8,arm64,0xB9310003,0xB931001F,"R2Y_EdgeDotNoise_OFF: str w3,[x0,#0x3100] -> str wzr,[x0,#0x3100]"

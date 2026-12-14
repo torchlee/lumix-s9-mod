@@ -36,7 +36,7 @@
 - stub 552B @RAM 0x11E5AA400（imgs k=305）：读 `A:\S9AUTO.TXT` → 解析 eq 行 → qword 写入（EEPROM 0x0F810000..0x0F9163FF 护栏）→ dsb + ic iallu 0x11C339188。与串口方案同一份 TXT，可直接复用 daily 包。
 - glue 124B @RAM 0x11E5AA900（imgs k=1585）：全自写，帧指针用 SP 相对（vendor 同款）。
 - imgs 2048B：k=0=0x00 终止符；k=1..1813 在 declared 内 → RAM 0x11E5AA2D0..0x11E5AA945。
-- `python mls9emmcd.py build` → dist_emmc/（install-2..5 重写镜像+FNV 链，install-1/6/7 用 vendor 原样）。
+- `python mls9emmcd.py build` → dist/emmc/（install-2..5 重写镜像+FNV 链，install-1/6/7 用 vendor 原样）。
 - `python mls9emmcd.py selftest` 4 段全 PASS：①stub 反汇编自检 ②unicorn 仿真 stub（读写/护栏/中止）③imgs 布局验证（k→RAM 映射 + FF 链存在）④FNV 链核对（TAB_A=prev TAB_B、AFTER 链式更新）。
 - 额外端到端仿真：glue→stub→record/回写/状态块全部符合预期（unicorn）。
 

@@ -1,104 +1,99 @@
 @echo off
-setlocal EnableDelayedExpansion
-chcp 65001 >nul
-cd /d "%~dp0\..\.."
-set PY=python -X utf8
-
-title DC-S9 / MC8259 - 直连注入(batch)
+chcp 65001 >nul 2>&1
+setlocal
+cd /d "%~dp0"
+set "PY=python -X utf8"
+if not defined S9LANG set "S9LANG=zh"
+title LUMIX DC-S9 Verified Module Activator
 
 :menu
 cls
-echo ==========================================================
-echo   DC-S9  FW 0210  直连注入 + 校验  ^(不经 SD 卡^)
-echo   ---- 不含 SD 激活 ----
-echo ==========================================================
+if "%S9LANG%"=="en" goto menu_en
+echo ============================================================
+echo   LUMIX DC-S9  FW 0210  ·  已过实拍模块激活器（批处理 / CLI）
+echo   功能激活 11 项  +  视频制式 14 项  ·  纯 RAM，断电复原
+echo ============================================================
 echo.
-echo   0. 查串口 / 相机身份
-echo.
-echo   1. 日常包        ProRes + All-Intra + 0 降噪  ^(316 条写，~48 秒^)
-echo   2. 仅菜单表      ProRes / All-Intra 菜单项    ^(282 条写，~43 秒^)
-echo   3. 仅降噪/锐化   0 降噪 + 0 锐化，28 站点     ^(28 条写，~4 秒^)
-echo   4. 仅门槛        ProRes / All-Intra 门槛+格式槽 ^(6 条写，~1 秒^)
-echo.
-echo   5. 单档模式      15 档之一 ^(3kog_2976 / cs4k_240 / ...^)
-echo   6. 状态核对      读全部站点，标 PATCHED / STOCK / OTHER
-echo   7. 还原全部      先 fw qword 逆序，再降噪站点
-echo.
-echo   S. 离线自检      selftest ^(不连相机^)
-echo   L. 列出包与档位
-echo   G. 说明文档
-echo.
+echo   1. 列出功能激活模块        ProRes 菜单 / 0%% NR / 静态画质 / 蓝牙闪光灯
+echo   2. 列出视频制式模块        3K Open Gate / HFR / CinemaScope / H.264 4:2:2
+echo   3. 查看并安装指定模块      先离线预演，确认后直连注入并回读校验
+echo   4. 查询相机 / 串口状态
+echo   5. 离线自检
+echo   L. Switch to ENGLISH
 echo   Q. 退出
 echo.
 set "ch="
 set /p ch=请选择: 
+goto dispatch
 
-if /i "%ch%"=="0" goto port
-if /i "%ch%"=="1" goto daily
-if /i "%ch%"=="2" goto menuonly
-if /i "%ch%"=="3" goto nr0
-if /i "%ch%"=="4" goto gates
-if /i "%ch%"=="5" goto onemode
-if /i "%ch%"=="6" goto status
-if /i "%ch%"=="7" goto restore
-if /i "%ch%"=="s" goto selftest
-if /i "%ch%"=="l" goto listall
-if /i "%ch%"=="g" goto docs
+:menu_en
+echo ============================================================
+echo   LUMIX DC-S9  FW 0210  ·  Verified Module Activator (batch / CLI)
+echo   11 feature activations  +  14 video formats  ·  RAM only, battery pull reverts
+echo ============================================================
+echo.
+echo   1. List feature activations   ProRes menu / 0%% NR / still IQ / Bluetooth flash
+echo   2. List video formats         3K Open Gate / HFR / CinemaScope / H.264 4:2:2
+echo   3. Plan and install a module  offline dry-run first, then inject + readback
+echo   4. Camera / serial port status
+echo   5. Offline self-test
+echo   L. 切换到中文
+echo   Q. Quit
+echo.
+set "ch="
+set /p ch=Select: 
+goto dispatch
+
+:dispatch
+if /i "%ch%"=="1" goto listfn
+if /i "%ch%"=="2" goto listvd
+if /i "%ch%"=="3" goto install
+if /i "%ch%"=="4" goto status
+if /i "%ch%"=="5" goto selftest
+if /i "%ch%"=="l" goto toggle
 if /i "%ch%"=="q" exit /b 0
 goto menu
 
-:port
+:toggle
+if "%S9LANG%"=="zh" (set "S9LANG=en") else (set "S9LANG=zh")
+goto menu
+
+:listfn
 cls
-%PY% tools\s9direct.py status
+if "%S9LANG%"=="en" (%PY% tools\archive_cli.py list --en) else (%PY% tools\archive_cli.py list)
 echo.
 pause
 goto menu
 
-:daily
+:listvd
 cls
-echo 日常包：ProRes + All-Intra + 0 降噪
-echo 写入期间相机会锁在 PC 连接态，属正常。
-echo.
-%PY% tools\s9direct.py install --pack daily
+if "%S9LANG%"=="en" (%PY% tools\archive_cli.py list --en) else (%PY% tools\archive_cli.py list)
 echo.
 pause
 goto menu
 
-:menuonly
+:install
 cls
-echo 仅菜单表：ProRes / All-Intra 菜单项
-echo.
-%PY% tools\s9direct.py install --pack menu
-echo.
-pause
-goto menu
-
-:nr0
-cls
-echo 仅降噪 / 锐化：28 站点全部归 0
-echo.
-%PY% tools\s9direct.py install --pack nr0
-echo.
-pause
-goto menu
-
-:gates
-cls
-echo 仅门槛：ProRes / All-Intra 门槛 + 格式槽
-echo.
-%PY% tools\s9direct.py install --pack gates
-echo.
-pause
-goto menu
-
-:onemode
-cls
-%PY% tools\s9direct.py list
-echo.
+if "%S9LANG%"=="en" (
+  echo Enter a module ID from the list. Example: S6_3kog_2880 or S14_raw14bit_photo
+) else (
+  echo 输入列表中的模块 ID，例如 S6_3kog_2880 或 S14_raw14bit_photo
+)
 set "mk="
-set /p mk=输入档位名（直接回车返回）:
+set /p mk=ID: 
 if "%mk%"=="" goto menu
-%PY% tools\s9direct.py mode %mk%
+cls
+if "%S9LANG%"=="en" (%PY% tools\archive_cli.py install "%mk%" --dry-run --en) else (%PY% tools\archive_cli.py install "%mk%" --dry-run)
+echo.
+if "%S9LANG%"=="en" (
+  set "ok="
+  set /p ok=Send these writes to the camera now? [y/N]: 
+) else (
+  set "ok="
+  set /p ok=确认现在直连相机并下发？[y/N]: 
+)
+if /i not "%ok%"=="y" goto menu
+if "%S9LANG%"=="en" (%PY% tools\archive_cli.py install "%mk%" --en) else (%PY% tools\archive_cli.py install "%mk%")
 echo.
 pause
 goto menu
@@ -110,31 +105,9 @@ echo.
 pause
 goto menu
 
-:restore
-cls
-echo 还原全部站点到原厂值。这会清掉 ProRes / All-Intra / 0 降噪。
-set "ok="
-set /p ok=确认？输入 y 继续:
-if /i not "%ok%"=="y" goto menu
-%PY% tools\s9direct.py restore --feature all
-echo.
-pause
-goto menu
-
 :selftest
 cls
 %PY% tools\s9direct.py selftest
 echo.
 pause
-goto menu
-
-:listall
-cls
-%PY% tools\s9direct.py list
-echo.
-pause
-goto menu
-
-:docs
-start "" docs\07_快速上手.md
 goto menu

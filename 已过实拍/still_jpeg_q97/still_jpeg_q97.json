@@ -1,0 +1,116 @@
+{
+  "id": "still_jpeg_q97",
+  "name": "IM_JPEG 超精细 Q97（量化表缩放 + 精确舍入）",
+  "note": "3 个 qword（5 处 edit 归并），JPG_SF_1..5 改 JPEG 量化表缩放：Luma [2..18]->[1..9]、Chrm [2..16]->[1..8]、最小步长 1 下限、舍入移位；机内 JPEG 实际走 Q96-97 超精细量化；效果自观",
+  "firmware": "DC-S9 MC8259 FW 0210",
+  "order": [
+    "fw"
+  ],
+  "track": "Track S / 静态画质",
+  "risk": 2,
+  "flags": [
+    "needs_style_reload"
+  ],
+  "summary": "JPG_SF_1..5 改 JPEG 量化表缩放：Luma [2..18]->[1..9]、Chrm [2..16]->[1..8]、最小步长 1 下限、舍入移位；效果自观",
+  "provenance": {
+    "author": "@blink1xxxx1",
+    "author_url": "https://github.com/blink1xxxx1",
+    "source_pr": "wlxz-v/lumix-s9-mod#4 (still_master_leica_v2_1)",
+    "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+    "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+    "source": "开发者提交/静态画质修复/05_IM_JPEG_超精细Q97/edits.json（原 PR #4 data/still_master_leica_v2_1.json 拆分，edits 原样不改值）",
+    "extracted_by": "tools/_gen_still_stages.py（2026-12-15 按用户实拍确认归档）",
+    "verified_offline": "3 个 qword 的 stock 与分区镜像逐字节一致（不符 0 处）；5 处 edit 归并为 3 个写入点（2 条 eq 整写 + 1 条 ed 半字写），半字写的未触及半字保持原厂值",
+    "on_camera": "2026-12-15 用户实拍通过，确认超精细 Q97 效果成立（配合 06 双重 ZigZag 修复效果完整），故收入已过实拍",
+    "observed": "细密纹理/低对比细节更完整，块效应与振铃下降；文件明显变大"
+  },
+  "semantics": {
+    "purpose": "把 IM_JPEG 编码器的量化表整体缩半并加精确四舍五入，压低高频量化误差",
+    "acceptance_criteria": "同场景同风格同曝光拍原厂 vs 本组原始 JPEG（同时留 RAW 对齐），解析实际 DQT 表与文件大小确认量化改动在场，100% 以上放大对比细密纹理、低对比细节、块效应、振铃、色边、噪声。仅文件变大不能独立证明画质提升",
+    "idempotency": "3 个 qword 均不在 S1 的 28 个点中；与 06 双重 ZigZag 组地址不重叠，强烈建议与 still_jpeg_dezz 一起装",
+    "risk": "「除 2」「Luma [2..18]->[1..9]」「真 Q96-97」是作者声明；写入成功、文件变大或 DQT 变化都不能独立证明主观画质提升。单独装本组而不装 06 时，双重 ZigZag 错位仍在，效果不完整",
+    "overlap": "与 S1_nr0_full / photo_safe 无重叠",
+    "post_action": "拔 USB 线后切换一次照片风格；建议与 still_jpeg_dezz 联合，否则 ZigZag 错位未修复会掩盖 Q97 收益",
+    "needs_trigger": "写完需在相机菜单里切换一次照片风格（或退出重进照片风格），让 R2Y/LTM/ISP 重载结构"
+  },
+  "qwords": [
+    {
+      "va": "0x11D33A7D8",
+      "stock": "0x52800021510004A4",
+      "patch": "0x510004A4110004A5",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11D33A7D8",
+          "kind": "qword",
+          "value": "0x510004A4110004A5"
+        }
+      ],
+      "parts": [
+        "0x11D33A7D8",
+        "0x11D33A7DC (+4)"
+      ],
+      "name": "JPG_SF_1/JPG_SF_2",
+      "desc": "0x11D33A7D8 = 0x510004A4 -> 0x110004A5; 0x11D33A7DC = 0x52800021 -> 0x510004A4",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11D33A7E0",
+      "stock": "0x710000BF1AC42024",
+      "patch": "0x1AC4202452800021",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11D33A7E0",
+          "kind": "qword",
+          "value": "0x1AC4202452800021"
+        }
+      ],
+      "parts": [
+        "0x11D33A7E0",
+        "0x11D33A7E4 (+4)"
+      ],
+      "name": "JPG_SF_3/JPG_SF_4",
+      "desc": "0x11D33A7E0 = 0x1AC42024 -> 0x52800021; 0x11D33A7E4 = 0x710000BF -> 0x1AC42024",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11D33A7E8",
+      "stock": "0x000000001A9F1084",
+      "patch": "0x00000000D503201F",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11D33A7E8",
+          "kind": "u32",
+          "value": "0xD503201F"
+        }
+      ],
+      "parts": [
+        "0x11D33A7E8"
+      ],
+      "name": "JPG_SF_5",
+      "desc": "0x11D33A7E8 = 0x1A9F1084 -> 0xD503201F",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    }
+  ],
+  "blobs": []
+}

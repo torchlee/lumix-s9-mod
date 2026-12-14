@@ -1,0 +1,239 @@
+{
+  "id": "still_sharp_heo",
+  "name": "HighEdge-Only 零白边微锐（静态 R2Y 锐化/降噪全关，只留 HighEdge）",
+  "note": "8 个 qword（8 处 edit 归并），关闭 YNR / EdgeNR / SkinLPF / LowEdge(MedEdge) Tune+Setup / EdgeDotNoise，只保留 HighEdge 锐化路径；只留 HighEdge 之后硬边不再出现白色描边/暗晕，锐度仍在；效果自观",
+  "firmware": "DC-S9 MC8259 FW 0210",
+  "order": [
+    "fw"
+  ],
+  "track": "Track S / 静态画质",
+  "risk": 2,
+  "flags": [
+    "needs_style_reload"
+  ],
+  "summary": "关闭 YNR / EdgeNR / SkinLPF / LowEdge(MedEdge) Tune+Setup / EdgeDotNoise，只保留 HighEdge 锐化路径；效果自观",
+  "provenance": {
+    "author": "@blink1xxxx1",
+    "author_url": "https://github.com/blink1xxxx1",
+    "source_pr": "wlxz-v/lumix-s9-mod#4 (still_master_leica_v2_1)",
+    "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+    "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+    "source": "开发者提交/静态画质修复/01_HighEdgeOnly_零白边微锐/edits.json（原 PR #4 data/still_master_leica_v2_1.json 拆分，edits 原样不改值）",
+    "extracted_by": "tools/_gen_still_stages.py（2026-12-15 按用户实拍确认归档）",
+    "verified_offline": "8 个 qword 的 stock 与分区镜像逐字节一致（不符 0 处）；8 处 edit 归并为 8 个写入点（0 条 eq 整写 + 8 条 ed 半字写），半字写的未触及半字保持原厂值",
+    "on_camera": "2026-12-15 用户实拍通过，确认「零白边微锐」效果成立，故收入已过实拍",
+    "observed": "硬边白描边/暗晕消失，锐度保留；未见花屏、色错、块损"
+  },
+  "semantics": {
+    "purpose": "静态 R2Y 链上把「降噪 + 低中频边缘提取 + 边缘点噪声」全部停用，只让高频边缘参与锐化，消除硬边白描边与暗晕",
+    "acceptance_criteria": "同场景同曝光拍原厂 vs 本组 RAW+JPEG，100% 以上放大：硬边白色描边、暗晕、文字/栏杆/枝叶是否改善；平坦区不得出现异常颗粒或细纹过锐。语义解读不代替功效结论",
+    "idempotency": "8 点与 S1_nr0_full / photo_safe 的 nr2d·chroma·sharp 组同址同值；与 ProRes / 视频档无地址重叠。建议在统一原厂基线上单独装本组做实拍对照",
+    "risk": "8 条与 S1_nr0_full 的 28 站点同址同值（YNR/EdgeNR/SkinLPF/EdgeDotNoise 4 条字面相同，另 4 条多 _OFF 后缀）。S1 full 在场时这 8 个 qword 已是 patched：apply 预检视为已就绪，不会写新值，但 restore 会把这 8 点一起还原（含 S1 的对应点）。S1 视频 PASS 不等于本组静态 PASS，且用户实测 S1 full 拍照静态花屏——本组单独在纯原厂基线上实拍通过，不得与 S1 full 混装后再声称「只装了本组」",
+    "overlap": "S1_nr0_full 同址同值 8 点（字面同 4 + 后缀不同 4）",
+    "post_action": "拔 USB 线后切换一次照片风格（Standard -> V-Lite -> Standard）强制 R2Y/LTM 与 ISP 重载，否则旧锐化结构仍在缓存",
+    "needs_trigger": "写完需在相机菜单里切换一次照片风格（或退出重进照片风格），让 R2Y/LTM/ISP 重载结构"
+  },
+  "qwords": [
+    {
+      "va": "0x11D3D9F18",
+      "stock": "0x00000000B92F0003",
+      "patch": "0x00000000B92F001F",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11D3D9F18",
+          "kind": "u32",
+          "value": "0xB92F001F"
+        }
+      ],
+      "parts": [
+        "0x11D3D9F18"
+      ],
+      "name": "R2Y_YNR_OFF",
+      "desc": "0x11D3D9F18 = 0xB92F0003 -> 0xB92F001F",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11D3DA060",
+      "stock": "0x0000000039400023",
+      "patch": "0x0000000052800003",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11D3DA060",
+          "kind": "u32",
+          "value": "0x52800003"
+        }
+      ],
+      "parts": [
+        "0x11D3DA060"
+      ],
+      "name": "R2Y_EdgeNR_OFF",
+      "desc": "0x11D3DA060 = 0x39400023 -> 0x52800003",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11D3DAAC8",
+      "stock": "0x3300022200000000",
+      "patch": "0x121F784200000000",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11D3DAACC",
+          "kind": "u32",
+          "value": "0x121F7842"
+        }
+      ],
+      "parts": [
+        "0x11D3DAACC (+4)"
+      ],
+      "name": "R2Y_MedEdge_Setup_OFF",
+      "desc": "0x11D3DAACC = 0x33000222 -> 0x121F7842",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11D3DAE50",
+      "stock": "0x3940002600000000",
+      "patch": "0x5280000600000000",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11D3DAE54",
+          "kind": "u32",
+          "value": "0x52800006"
+        }
+      ],
+      "parts": [
+        "0x11D3DAE54 (+4)"
+      ],
+      "name": "R2Y_MedEdge_Tune_OFF",
+      "desc": "0x11D3DAE54 = 0x39400026 -> 0x52800006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11D3DB2E8",
+      "stock": "0x0000000033000122",
+      "patch": "0x00000000121F7842",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11D3DB2E8",
+          "kind": "u32",
+          "value": "0x121F7842"
+        }
+      ],
+      "parts": [
+        "0x11D3DB2E8"
+      ],
+      "name": "R2Y_LowEdge_Setup_OFF",
+      "desc": "0x11D3DB2E8 = 0x33000122 -> 0x121F7842",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11D3DB680",
+      "stock": "0x0000000039400025",
+      "patch": "0x0000000052800005",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11D3DB680",
+          "kind": "u32",
+          "value": "0x52800005"
+        }
+      ],
+      "parts": [
+        "0x11D3DB680"
+      ],
+      "name": "R2Y_LowEdge_Tune_OFF",
+      "desc": "0x11D3DB680 = 0x39400025 -> 0x52800005",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11D3DB9E8",
+      "stock": "0x00000000B9310003",
+      "patch": "0x00000000B931001F",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11D3DB9E8",
+          "kind": "u32",
+          "value": "0xB931001F"
+        }
+      ],
+      "parts": [
+        "0x11D3DB9E8"
+      ],
+      "name": "R2Y_EdgeDotNoise_OFF",
+      "desc": "0x11D3DB9E8 = 0xB9310003 -> 0xB931001F",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11D3DFF70",
+      "stock": "0xB933000200000000",
+      "patch": "0xB933001F00000000",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11D3DFF74",
+          "kind": "u32",
+          "value": "0xB933001F"
+        }
+      ],
+      "parts": [
+        "0x11D3DFF74 (+4)"
+      ],
+      "name": "R2Y_SkinLPF_OFF",
+      "desc": "0x11D3DFF74 = 0xB9330002 -> 0xB933001F",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    }
+  ],
+  "blobs": []
+}

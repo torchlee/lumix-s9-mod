@@ -1,6 +1,6 @@
 # S9 Mod · Android APK
 
-把 `dist_web/index.html` 打进 assets 用 WebView 跑，另配一层**原生 USB host 桥**，
+把 `dist/web/index.html` 打进 assets 用 WebView 跑，另配一层**原生 USB host 桥**，
 让整套激活流程在手机上不再走 Chrome 的 WebUSB / WebSerial。
 
 ## 为什么要有这个 app
@@ -27,7 +27,7 @@
 ## 构建
 
 ```bash
-# 1) 同步网页产物（唯一真源是 dist_web/index.html）
+# 1) 同步网页产物（唯一真源是 dist/web/index.html）
 python android/sync_assets.py
 
 # 2) 构建（Windows 上必须用 .bat 入口：MSYS 会把 -javaagent 的路径搞坏）

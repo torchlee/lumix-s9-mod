@@ -1,0 +1,68 @@
+{
+  "name": "still_fix_01_HighEdge-Only_零白边微锐",
+  "target_model": "DC-S9",
+  "target_fw": "0210",
+  "feature_id": "01",
+  "feature_title": "HighEdge-Only 零白边微锐",
+  "source_pack": "still_master_leica_v2_1",
+  "description": "关闭 YNR、EdgeNR、SkinLPF、LowEdge/MedEdge 的 Tune+Setup 与 EdgeDotNoise，只保留 HighEdge 锐化路径。",
+  "post_action": "拔掉 USB 线切换一次照片风格重载 R2Y/LTM，即享 100% 对称无分块超精细 Q97 JPG + 真 14-bit RAW",
+  "edits": [
+    {
+      "va": "0x11D3D9F18",
+      "kind": "arm64",
+      "expected": "0xB92F0003",
+      "patched": "0xB92F001F",
+      "note": "R2Y_YNR_OFF: str w3,[x0,#0x2f00] -> str wzr,[x0,#0x2f00]"
+    },
+    {
+      "va": "0x11D3DA060",
+      "kind": "arm64",
+      "expected": "0x39400023",
+      "patched": "0x52800003",
+      "note": "R2Y_EdgeNR_OFF: ldrb w3,[x1] -> mov w3,#0"
+    },
+    {
+      "va": "0x11D3DFF74",
+      "kind": "arm64",
+      "expected": "0xB9330002",
+      "patched": "0xB933001F",
+      "note": "R2Y_SkinLPF_OFF: str w2,[x0,#0x3300] -> str wzr,[x0,#0x3300]"
+    },
+    {
+      "va": "0x11D3DB680",
+      "kind": "arm64",
+      "expected": "0x39400025",
+      "patched": "0x52800005",
+      "note": "R2Y_LowEdge_Tune_OFF: ldrb w5,[x1] -> mov w5,#0"
+    },
+    {
+      "va": "0x11D3DB2E8",
+      "kind": "arm64",
+      "expected": "0x33000122",
+      "patched": "0x121F7842",
+      "note": "R2Y_LowEdge_Setup_OFF: bfxil w2,w9,#0,#1 -> and w2,w2,#0xfffffffe"
+    },
+    {
+      "va": "0x11D3DAE54",
+      "kind": "arm64",
+      "expected": "0x39400026",
+      "patched": "0x52800006",
+      "note": "R2Y_MedEdge_Tune_OFF: ldrb w6,[x1] -> mov w6,#0"
+    },
+    {
+      "va": "0x11D3DAACC",
+      "kind": "arm64",
+      "expected": "0x33000222",
+      "patched": "0x121F7842",
+      "note": "R2Y_MedEdge_Setup_OFF: bfxil w2,w17,#0,#1 -> and w2,w2,#0xfffffffe"
+    },
+    {
+      "va": "0x11D3DB9E8",
+      "kind": "arm64",
+      "expected": "0xB9310003",
+      "patched": "0xB931001F",
+      "note": "R2Y_EdgeDotNoise_OFF: str w3,[x0,#0x3100] -> str wzr,[x0,#0x3100]"
+    }
+  ]
+}

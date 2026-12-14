@@ -1,0 +1,222 @@
+{
+  "id": "S6_3kog_2880_lv_3to2",
+  "name": "Track D-LV · 3K Open Gate 实时取景 3:2 比例补丁层",
+  "note": "38 条 LV 指令（22 个 P06 对齐 qword）：10 组比例常量表 + 4 条枚举分支 + 20 条 disp_letterbox_wrapper 重写",
+  "firmware": "DC-S9 MC8259 FW 0210",
+  "order": [
+    "lv"
+  ],
+  "provenance": {
+    "author": "@Roadless",
+    "source": "tools/mlmode_s9.py (_lv_aspect_ops(3, 2, route_3_2=True)) / docs/19 / CHANGELOG 2026-12-10",
+    "extracted_by": "build_verified_modules.py",
+    "verified_offline": "22 个 qword 与 mlmode_s9._lv_aspect_ops(3, 2, route_3_2=True) 及 P06 镜像逐字节一致",
+    "on_camera": "2026-12-10 在 3kog_2880 真机 PASS：38/38 回读 OK，取景窗呈 3:2（非压扁 16:9），录制与机内回放 3:2 正常"
+  },
+  "semantics": {
+    "menu": "配合 S6_3kog_2880 使用（单独只改 Live View 取景比例与 letterbox 包装器）",
+    "warning": "运行期通过 USB 串口热写 0x11CC5FA70..AA4 会触发 USB-CDC 掉线重枚举；串口写入需断线重连（mlmode_s9.py 已内置 6 次重试），或做成后续卡模块由机内加载",
+    "coverage": "相同 LV 3:2 补丁理论上覆盖 3:2 Open Gate 模式，但目前真机只验证过 3kog_2880"
+  },
+  "qwords": [
+    {
+      "va": "0x11CA86E88",
+      "stock": "0x0000000900000010",
+      "patch": "0x0000000200000003",
+      "stage": "lv",
+      "part": "P06",
+      "name": "lv_aspect_const",
+      "desc": "Layer 5: 比例常量表 (16:9 / 256:135 -> 3:2)"
+    },
+    {
+      "va": "0x11CA88A50",
+      "stock": "0x0000000900000010",
+      "patch": "0x0000000200000003",
+      "stage": "lv",
+      "part": "P06",
+      "name": "lv_aspect_const",
+      "desc": "Layer 5: 比例常量表 (16:9 / 256:135 -> 3:2)"
+    },
+    {
+      "va": "0x11CA92E00",
+      "stock": "0x0000000900000010",
+      "patch": "0x0000000200000003",
+      "stage": "lv",
+      "part": "P06",
+      "name": "lv_aspect_const",
+      "desc": "Layer 5: 比例常量表 (16:9 / 256:135 -> 3:2)"
+    },
+    {
+      "va": "0x11CA968E0",
+      "stock": "0x0000000900000010",
+      "patch": "0x0000000200000003",
+      "stage": "lv",
+      "part": "P06",
+      "name": "lv_aspect_const",
+      "desc": "Layer 5: 比例常量表 (16:9 / 256:135 -> 3:2)"
+    },
+    {
+      "va": "0x11CB953E0",
+      "stock": "0x0000000900000010",
+      "patch": "0x0000000200000003",
+      "stage": "lv",
+      "part": "P06",
+      "name": "lv_aspect_const",
+      "desc": "Layer 5: 比例常量表 (16:9 / 256:135 -> 3:2)"
+    },
+    {
+      "va": "0x11CBA9708",
+      "stock": "0x0000000900000010",
+      "patch": "0x0000000200000003",
+      "stage": "lv",
+      "part": "P06",
+      "name": "lv_aspect_const",
+      "desc": "Layer 5: 比例常量表 (16:9 / 256:135 -> 3:2)"
+    },
+    {
+      "va": "0x11CC5FA70",
+      "stock": "0x90000004F81C0FFE",
+      "patch": "0x52800204F81C0FFE",
+      "stage": "lv",
+      "part": "P06",
+      "name": "disp_letterbox_wrapper",
+      "desc": "Layer 5: 重写 disp_letterbox_wrapper 恒等跳 3:2 分支"
+    },
+    {
+      "va": "0x11CC5FA78",
+      "stock": "0x90000004F9457C86",
+      "patch": "0xEB04005FF2C00124",
+      "stage": "lv",
+      "part": "P06",
+      "name": "disp_letterbox_wrapper",
+      "desc": "Layer 5: 重写 disp_letterbox_wrapper 恒等跳 3:2 分支"
+    },
+    {
+      "va": "0x11CC5FA80",
+      "stock": "0xB9400485F9458084",
+      "patch": "0x5280006254000061",
+      "stage": "lv",
+      "part": "P06",
+      "name": "disp_letterbox_wrapper",
+      "desc": "Layer 5: 重写 disp_letterbox_wrapper 恒等跳 3:2 分支"
+    },
+    {
+      "va": "0x11CC5FA88",
+      "stock": "0xA90107E2B9400084",
+      "patch": "0x52802004F2C00042",
+      "stage": "lv",
+      "part": "P06",
+      "name": "disp_letterbox_wrapper",
+      "desc": "Layer 5: 重写 disp_letterbox_wrapper 恒等跳 3:2 分支"
+    },
+    {
+      "va": "0x11CC5FA90",
+      "stock": "0x1B087CA5B94000C8",
+      "patch": "0xEB04005FF2C010E4",
+      "stage": "lv",
+      "part": "P06",
+      "name": "disp_letterbox_wrapper",
+      "desc": "Layer 5: 重写 disp_letterbox_wrapper 恒等跳 3:2 分支"
+    },
+    {
+      "va": "0x11CC5FA98",
+      "stock": "0xB94004C6F94000C7",
+      "patch": "0x5280006254000061",
+      "stage": "lv",
+      "part": "P06",
+      "name": "disp_letterbox_wrapper",
+      "desc": "Layer 5: 重写 disp_letterbox_wrapper 恒等跳 3:2 分支"
+    },
+    {
+      "va": "0x11CC5FAA0",
+      "stock": "0x6B0400BF1B067C84",
+      "patch": "0x14000010F2C00042",
+      "stage": "lv",
+      "part": "P06",
+      "name": "disp_letterbox_wrapper",
+      "desc": "Layer 5: 重写 disp_letterbox_wrapper 恒等跳 3:2 分支"
+    },
+    {
+      "va": "0x11CC62DC0",
+      "stock": "0x0000008700000100",
+      "patch": "0x0000000200000003",
+      "stage": "lv",
+      "part": "P06",
+      "name": "lv_aspect_const",
+      "desc": "Layer 5: 比例常量表 (16:9 / 256:135 -> 3:2)"
+    },
+    {
+      "va": "0x11CC85D68",
+      "stock": "0x52802000540002E1",
+      "patch": "0x52800060540002E1",
+      "stage": "lv",
+      "part": "P06",
+      "name": "aspect_enum_branch",
+      "desc": "Layer 5: aspect_enum_to_wh 0x600/0x700 -> 3:2"
+    },
+    {
+      "va": "0x11CC85D70",
+      "stock": "0x528010E0B9000260",
+      "patch": "0x52800040B9000260",
+      "stage": "lv",
+      "part": "P06",
+      "name": "aspect_enum_branch",
+      "desc": "Layer 5: aspect_enum_to_wh 0x600/0x700 -> 3:2"
+    },
+    {
+      "va": "0x11CC85DC0",
+      "stock": "0x5280020017FFFFF6",
+      "patch": "0x5280006017FFFFF6",
+      "stage": "lv",
+      "part": "P06",
+      "name": "aspect_enum_branch",
+      "desc": "Layer 5: aspect_enum_to_wh 0x600/0x700 -> 3:2"
+    },
+    {
+      "va": "0x11CC85DC8",
+      "stock": "0x52800120B9000260",
+      "patch": "0x52800040B9000260",
+      "stage": "lv",
+      "part": "P06",
+      "name": "aspect_enum_branch",
+      "desc": "Layer 5: aspect_enum_to_wh 0x600/0x700 -> 3:2"
+    },
+    {
+      "va": "0x11E3D7810",
+      "stock": "0x0009001002000002",
+      "patch": "0x0002000302000002",
+      "stage": "lv",
+      "part": "P06",
+      "name": "lv_aspect_const",
+      "desc": "Layer 5: 比例常量表 (16:9 / 256:135 -> 3:2)"
+    },
+    {
+      "va": "0x11E3D7818",
+      "stock": "0x0400000100010300",
+      "patch": "0x0400000100010200",
+      "stage": "lv",
+      "part": "P06",
+      "name": "lv_aspect_const",
+      "desc": "Layer 5: 比例常量表 (16:9 / 256:135 -> 3:2)"
+    },
+    {
+      "va": "0x11E3D7820",
+      "stock": "0x0041060000870100",
+      "patch": "0x0041060000020003",
+      "stage": "lv",
+      "part": "P06",
+      "name": "lv_aspect_const",
+      "desc": "Layer 5: 比例常量表 (16:9 / 256:135 -> 3:2)"
+    },
+    {
+      "va": "0x11E3E1798",
+      "stock": "0x0000000900000010",
+      "patch": "0x0000000200000003",
+      "stage": "lv",
+      "part": "P06",
+      "name": "lv_aspect_const",
+      "desc": "Layer 5: 比例常量表 (16:9 / 256:135 -> 3:2)"
+    }
+  ],
+  "blobs": []
+}

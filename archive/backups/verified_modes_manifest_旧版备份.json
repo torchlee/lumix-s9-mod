@@ -1,0 +1,787 @@
+{
+  "project": "lumix-s9-mod",
+  "version": "v1.5.0",
+  "archived_at": "2026-12-15T01:15:00+08:00",
+  "target_device": {
+    "model": "Panasonic LUMIX DC-S9",
+    "model_code": "MC8259",
+    "firmware_version": "0210",
+    "sensor": "Sony IMX410 (24.2MP Full-Frame)",
+    "soc": "Socionext SC2006B / Venus Engine (AArch64)",
+    "persistence": "100% RAM-only (zero Flash/eMMC/EEPROM writes)"
+  },
+  "firmware_fingerprints": {
+    "p05": {
+      "filename": "分区05_主程序_program.bin",
+      "base_va": "0x10F925E00",
+      "size_bytes": 46923776,
+      "md5": "a0f7e22fea6e7ac7aa0fd3cc191fb712"
+    },
+    "p06": {
+      "filename": "分区06_压缩主程序LZ4解压_compress_pr_unpacked.bin",
+      "base_va": "0x11C336000",
+      "size_bytes": 36127440,
+      "md5": "048533a331de577fac2bbc2210198a17"
+    },
+    "p09": {
+      "filename": "分区09_启动后3副本_postboot3_r.bin",
+      "base_va": "0x11ECF6000",
+      "size_bytes": 8257536,
+      "md5": "2a328565b8102ccfefa020e430c4c928"
+    }
+  },
+  "verified_pass_stages": [
+    {
+      "stage_id": "S0b_native_menu",
+      "track": "Track A: Native RTOS Menu Unlock",
+      "tool": "tools/mlunlock_s9.py",
+      "status": "PASS",
+      "summary": "Unlocks 42 native ProRes 422/HQ entries + 43 All-Intra 200-800 Mbps entries + P09 Preset4 Bank-7 4K RAM fix",
+      "evidence_clips": [
+        {
+          "file": "105_PANA/P1057845.MOV",
+          "codec": "prores",
+          "pix_fmt": "yuv422p10le",
+          "width": 4096,
+          "height": 2160,
+          "fps": "25/1",
+          "duration_s": 2.88,
+          "bitrate_mbps": 810.56
+        },
+        {
+          "file": "105_PANA/P1057846.MOV",
+          "codec": "prores",
+          "pix_fmt": "yuv422p10le",
+          "width": 4096,
+          "height": 2160,
+          "fps": "25/1",
+          "duration_s": 3.84,
+          "bitrate_mbps": 817.98
+        }
+      ]
+    },
+    {
+      "stage_id": "S1_nr0_full",
+      "track": "Track B: True 0% NR & 0% Sharpness v2",
+      "tool": "tools/mlnr0_v2.py",
+      "status": "PASS",
+      "summary": "28 single-instruction patches across 11 ISP stages (fixes ALPHASEL=1, adds pq_3dnr, SPNR0/1, dual-path R2Y sharp & chroma)",
+      "trigger_requirement": "Switch Photo Style once (e.g. Standard -> V-Log -> Standard) after installation",
+      "evidence_ab_pair": {
+        "baseline_stock": "105_PANA/P1057853.MOV",
+        "test_patched": "105_PANA/P1057854.MOV",
+        "codec": "h264",
+        "resolution": "3840x2160",
+        "fps": "25/1",
+        "iso": 12800,
+        "scene_rms_diff": 3.35,
+        "paired_static_blocks": 1056,
+        "temporal_noise_ratio_median": 1.276,
+        "temporal_noise_ratio_mean": 1.334,
+        "temporal_noise_ratio_p90": 1.68,
+        "blocks_gt_1_3x_pct": 45,
+        "blocks_gt_1_5x_pct": 22.7,
+        "acutance_grad_rms_ratio": 0.914,
+        "laplacian_p99_ratio": 0.812
+      },
+      "photo_path_status": "PHOTO_CORRUPTION_REPORTED_2026-12-12",
+      "photo_path_fix": "mlnr0_v2 photo_safe profile (18 insns, SPNR0/1 excluded, root cause: shared SPNR packer 0x11D3E48A0 breaks photo pipeline register layout)",
+      "photo_path_verification": "PENDING real-camera retest: restore full -> install photo_safe -> switch Photo Style -> 3 stills + video recheck"
+    },
+    {
+      "stage_id": "S2_cs6k_25p",
+      "track": "Track C: 6K CinemaScope",
+      "tool": "tools/mlmode_s9.py",
+      "mode_arg": "cs6k_25p",
+      "flags": [
+        "--no-lv"
+      ],
+      "status": "PASS",
+      "evidence_clips": [
+        {
+          "file": "105_PANA/P1057855.MOV",
+          "codec": "hevc",
+          "pix_fmt": "yuv420p10le",
+          "width": 5952,
+          "height": 2512,
+          "aspect_ratio": 2.3699,
+          "fps": "25/1",
+          "nb_frames": 156,
+          "duration_s": 6.24,
+          "bitrate_mbps": 198.92
+        }
+      ]
+    },
+    {
+      "stage_id": "S3_cs4k_25p",
+      "track": "Track C: 4K CinemaScope 24/25/30p",
+      "tool": "tools/mlmode_s9.py",
+      "mode_arg": "cs4k_25p",
+      "flags": [
+        "--no-lv"
+      ],
+      "status": "PASS",
+      "summary": "Solves historical C4K 25p stop-record freeze via P09 VCL sizing switch + B25 hardcoded C4K crop bypass + HEVC 4:2:0",
+      "evidence_clips": [
+        {
+          "file": "105_PANA/P1057856.MOV",
+          "codec": "hevc",
+          "pix_fmt": "yuv420p10le",
+          "width": 4096,
+          "height": 1728,
+          "aspect_ratio": 2.3704,
+          "fps": "25/1",
+          "nb_frames": 168,
+          "duration_s": 6.72,
+          "bitrate_mbps": 151.79
+        }
+      ]
+    },
+    {
+      "stage_id": "S4_cs4k_240",
+      "track": "Track C: 4K CinemaScope 48/50/60p",
+      "tool": "tools/mlmode_s9.py",
+      "mode_arg": "cs4k_240",
+      "flags": [
+        "--no-lv"
+      ],
+      "sensor_drv": "0x0C (6104x2402 11-bit 1x1 full-width)",
+      "status": "PASS",
+      "evidence_clips": [
+        {
+          "file": "105_PANA/P1057857.MOV",
+          "codec": "hevc",
+          "pix_fmt": "yuv420p10le",
+          "width": 4096,
+          "height": 1728,
+          "aspect_ratio": 2.3704,
+          "fps": "50/1",
+          "nb_frames": 288,
+          "duration_s": 5.76,
+          "bitrate_mbps": 196.93,
+          "pixel_rate_mp_s": 353.89
+        }
+      ]
+    },
+    {
+      "stage_id": "S5_cs4k_83",
+      "track": "Track C: 4K XPan Full-Width 8:3",
+      "tool": "tools/mlmode_s9.py",
+      "mode_arg": "cs4k_83",
+      "flags": [
+        "--no-lv"
+      ],
+      "sensor_drv": "0x0C (6104x2402 11-bit 1x1 full-width)",
+      "status": "PASS",
+      "evidence_clips": [
+        {
+          "file": "105_PANA/P1057858.MOV",
+          "codec": "hevc",
+          "pix_fmt": "yuv420p10le",
+          "width": 4096,
+          "height": 1536,
+          "aspect_ratio": 2.6667,
+          "fps": "50/1",
+          "duration_s": 6.72,
+          "bitrate_mbps": 196.41
+        }
+      ]
+    },
+    {
+      "stage_id": "S6_3kog_2880",
+      "track": "Track D: 3K Open Gate 2880x1920 @48/50/60p",
+      "tool": "tools/mlmode_s9.py",
+      "mode_arg": "3kog_2880",
+      "flags": [
+        "--no-lv"
+      ],
+      "sensor_drv": "0x08 (3052x2034 12-bit 2x2 binning)",
+      "status": "PASS",
+      "evidence_clips": [
+        {
+          "file": "105_PANA/P1057860.MOV",
+          "codec": "hevc",
+          "pix_fmt": "yuv420p10le",
+          "width": 2880,
+          "height": 1920,
+          "aspect_ratio": 1.5,
+          "fps": "50/1",
+          "duration_s": 5.76,
+          "bitrate_mbps": 196.29
+        }
+      ]
+    },
+    {
+      "stage_id": "S7_3kog_2976",
+      "track": "Track D: 3K Open Gate 2976x1984 @48/50/60p (Core Target)",
+      "tool": "tools/mlmode_s9.py",
+      "mode_arg": "3kog_2976",
+      "flags": [
+        "--no-lv"
+      ],
+      "sensor_drv": "0x08 (3052x2034 12-bit 2x2 binning)",
+      "status": "PASS",
+      "evidence_clips": [
+        {
+          "file": "105_PANA/P1057866.MOV",
+          "codec": "hevc",
+          "pix_fmt": "yuv420p10le",
+          "width": 2976,
+          "height": 1984,
+          "aspect_ratio": 1.5,
+          "fps": "50/1",
+          "duration_s": 6.24,
+          "bitrate_mbps": 197.1
+        }
+      ],
+      "locked_tripod_fov_verification": {
+        "reference_6k_stock": "105_PANA/P1057865.MOV",
+        "fov_scale_k": 1.01,
+        "match_score": 0.981,
+        "center_offset_pct": [
+          -0.2,
+          -0.2
+        ],
+        "sift_aspect_sx_sy": 1.0214,
+        "stock_4k50p_control_k": 1.49,
+        "stock_4k50p_control_score": 0.983
+      }
+    },
+    {
+      "stage_id": "S8_2kog_120p",
+      "track": "Track E: Full-Frame HFR 100/120p (2K Open Gate)",
+      "tool": "tools/mlmode_s9.py",
+      "mode_arg": "2kog_120p",
+      "flags": [
+        "--no-lv"
+      ],
+      "sensor_drv": "0x06 (2028x1352 act 2020x1342 11-bit 3x3 binning, slot 50 0x18->0x06)",
+      "crop_wh": [
+        5952,
+        3968
+      ],
+      "pixel_rate_mps": 245.8,
+      "status": "PASS",
+      "evidence_clips": [
+        {
+          "file": "105_PANA/P1057884.MOV",
+          "codec": "hevc",
+          "pix_fmt": "yuv420p10le",
+          "width": 1920,
+          "height": 1280,
+          "aspect_ratio": 1.5,
+          "fps": "100/1",
+          "nb_frames": 672,
+          "duration_s": 6.72,
+          "bitrate_mbps": 71.1
+        }
+      ],
+      "geometry_verification": {
+        "reference_6k_stock": "105_PANA/P1057891.MOV",
+        "clahe_sift_sx_sy": 1,
+        "visual_lens_cap": "true circle (正圆)",
+        "frame_uniqueness_100f": "97/99 unique (MAD=0.81)"
+      }
+    },
+    {
+      "stage_id": "S9_3k_cs_120p",
+      "track": "Track E: Full-Frame HFR 100/120p (3K CinemaScope 2.50:1)",
+      "tool": "tools/mlmode_s9.py",
+      "mode_arg": "3k_cs_120p",
+      "flags": [
+        "--no-lv"
+      ],
+      "sensor_drv": "0x17 (3052x1198 act 3032x1176 11-bit 2x2 native 100/119.88p, slot 50 0x18->0x17)",
+      "crop_wh": [
+        5760,
+        2304
+      ],
+      "pixel_rate_mps": 331.8,
+      "status": "PASS",
+      "evidence_clips": [
+        {
+          "file": "105_PANA/P1057885.MOV",
+          "codec": "hevc",
+          "pix_fmt": "yuv420p10le",
+          "width": 2880,
+          "height": 1152,
+          "aspect_ratio": 2.5,
+          "fps": "100/1",
+          "nb_frames": 480,
+          "duration_s": 4.8,
+          "bitrate_mbps": 121
+        }
+      ],
+      "geometry_verification": {
+        "reference_6k_stock": "105_PANA/P1057891.MOV",
+        "clahe_sift_sx_sy": 1.0048,
+        "visual_lens_cap": "true circle (正圆)",
+        "frame_uniqueness_100f": "99/99 unique (0 dupes, MAD=1.58)"
+      }
+    },
+    {
+      "stage_id": "S10_3k_us_120p",
+      "track": "Track E: Full-Frame HFR 100/120p (3K UltraScope 3.00:1)",
+      "tool": "tools/mlmode_s9.py",
+      "mode_arg": "3k_us_120p",
+      "flags": [
+        "--no-lv"
+      ],
+      "sensor_drv": "0x17 (3052x1198 act 3032x1176 11-bit 2x2 native 100/119.88p, slot 50 0x18->0x17)",
+      "crop_wh": [
+        5760,
+        1920
+      ],
+      "pixel_rate_mps": 276.5,
+      "status": "PASS",
+      "evidence_clips": [
+        {
+          "file": "105_PANA/P1057886.MOV",
+          "codec": "hevc",
+          "pix_fmt": "yuv420p10le",
+          "width": 2880,
+          "height": 960,
+          "aspect_ratio": 3,
+          "fps": "100/1",
+          "nb_frames": 576,
+          "duration_s": 5.76,
+          "bitrate_mbps": 112.5
+        }
+      ],
+      "geometry_verification": {
+        "cross_ref_cs": "105_PANA/P1057885.MOV",
+        "sift_inliers": "180/332",
+        "sift_sx_vs_cs": 1.0059,
+        "visual_lens_cap": "true circle (正圆)",
+        "frame_uniqueness_100f": "99/99 unique (0 dupes, MAD=1.74)"
+      }
+    },
+    {
+      "stage_id": "S11_24k_og_100p",
+      "track": "Track E: Full-Frame HFR 100p (2.4K Open Gate 2x2 Binning)",
+      "tool": "tools/mlmode_s9.py",
+      "mode_arg": "24k_og_100p",
+      "flags": [
+        "--no-lv"
+      ],
+      "sensor_drv": "0x09 (3042x2026 act 3032x2012 11-bit 2x2) + custom timing hmax=448/vmax=2142/ws5=60",
+      "crop_wh": [
+        5952,
+        3968
+      ],
+      "pixel_rate_mps": 384,
+      "status": "PASS",
+      "evidence_clips": [
+        {
+          "file": "105_PANA/P1057892.MOV",
+          "codec": "hevc",
+          "pix_fmt": "yuv420p10le",
+          "width": 2400,
+          "height": 1600,
+          "aspect_ratio": 1.5,
+          "fps": "100/1",
+          "nb_frames": 1104,
+          "duration_s": 11.04,
+          "bitrate_mbps": 115.2
+        }
+      ],
+      "geometry_verification": {
+        "reference_6k_stock": "105_PANA/P1057891.MOV",
+        "raw_sift_sx_sy": 0.9996,
+        "clahe_sift_sx_sy": 0.9959,
+        "visual_lens_cap": "true circle (正圆)",
+        "frame_uniqueness_100f": "99/99 unique (0 dupes, MAD=1.63)"
+      },
+      "withdrawn": true,
+      "withdrawn_reason": "存在恶性 bug（录像/取景异常），2026-12-08 按用户要求下架"
+    },
+    {
+      "stage_id": "S12_3kog_100p",
+      "track": "Track E: Full-Frame HFR 100p (3K Open Gate 2x2 Flagship)",
+      "tool": "tools/mlmode_s9.py",
+      "mode_arg": "3kog_100p",
+      "flags": [
+        "--no-lv"
+      ],
+      "sensor_drv": "0x09 (3042x2026 act 3032x2012 11-bit 2x2) + custom timing hmax=448/vmax=2142/ws5=60",
+      "crop_wh": [
+        5952,
+        3968
+      ],
+      "pixel_rate_mps": 553,
+      "status": "PASS",
+      "evidence_clips": [
+        {
+          "file": "105_PANA/P1057894.MOV",
+          "codec": "hevc",
+          "pix_fmt": "yuv420p10le",
+          "width": 2880,
+          "height": 1920,
+          "aspect_ratio": 1.5,
+          "fps": "100/1",
+          "nb_frames": 1056,
+          "duration_s": 10.56,
+          "bitrate_mbps": 44.9
+        }
+      ],
+      "geometry_verification": {
+        "reference_6k_stock": "105_PANA/P1057891.MOV",
+        "raw_sift_sx_sy": 1.0015,
+        "clahe_sift_sx_sy": 0.9913,
+        "visual_lens_cap": "true circle (正圆)",
+        "frame_uniqueness_100f": "99/99 unique (0 dupes, MAD=1.38)"
+      }
+    },
+    {
+      "stage_id": "X422_4K_OG_50p",
+      "track": "Track X4: H.264 10-bit 4:2:2 (encoder-standard geometry)",
+      "tool": "tools/mlmode_s9_422_exp.py",
+      "status": "PASS",
+      "summary": "4K Open Gate anamorphic 4:2:2: encoder kept at stock UHD50 geometry 3840x2160, sensor crop 5952x3968 (3:2) squeezed into 16:9. 114 qword install; records cleanly, stops cleanly, file lands on card.",
+      "mode_arg": "x422_4k_og_50p",
+      "menu": "MOV / 4K 50p / H.264 10-bit 4:2:2 / 200M",
+      "evidence_clips": [
+        {
+          "file": "105_PANA/P1057915.MOV",
+          "codec": "h264",
+          "profile": "High 4:2:2",
+          "width": 3840,
+          "height": 2160,
+          "pix_fmt": "yuv422p10le",
+          "avg_frame_rate": "50/1",
+          "bit_rate": 199507046,
+          "nb_frames": 480,
+          "duration": 9.6,
+          "sar": "1:1 (ungraded) / 27:32 after -aspect 3:2 remux",
+          "dar": "16:9 raw, 3:2 after remux"
+        }
+      ],
+      "notes": "Display aspect is 16:9 square-pixel because H.264 encoder does not emit pasp for custom crop; lossless remux with -c copy -aspect 3:2 sets SAR 27:32 / DAR 3:2 with zero re-encode. In-camera SAR not yet exposed.",
+      "verified_at": "2026-12-09T01:14:17"
+    },
+    {
+      "stage_id": "S14_raw14bit_photo",
+      "track": "Track S: Still Image / RAW Bit Depth (sensor mode data-table path)",
+      "tool": "已过实拍/S14_raw14bit_photo/S14_raw14bit_photo.py",
+      "status": "PASS_SENSOR_PATH_14BIT",
+      "summary": "真 14-bit RAW 静态读出：still_drv_table[1] 切 14-bit IMX410 驱动 + still_bit_table[1]/[3] 12->14 + GetStillFinalOutputRawBitSize mov w1,#0xc -> #0xe（4 qword）。绕开已证伪的代码决策门路径（v1/v2b/v3），直接改 sensor mode 数据表项属性。",
+      "evidence_clips": [
+        {
+          "file": "105_PANA/P1057974.RW2",
+          "role": "overexposed-A",
+          "size_bytes": 28810240,
+          "ifd0_tag10_bits_per_sample": 14,
+          "black_level": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "white_level": 16319,
+          "rawpy_peak": 16383,
+          "pixels_gt_4095": 1234768,
+          "pixels_gt_8191": 259110,
+          "pixels_at_peak": 149768,
+          "dark_hist_zero_cells": 0,
+          "verdict": "PASS"
+        },
+        {
+          "file": "105_PANA/P1057975.RW2",
+          "role": "overexposed-B",
+          "size_bytes": 28868608,
+          "ifd0_tag10_bits_per_sample": 14,
+          "black_level": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "white_level": 16319,
+          "rawpy_peak": 16383,
+          "pixels_gt_4095": 1091331,
+          "pixels_gt_8191": 192495,
+          "pixels_at_peak": 149518,
+          "dark_hist_zero_cells": 0,
+          "verdict": "PASS"
+        },
+        {
+          "file": "105_PANA/P1057976.RW2",
+          "role": "normal-A",
+          "size_bytes": 29510144,
+          "ifd0_tag10_bits_per_sample": 14,
+          "rawpy_peak": 5416,
+          "pixels_gt_4095": 3088,
+          "dark_hist_zero_cells": 0,
+          "verdict": "NORMAL-EXPOSURE"
+        },
+        {
+          "file": "105_PANA/P1057977.RW2",
+          "role": "normal-B",
+          "size_bytes": 29495808,
+          "ifd0_tag10_bits_per_sample": 14,
+          "rawpy_peak": 6185,
+          "pixels_gt_4095": 7826,
+          "dark_hist_zero_cells": 0,
+          "verdict": "NORMAL-EXPOSURE"
+        }
+      ],
+      "qword_patches": [
+        {
+          "va": "0x11E3D0E10",
+          "stock": "0x0000000100000000",
+          "patch": "0x0000000000000000",
+          "part": "P06",
+          "name": "still_drv_table[1] drv 1->0 (14-bit IMX410)"
+        },
+        {
+          "va": "0x11E3D0E20",
+          "stock": "0x0000000C0000000E",
+          "patch": "0x0000000E0000000E",
+          "part": "P06",
+          "name": "still_bit_table[1] hi32: 0x0C->0x0E"
+        },
+        {
+          "va": "0x11E3D0E28",
+          "stock": "0x0000000C0000000E",
+          "patch": "0x0000000E0000000E",
+          "part": "P06",
+          "name": "still_bit_table[3] hi32: 0x0C->0x0E"
+        },
+        {
+          "va": "0x11CC29600",
+          "stock": "0x5280018152800100",
+          "patch": "0x528001C152800100",
+          "part": "P06",
+          "name": "GetStillFinalOutputRawBitSize movz w1,#0xC->#0xE"
+        }
+      ],
+      "root_cause": "位深由 sensor mode 数据表项属性决定；代码门 0x11C83A4A0 / 0x11C84E230 / 0x11C84E24C 只写入请求值/元数据值，不改变传感器读出。",
+      "verified_on": "2026-12-15",
+      "baseline": "纯原厂基线，注入前 4 个 qword 真机回读均为 stock，未叠加 S1_nr0_full / photo_safe",
+      "acceptance_criteria": "tag10=14 且过曝组 rawpy peak=16383 量级且 >4095 像素数>0 且暗部 200 级直方图无 0 计数格（排除 12bit<<2 补零）且尺寸 +22~31%",
+      "risk": "14-bit 静止读出使 ESR 读出时间接近翻倍（S9 无机械快门）；如出现花屏/黑帧/超时判 FAIL_SENSOR_READOUT_LIMIT 并立即 restore",
+      "post_action": "拔 USB 后切换一次照片风格强制 R2Y/LTM 与 ISP 位深决策重载",
+      "idempotency": "与 S1_nr0_full 的 28 站点无重叠；与 prores_menu_ram / S2..S12 视频档无地址重叠，可叠加；photo_safe 尚未与本组联合实拍"
+    }
+  ],
+  "pending_verification_stages": [
+    {
+      "stage_id": "S13_2kog_60p",
+      "track": "Track D: 2K Open Gate 48/50/60p (Plan B)",
+      "tool": "tools/mlmode_s9.py",
+      "mode_arg": "2kog_60p",
+      "flags": [
+        "--no-lv"
+      ],
+      "sensor_drv": "0x08 (3052x2034 12-bit 2x2 binning, UHD path _build_3kog)",
+      "menu": "MOV · 4K (3840x2160) 50p/59.94p/48p 10-bit HEVC 4:2:0",
+      "offline_build": {
+        "total_qwords": 110,
+        "fw_qwords": 102,
+        "scratch_qwords": 8
+      },
+      "status": "PENDING_CAPTURE",
+      "rationale": "Same P06/P09 patch family, same UHD geometry path and sensor driver as S6_3kog_2880 / S7_3kog_2976 (both PASS), and the 25p (S3/S4 family) and 100p (S11/S12 drv=0x09) HFR paths already PASS on hardware; only the 48/50/60p frame readout of this exact 1920x1280 crop awaits a captured clip.",
+      "acceptance_todo": [
+        "install S13_2kog_60p",
+        "capture >=3s clip",
+        "run tools/analysis/hfr_verify.py or mlaffine.py against 6K reference P1057891",
+        "append ffprobe row to evidence"
+      ]
+    }
+  ],
+  "verified_negative_boundaries": [
+    {
+      "item": "Live View hot-write hook (0x11CC5FA70)",
+      "status": "WORKAROUND_NO_LV",
+      "finding": "Hot-writing disp_letterbox_wrapper causes USB-CDC drop/re-enumeration; recording pipeline works 100% cleanly with --no-lv."
+    },
+    {
+      "item": "E-Stabilization during HFR 100/120p modes (S8..S12)",
+      "status": "OPERATIONAL_REQUIREMENT",
+      "finding": "Enabling camera E-Stab branches calc_crop_wh at 0x11CBEA254 -> 0x11CBEA394 to another hardcoded 16:9 crop (4896x2760 / 3264x1840). Keep E-Stab OFF for Track E."
+    },
+    {
+      "item": "[OVERTURNED -> PASS in v1.1.0] 2K/3K Open Gate @ 100/120p (formerly S7b/S7c)",
+      "status": "RESOLVED_IN_V1_1",
+      "finding": "v1.0.0 false-negative was caused by missing PAL FF FHD 100p LUT slot 50 (0x32, stock drv=0x18 6064x1136 1x3) + DC-S9 hardcoded FHD crop exits 0x11CBEA68C/694 & 0x11CBEA654/65C + invalid drv=0x09 synth timing (vmax=2069/ws5=230). All 5 HFR modes (S8..S12, up to 2880x1920@100p 553 MP/s) now hardware-PASS!"
+    },
+    {
+      "item": "Internal ProRes RAW & CDNG (formerly S8/S9 RAW tests)",
+      "status": "INFEASIBLE",
+      "finding": "Despite bIsProResRAW=1, RAW_RCM=300MB, Bank-7, and all 7 gates patched, 4K RAW freezes encoder pipeline on REC; 3K RAW res=23 unreachable in menu; retargeting res_id 11->23 rejected pre-REC by slot<->res_id consistency check; RAW_DNG=0MB."
+    },
+    {
+      "item": "6K CinemaScope 1x1 (drv=0x0C) @ 100.00p — cs6k_100p_0c",
+      "status": "FAIL_SENSOR_READOUT_LIMIT",
+      "date": "2026-12-08",
+      "finding": "Live view renders correctly and the level indicator keeps moving, but pressing REC freezes the picture immediately. drv=0x0C is the 6104x2402 11-bit 1x1 readout whose stock timing tops out at 47.95-59.94p; the synthesized 384x2500 block asks for 100.000p = 1.67x the proven 1x1 line rate (6064x2360x100 = 1431 MP/s raw vs 858 MP/s at 59.94p). The sensor never delivers frames, so the encoder stalls on init while the UI thread stays alive.",
+      "pipeline": "drv=0x0C, pxclk=96000 kHz, hmax=384, vmax=2500, ws5=160, block@0x11E5B6380, row@0x11E3F5920 fps=10000, 2-col 2976+2976, 5952x1792",
+      "correction": "The earlier note 'drv=0x0C physical limit ~111p' was wrong; the real 1x1 ceiling is 59.94p. 6K 100p must ride a binned/skipped readout (drv=0x18, cs6k_100p_stock18) instead of 1x1.",
+      "recovery": "Power cycle (battery out 5 s). RAM-only, nothing persisted."
+    },
+    {
+      "item": "6K Wide 5952x1280 @ 100.00p 2-col HEVC (drv=0x18) — cs6k_100p_stock18 / E7",
+      "status": "FAIL_ENCODER_THROUGHPUT_RESET",
+      "date": "2026-12-08",
+      "finding": "Live view OK, but pressing REC hard-resets the camera (watchdog reboot) instead of a soft freeze. Sensor side is stock (drv=0x18, hmax=600/vmax=1600 = exact 100.000p, no timing write). DESC config is all stock-derived and valid: level 6.0, 192M/200M, 2-col tiles 2976+2976 (stock 6K tiles at 0x11D631584 are also 2976+2976, so tile alignment is native). The load is the problem: 5952x1280x100 = 761.9 MP/s, which is 1.075x the highest rate this encoder is proven at in-camera (native 6K OG 5952x3968@30p = 708.5 MP/s) and 1.38x the highest verified patched rate (S12 3kog_100p 2880x1920@100p = 553 MP/s). Over-running the HEVC encoder triggers a driver watchdog reset.",
+      "implication": "Track X3 (5952-wide) at >=100p is encoder-throughput blocked, not geometry or timing blocked. 6K-wide 120p (914 MP/s) and 6K-wide 100p (762 MP/s) both exceed the ~708 MP/s proven ceiling. The practical 6K-wide ceiling is <=59.94p.",
+      "control_experiment": "cs6k_w4608_100p (E7b): 4608x1280 @ 100.00p, 589.8 MP/s, identical stock 100p timing, only width/tile/crop reduced (2-col 2304+2304, square 1.25x downscale). Records => confirms throughput ceiling around ~600-700 MP/s; also resets => geometry/level fault elsewhere.",
+      "recovery": "Power cycle (battery out 5 s). RAM-only, nothing persisted."
+    },
+    {
+      "item": "6K-wide 4608x1280 @ 100.00p 2-col HEVC (drv=0x18) — cs6k_w4608_100p / E7b",
+      "status": "FAIL_CROP_SCALE_PATH_FREEZE",
+      "date": "2026-12-08",
+      "finding": "REC freezes the picture while the UI stays alive (same signature as E10), i.e. the encoder never receives frames. Load was only 589.8 MP/s, well under the 708 MP/s proven ceiling, so this is NOT a throughput failure - it is the ISP crop/scale path rejecting the 4608-wide / crop 5760x1600 request for drv=0x18. Note the confounder: 4608 is not a native encode width and crop 5760x1600 is far from the 6000x3368 canvas the calc_crop_wh exits (0x11CBE9F20) are hardcoded around.",
+      "paired_finding": "Together with E7 (5952x1280@100p, 761.9 MP/s -> watchdog REBOOT), the two failure modes are different: REBOOT at 762 MP/s = encoder overrun; FREEZE at 590 MP/s = crop/scale path invalid. So Track X3 fails on two independent axes, not one.",
+      "next": "Offline analysis of calc_crop_wh (0x11CBE9F20) valid-crop windows for drv=0x18 before any further camera attempt. Do not burn more boots on blind geometry guesses.",
+      "recovery": "Power cycle (battery out 5 s). RAM-only."
+    },
+    {
+      "item": "Low-fps downgrade probe: 3K Open Gate 25p via 50p mode DESC-family swap — 3kog_2880_25p / 2kog_60p_25p / 3kog_2880_29p",
+      "status": "FAIL_LUT_SLOT_25P_NOT_MAPPED",
+      "date": "2026-12-09",
+      "evidence": "装 3kog_2880_25p（--no-lv，LUT 槽 33-36/85-88 0x0E->0x08，DESC 换 UHD4K_24_25_30P_DESCS）后，菜单切 4K 25p：取景窗内圆形物体不变形（保持正圆）。判据：真 3:2 OG 在 16:9 取景窗中必被纵向压扁（圆->椭圆）；圆保持正圆 = 取景为原生 16:9 裁切 = 25p 未走进 2x2 3:2 读出。",
+      "conclusion": "「已验证 50p 档只换 DESC 家族即可降 25p」的便宜假设不成立。4K 25p 菜单槽的读出路径与 48/50/60p 不同族，仅改 DESC+同一批 LUT 槽不足。要 25p OG 必须像 100p 档那样单独补 LUT 槽映射 + 裁切 + 时序，等同新建一档，非免费降帧。",
+      "scope": "L1 3kog_2880_25p 已实测；L2 2kog_60p_25p / L3 3kog_2880_29p 同族（同 4K 25p 菜单槽 + 同 UHD4K_24_25_30P_DESCS）未重复上机，按同因判死。",
+      "recovery": "s9stock fix 或扣电池 5 秒复原（100% RAM-only）。"
+    },
+    {
+      "item": "4:2:2 H.264 smoke gate x422_3kog_2880 (2880x1920@50p, H.264 10-bit 4:2:2 200M)",
+      "status": "FAIL_REC_STOP_HANG_PERSISTS",
+      "date": "2026-12-09",
+      "evidence": "用户实测：取景与录制画面全部正常（无冻结/绿边/变形），但按停止键无法正常停止录制，需断电。即 4:2:2 数据通路产出正常画面，故障在停录/收尾(EOB/flush)环节。 复测：已把 DESC +0x2C/+0x30 从库存 600M 改为菜单 200M 后重装(114 qword)，仍无法停止录制 → 排除单一码率过高。",
+      "hypotheses": [
+        "H.264 编码器被喂入其不支持的几何(2880x1920)/配置：本套 422 补丁实际只改几何+指向 H.264 DESC 家族，从未改动色度格式字段，「4:2:2」目前仅是命名，真正变量是 '换 H.264 编码器 + 自定义几何'。",
+        "H.264 level 天花板：2880x1920@50 = 1,080,000 MB/s > L5.1 的 983,040，需 L5.2。",
+        "该机身原厂可能根本不提供 H.264 10-bit 4:2:2 录制档，编码器核初始化失败 → 收尾永不完成。"
+      ],
+      "next": "停机分析：读原厂菜单矩阵确认 H.264 支持的色度/最高档；若原厂无 4:2:2-H.264，则该 track 应关闭或改走 HEVC 4:2:2。",
+      "recovery": "扣电池 5 秒（RAM-only）。"
+    },
+    {
+      "item": "4:2:2 H.264 4K 25p via 4K50p patch surface — x422_4k_25p",
+      "status": "FAIL_NO_EFFECT_ON_MENU_PATH",
+      "evidence": "Live read @COM3: LUT slots 33/34/35/36/85/86/87/88 = 0x0E->0x08 (CHANGED) and UHD25 DESC 0x11D55D620 w=3840 h=2160 = patched value; viewfinder unchanged in 4K 25p. Patch lands in RAM but the 25p sensor-mode index selects a different LUT slot / crop block, so nothing is consumed.",
+      "root_cause": "Per-mode LUT slot is selected at runtime from a mode descriptor; mapping table is not in P06 (whole image references LUT 0x11E3CD960 exactly once, literal 0x11CB9F280, inside the accessor stubs at 0x11CB9F260). Static reasoning cannot pair menu entry -> slot.",
+      "recovery": "restore / 扣电池 5 秒"
+    },
+    {
+      "item": "4:2:2 H.264 DCI-4K 4096x2160 @ 50p — x422_c4k_50p",
+      "status": "FAIL_NO_EFFECT_ON_MENU_PATH",
+      "evidence": "205/205 qword written, readback 26/26 OK; on the 4K 50p 4:2:2 menu the viewfinder did not change (C4K 4096 desc family not selectable from that menu entry).",
+      "root_cause": "The 4K50p 4:2:2 menu entry pins the UHD-50 desc family; swapping to the C4K-50 family is not consumed. Only geometry variants that keep the UHD50 family are honoured (see X422_4K_OG_50p PASS).",
+      "recovery": "restore / 扣电池 5 秒"
+    },
+    {
+      "item": "3K Open Gate 2880x1920 @ 119.88p — 3kog_120p_h374 (E2)",
+      "status": "FAIL_SENSOR_READOUT_FREEZE",
+      "evidence": "83 qword written & verified; NTSC MOV FHD 119.88p menu, E-Stab OFF: live view OK, REC -> picture froze (UI alive). Watchdog reset the body (restore later found 0 qwords to restore, i.e. RAM patch already gone).",
+      "root_cause": "Synthesized timing 374x2142/ws60 = 119.83p shrinks H total from the 448 units used by the verified 100p block; 2880-wide full-height readout cannot sustain the 119.88p line rate -> readout stalls.",
+      "recovery": "restore / 扣电池 5 秒"
+    },
+    {
+      "item": "3K Open Gate 2880x1920 @ 119.88p — 3kog_120p_h384 (E3)",
+      "status": "FAIL_CORRUPT_FRAMES",
+      "evidence": "83 qword written & verified; same menu: live view normal, REC start/stop OK, but recorded picture is green/red mosaic garbage (sensor pixel data invalid at encoder input).",
+      "root_cause": "384x2086 vmax only 18 lines above the drv=0x09 full-height minimum 2068 while hmax drops to 384; the readout window is nominally legal but pixel data is corrupt. Full-height 1920-line readout at 119.88p exceeds the 96 MHz timing domain (hmax=448 & vmax>=2068 caps at 96e6/(448*2068)=103.6p).",
+      "recovery": "restore / 扣电池 5 秒"
+    },
+    {
+      "item": "3K 16:9 2880x1600 @ 119.88p — 3k169_120p_stock (E5)",
+      "status": "FAIL_CORRUPT_FRAMES",
+      "evidence": "76 qword written/verified; NTSC MOV FHD 119.88p, E-Stab OFF: live view normal, REC start/stop OK, recorded frames are green/red mosaic garbage.",
+      "root_cause": "Stock 455x1760 timing is fine but the 119.88p encoder path cannot carry 2880-wide full-height in ONE slice: every verified 119.88p mode on this body is either the half-height HFR driver drv=0x17 (active 3032x1176) or 2-slice.",
+      "recovery": "restore / 扣电池 5 秒"
+    },
+    {
+      "item": "3K 16:9 2880x1600 @ 119.88p — 3k169_120p_2t (E11)",
+      "status": "FAIL_ENCODER_THROUGHPUT_RESET",
+      "evidence": "115 qword written/verified, status PATCHED 115/OTHER 0; 2-col 1440+1440 L5.2 200M: pressing REC immediately rebooted the body (watchdog reset).",
+      "root_cause": "Dual-slice does not save it: 2880x1600x119.88 = 552 MP/s on the HFR path with full-height readout trips the same watchdog as E7 (762 MP/s). The 119.88p pipeline on this body tops out at the half-height drv=0x17 window (<=1176 lines).",
+      "recovery": "restore / 扣电池 5 秒"
+    }
+  ],
+  "chroma_sampling_policy": {
+    "updated": "2026-12-08",
+    "rule": "Patch layers rewrite only HEVC 10-bit 4:2:0 LongGOP DESC/TILE rows; the 4:2:2 encoder path keeps stock 3840x2160 configuration.",
+    "hevc420_only_stages": [
+      "S2_cs6k_25p",
+      "S3_cs4k_25p",
+      "S4_cs4k_240",
+      "S5_cs4k_83",
+      "S6_3kog_2880",
+      "S7_3kog_2976",
+      "S8_2kog_120p",
+      "S9_3k_cs_120p",
+      "S10_3k_us_120p",
+      "S11_24k_og_100p",
+      "S12_3kog_100p",
+      "S13_2kog_60p"
+    ],
+    "chroma_irrelevant_stages": [
+      "S1_nr0_full"
+    ],
+    "chroma_is_422_stages": [
+      "S0b_native_menu"
+    ],
+    "wrong_pick_symptom": "live view freeze with level gauge alive / stop-record lock / 1-3s stop",
+    "recovery": "remove battery 5s, then mlmood.py install <stage> --port COM3",
+    "verify_cmd": "ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt -of default=nw=1 CLIP.MOV",
+    "expected_pix_fmt": "yuv420p10le"
+  },
+  "closed_tracks": [
+    {
+      "track": "X3 · 6K Wide (5952-wide) 100p/120p HFR",
+      "closed_on": "2026-12-08",
+      "verdict": "CLOSED_TWO_AXIS_BLOCKED",
+      "reasons": [
+        "吞吐轴：5952x1280@100p = 761.9 MP/s > 原厂 6K OG 30p 证明上限 708.5 MP/s → 按 REC 看门狗重启（E7）。120p 更低。",
+        "裁切轴：ISP 裁切器只接受固定画布表（docs/14），5952x2512 / 5760x1600 均不在表内 → 按 REC 冻住（E7b，590 MP/s 仍冻，证明非吞吐）。"
+      ],
+      "salvage_option": "若日后仍要 6K 宽画幅：crop 必须用表内 6000x2560，帧率上限约 92.9fps，实际取 50p/59.94p；100p/120p 无解。",
+      "superseded_by": [
+        "S12_3kog_100p (2880x1920@100p 553 MP/s, PASS)",
+        "S9_3k_cs_120p (2880x1152)",
+        "S10_3k_us_120p (2880x960)"
+      ]
+    },
+    {
+      "track": "X4 · 4:2:2 multi-format expansion (25p / 29.97p / C4K-4096) beyond the single 4K50p 4:2:2 entry",
+      "verdict": "CLOSED_NO_FURTHER_422_ENTRIES",
+      "reason": "In-camera H.264 10-bit 4:2:2 exists only at 4K 50p. Other frame rates have no 4:2:2 encoder entry, and their menu paths index different sensor-mode LUT slots (proved by x422_4k_25p live-read). Swapping desc family away from UHD-50 is not consumed (x422_c4k_50p unchanged viewfinder).",
+      "retained": [
+        "X422_4K_OG_50p (3840x2160@50p H.264 10-bit 4:2:2, 3:2 sensor crop squeezed into 16:9)"
+      ]
+    },
+    {
+      "track": "NTSC 3K >=16:9 @119.88p (2880x1920 / 2880x1600 / 2880x1728)",
+      "verdict": "CLOSED_HFR_HEIGHT_LIMIT_1176",
+      "detail": "4 timing/geometry variants tested: E2 374x2142 freeze, E3 384x2086 corrupt frames, E5 stock 455x1760 1-col corrupt frames, E11 2-col watchdog reset. Only drv=0x17 half-height (<=1176 active lines) sustains 119.88p.",
+      "retained": [
+        "S8 (FHD 1920x1080 119.88p)",
+        "S9 (3K CS 2880x1152 119.88p)",
+        "S10 (3K US 2880x1152 119.88p)"
+      ],
+      "date": "2026-12-09"
+    }
+  ],
+  "hypothesis_stages": [
+    {
+      "stage_id": "S14_raw14bit_photo",
+      "title": "14bit RAW photo via psm RAW_BIT injection (community claim)",
+      "status": "PASS_SENSOR_PATH_14BIT (2026-12-15 real-camera, sensor mode data-table path)",
+      "claim_source": "community message 2026-12-12, no RW2 evidence provided",
+      "stock_baseline": "S9 RAW color depth = 12 bits (official manual DC-S9_DVQP3138)",
+      "project_path_exists": "tools/mlphoto_inject.py photo_format_raw (PHOTO_FORMAT=raw+jpeg, RAW_BIT=14bit), docs/16-22, docs/20 SOP",
+      "verification_protocol": "docs/32 sec3: exiftool BitsPerSample + histogram 16384-level step test (detect 12bit-padded-as-14bit), file size +17% check; FAIL_NO_EFFECT_ON_SENSOR_PATH if accepted but not consumed",
+      "note": "psm acceptance != sensor path execution; serial COM3 path cannot set psm settings; in-camera RAW video already closed (encoder absent)",
+      "serial_path_feasibility": "FEASIBLE-CLASS (2026-12-12 offline, docs/33): photo pipeline carries sRawBitInfo{eStillSensorMode,eStillFinalOutputRawBitSize,ePpmWriteBitSize,ePpmWriteRawCompress} + 14BIT enum; postboot5 psm menu template has raw_bit_12/raw_bit_14 items (enable-gated); CMOS native 14bit ADC (IMX410 family, S5 same HW ships 14bit). COM3 RAM-write route viable via decision-gate patch (Route A). Main risk: 14bit still readout doubles ES readout time (S9 has no mechanical shutter).",
+      "resolution": "v1/v2b/v3 改代码决策门全 12-bit（FAIL_NO_EFFECT_ON_SENSOR_PATH）；改走 still_drv_table[1] + still_bit_table[1]/[3] + GetStillFinalOutputRawBitSize（4 qword）后真机实拍 tag10=14 / peak=16383 / >4095 像素 1.23M / 暗部无补零空洞 → PASS。证明位深由 sensor mode 表项属性决定，代码门仅为请求值。",
+      "verified_at": "2026-12-15",
+      "module": "已过实拍/S14_raw14bit_photo/"
+    }
+  ],
+  "version_notes": "v1.5.0 (2026-12-15): S14_raw14bit_photo 由 FAIL_NO_EFFECT_ON_SENSOR_PATH 改判 PASS_SENSOR_PATH_14BIT —— 改走 sensor mode 数据表路径（4 qword）真机实拍确认真 14-bit RAW；模块归档于 已过实拍/S14_raw14bit_photo/。"
+}

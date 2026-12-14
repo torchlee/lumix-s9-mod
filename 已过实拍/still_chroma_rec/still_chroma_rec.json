@@ -1,0 +1,89 @@
+{
+  "id": "still_chroma_rec",
+  "name": "高 ISO 暗部色彩恢复（关闭 R2Y ChromaSupp）",
+  "note": "2 个 qword（2 处 edit 归并），关闭 R2Y_ChromaSupp_Setup 与 R2Y_ChromaSupp_Tune（2 条）；高 ISO 下暗部可辨颜色层次恢复，色斑/色溢减少；效果自观",
+  "firmware": "DC-S9 MC8259 FW 0210",
+  "order": [
+    "fw"
+  ],
+  "track": "Track S / 静态画质",
+  "risk": 1,
+  "flags": [
+    "needs_style_reload"
+  ],
+  "summary": "关闭 R2Y_ChromaSupp_Setup 与 R2Y_ChromaSupp_Tune（2 条）；效果自观",
+  "provenance": {
+    "author": "@blink1xxxx1",
+    "author_url": "https://github.com/blink1xxxx1",
+    "source_pr": "wlxz-v/lumix-s9-mod#4 (still_master_leica_v2_1)",
+    "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+    "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+    "source": "开发者提交/静态画质修复/04_高ISO暗部色彩恢复/edits.json（原 PR #4 data/still_master_leica_v2_1.json 拆分，edits 原样不改值）",
+    "extracted_by": "tools/_gen_still_stages.py（2026-12-15 按用户实拍确认归档）",
+    "verified_offline": "2 个 qword 的 stock 与分区镜像逐字节一致（不符 0 处）；2 处 edit 归并为 2 个写入点（0 条 eq 整写 + 2 条 ed 半字写），半字写的未触及半字保持原厂值",
+    "on_camera": "2026-12-15 用户实拍通过，确认高 ISO 暗部色彩层次恢复，故收入已过实拍",
+    "observed": "暗部彩色层次回来，未出现明显色斑/色溢成型"
+  },
+  "semantics": {
+    "purpose": "停用 R2Y 链的色度抑制两项，让高 ISO 暗部不再被抹成灰块",
+    "acceptance_criteria": "固定高 ISO（6400 / 12800）拍含色卡/织物/暗部场景，原厂 vs 本组 RAW+JPEG 对照：暗部可辨颜色层次、偏色、彩噪、色溢、亮度细节。若只是更花更噪，不记「恢复」",
+    "idempotency": "2 点与 S1 photo_safe 同址同值，可与 S1 photo_safe 幂等叠加；与 ProRes / 视频档无重叠",
+    "risk": "2 条与 S1 photo_safe 同址同值（字面少 _OFF 后缀）。「高 ISO 暗部色彩恢复」是按 note/符号语义的解读，设备代码的直接语义是关闭两项 ChromaSupp",
+    "overlap": "S1_nr0_full photo_safe 同址同值 2 点（R2Y_ChromaSupp_Setup / Tune）",
+    "post_action": "拔 USB 线后切换一次照片风格强制 R2Y 重载",
+    "needs_trigger": "写完需在相机菜单里切换一次照片风格（或退出重进照片风格），让 R2Y/LTM/ISP 重载结构"
+  },
+  "qwords": [
+    {
+      "va": "0x11D3DC4B8",
+      "stock": "0x3300004700000000",
+      "patch": "0x121F78E700000000",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11D3DC4BC",
+          "kind": "u32",
+          "value": "0x121F78E7"
+        }
+      ],
+      "parts": [
+        "0x11D3DC4BC (+4)"
+      ],
+      "name": "R2Y_ChromaSupp_Setup_OFF",
+      "desc": "0x11D3DC4BC = 0x33000047 -> 0x121F78E7",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11D3DC6C8",
+      "stock": "0x0000000033000062",
+      "patch": "0x00000000D503201F",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11D3DC6C8",
+          "kind": "u32",
+          "value": "0xD503201F"
+        }
+      ],
+      "parts": [
+        "0x11D3DC6C8"
+      ],
+      "name": "R2Y_ChromaSupp_Tune_OFF",
+      "desc": "0x11D3DC6C8 = 0x33000062 -> 0xD503201F",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    }
+  ],
+  "blobs": []
+}

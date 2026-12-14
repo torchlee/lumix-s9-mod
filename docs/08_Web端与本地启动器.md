@@ -7,8 +7,8 @@
 | 文件 | 作用 |
 | --- | --- |
 | `启动网页激活器.bat` | Windows 一键启动器：探测 Python → 起 `127.0.0.1:8731` 本地服务 → 轮询端口就绪 → 用 Chrome/Edge 开页面 → 关窗即停服务 |
-| `dist_web/index.html` | 单页应用本体（HTML + 内联 CSS/JS，无任何外部依赖） |
-| `dist_web/payload.js` | schema 10 载荷：1693 条写操作，deflate-raw + base64（9.3 KB） |
+| `dist/web/index.html` | 单页应用本体（HTML + 内联 CSS/JS，无任何外部依赖） |
+| `dist/web/payload.js` | schema 10 载荷：1693 条写操作，deflate-raw + base64（9.3 KB） |
 | `tools/webgen/_emit_payload.py` | 载荷生成器：从 python 参考实现导出 JSON 并逐模块比对 |
 
 `index.html` 里没有任何 CDN 引用，拷到 U 盘也能开。**但从 `file://` 打开时浏览器禁止 WebUSB/WebSerial**，必须走 `http://127.0.0.1` 或 `https://`。这就是要那个 bat 的原因。
@@ -74,7 +74,7 @@
 
 ```bash
 cd tools/webgen
-python _emit_payload.py            # 重新生成 dist_web/payload.js（会自检 18 个模块）
+python _emit_payload.py            # 重新生成 dist/web/payload.js（会自检 18 个模块）
 python _emit_payload.py --json     # 只打印统计，不写文件
 ```
 
@@ -126,7 +126,7 @@ python _emit_payload.py --json     # 只打印统计，不写文件
 1. 用 Termux 在手机上跑 `python -m http.server 8731 --bind 127.0.0.1`，然后 Chrome 开 `http://127.0.0.1:8731/`（localhost 算安全上下文）。
 2. 或有任意 HTTPS 静态托管（GitHub Pages 之类），把 `index.html` + `payload.js` 传上去直接访问。
 
-第二种最省事：整个 `dist_web/` 就两个文件，扔任何 HTTPS 静态站即可，安卓、mac、Linux 全通，不改一个字。
+第二种最省事：整个 `dist/web/` 就两个文件，扔任何 HTTPS 静态站即可，安卓、mac、Linux 全通，不改一个字。
 ## 四 不支持的浏览器
 
 | 浏览器 | WebUSB | WebSerial | 结论 |
@@ -154,7 +154,7 @@ UI 会先探测 `navigator.usb` / `navigator.serial` 并禁用对应按钮，不
 
 唯一能真正做到免电脑的路线，是往 eMMC 写一个小 loader，靠原厂启动链「不校验 eMMC 内容」这一点在开机时拉起 `A:\S9AUTO.TXT`。代价：不可逆、写错即变砖、固件升级会被覆盖。性质是**改固件**不是卡载荷，风险不对等，所以没做。
 
-结论：卡这条路走不通，所以现在**根本不做卡**。补丁内容由页面里那份载荷（`dist_web/payload.js`）和 `tools/` 里的生成器统一产出，配置好后每次都要由电脑经串口/WebUSB 下发一次；断电即复原。要免电脑只有改固件一条路，见上。
+结论：卡这条路走不通，所以现在**根本不做卡**。补丁内容由页面里那份载荷（`dist/web/payload.js`）和 `tools/` 里的生成器统一产出，配置好后每次都要由电脑经串口/WebUSB 下发一次；断电即复原。要免电脑只有改固件一条路，见上。
 
 ## 六 恢复原厂
 

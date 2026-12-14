@@ -1,0 +1,402 @@
+{
+  "schema": "lumix-s9-dev-submission-evidence/v1",
+  "archive": "开发者提交",
+  "generated": "2026-12-14",
+  "scope": "PR #4 静态画质六组与项目真机实拍记录的证据对照；只增补验证元数据，不改补丁内容。",
+  "sources": [
+    "data/verified_modes_manifest.json",
+    "docs/31_S1拍照花屏排查与修复_mlNR0_photo_safe.md",
+    "docs/23_实验记录_成功·失败·挂起.md",
+    "docs/36_RouteA阶段三_静态位深真源头与v3补丁点_2026-12-12.md",
+    "CHANGELOG.md",
+    "tools/mlnr0_v2.py",
+    "开发者提交/静态画质修复/bt_flash/s9_still_patch.py"
+  ],
+  "evidence_legend": {
+    "REAL_CAMERA_VIDEO_PASS": "项目真机实拍通过，但载体是视频；只证明该模式的视频路径，不证明静态拍照。",
+    "REAL_CAMERA_PHOTO_FAIL": "项目真机实拍得到负面结果；仅适用于实际测试的补丁点/模式。",
+    "PENDING_REAL_CAMERA_RETEST": "已准备替代档，尚无项目真机静态通过记录。",
+    "DEVELOPER_CLAIM_ONLY": "开发者 PR 声明/note 语义，本归档没有该组在相机上的静态实拍通过记录。"
+  },
+  "project_snapshot": {
+    "manifest_version": "v1.4.2",
+    "archived_at": "2026-12-08T04:50:00+08:00",
+    "verified_pass_stages_total": 14,
+    "verified_pass_all_video_carriers": true,
+    "withdrawn_entries": [
+      "S11_24k_og_100p"
+    ],
+    "pending_verification": [
+      {
+        "stage_id": "S13_2kog_60p",
+        "status": "PENDING_CAPTURE"
+      }
+    ],
+    "custom_still_patch_pass_entries": []
+  },
+  "verified_video_modes": [
+    {
+      "stage_id": "S0b_native_menu",
+      "status": "PASS",
+      "withdrawn": false,
+      "carrier": "MOV",
+      "evidence_files": [
+        "105_PANA/P1057845.MOV",
+        "105_PANA/P1057846.MOV"
+      ]
+    },
+    {
+      "stage_id": "S1_nr0_full",
+      "status": "PASS",
+      "withdrawn": false,
+      "carrier": "MOV",
+      "evidence_files": [
+        "105_PANA/P1057853.MOV",
+        "105_PANA/P1057854.MOV"
+      ]
+    },
+    {
+      "stage_id": "S2_cs6k_25p",
+      "status": "PASS",
+      "withdrawn": false,
+      "carrier": "MOV",
+      "evidence_files": [
+        "105_PANA/P1057855.MOV"
+      ]
+    },
+    {
+      "stage_id": "S3_cs4k_25p",
+      "status": "PASS",
+      "withdrawn": false,
+      "carrier": "MOV",
+      "evidence_files": [
+        "105_PANA/P1057856.MOV"
+      ]
+    },
+    {
+      "stage_id": "S4_cs4k_240",
+      "status": "PASS",
+      "withdrawn": false,
+      "carrier": "MOV",
+      "evidence_files": [
+        "105_PANA/P1057857.MOV"
+      ]
+    },
+    {
+      "stage_id": "S5_cs4k_83",
+      "status": "PASS",
+      "withdrawn": false,
+      "carrier": "MOV",
+      "evidence_files": [
+        "105_PANA/P1057858.MOV"
+      ]
+    },
+    {
+      "stage_id": "S6_3kog_2880",
+      "status": "PASS",
+      "withdrawn": false,
+      "carrier": "MOV",
+      "evidence_files": [
+        "105_PANA/P1057860.MOV"
+      ]
+    },
+    {
+      "stage_id": "S7_3kog_2976",
+      "status": "PASS",
+      "withdrawn": false,
+      "carrier": "MOV",
+      "evidence_files": [
+        "105_PANA/P1057866.MOV"
+      ]
+    },
+    {
+      "stage_id": "S8_2kog_120p",
+      "status": "PASS",
+      "withdrawn": false,
+      "carrier": "MOV",
+      "evidence_files": [
+        "105_PANA/P1057884.MOV"
+      ]
+    },
+    {
+      "stage_id": "S9_3k_cs_120p",
+      "status": "PASS",
+      "withdrawn": false,
+      "carrier": "MOV",
+      "evidence_files": [
+        "105_PANA/P1057885.MOV"
+      ]
+    },
+    {
+      "stage_id": "S10_3k_us_120p",
+      "status": "PASS",
+      "withdrawn": false,
+      "carrier": "MOV",
+      "evidence_files": [
+        "105_PANA/P1057886.MOV"
+      ]
+    },
+    {
+      "stage_id": "S11_24k_og_100p",
+      "status": "PASS",
+      "withdrawn": true,
+      "withdrawn_reason": "存在恶性 bug（录像/取景异常），2026-12-08 按用户要求下架",
+      "carrier": "MOV",
+      "evidence_files": [
+        "105_PANA/P1057892.MOV"
+      ]
+    },
+    {
+      "stage_id": "S12_3kog_100p",
+      "status": "PASS",
+      "withdrawn": false,
+      "carrier": "MOV",
+      "evidence_files": [
+        "105_PANA/P1057894.MOV"
+      ]
+    },
+    {
+      "stage_id": "X422_4K_OG_50p",
+      "status": "PASS",
+      "withdrawn": false,
+      "carrier": "MOV",
+      "evidence_files": [
+        "105_PANA/P1057915.MOV"
+      ]
+    }
+  ],
+  "related_project_records": {
+    "S1_nr0_full": {
+      "tool": "tools/mlnr0_v2.py",
+      "status": "PASS",
+      "proof_scope": "视频 A/B / MOV only",
+      "evidence": {
+        "baseline_stock": "105_PANA/P1057853.MOV",
+        "test_patched": "105_PANA/P1057854.MOV",
+        "codec": "h264",
+        "resolution": "3840x2160",
+        "fps": "25/1",
+        "iso": 12800,
+        "scene_rms_diff": 3.35,
+        "paired_static_blocks": 1056,
+        "temporal_noise_ratio_median": 1.276,
+        "temporal_noise_ratio_mean": 1.334,
+        "temporal_noise_ratio_p90": 1.68,
+        "blocks_gt_1_3x_pct": 45,
+        "blocks_gt_1_5x_pct": 22.7,
+        "acutance_grad_rms_ratio": 0.914,
+        "laplacian_p99_ratio": 0.812
+      },
+      "photo_path_status": "PHOTO_CORRUPTION_REPORTED_2026-12-12",
+      "photo_path_fix": "mlnr0_v2 photo_safe profile (18 insns, SPNR0/1 excluded, root cause: shared SPNR packer 0x11D3E48A0 breaks photo pipeline register layout)",
+      "photo_path_verification": "PENDING real-camera retest: restore full -> install photo_safe -> switch Photo Style -> 3 stills + video recheck",
+      "caveat": "拍照花屏是用户真机报告；SPNR0/1 为 docs/31 的静态排查定位；photo_safe 的拍照验收尚未完成。"
+    },
+    "S1_photo_safe": {
+      "profile": "photo_safe",
+      "instructions": 18,
+      "groups": [
+        "tdnr",
+        "nr2d",
+        "chroma"
+      ],
+      "excludes": [
+        "spnr",
+        "sharp"
+      ],
+      "photo_result": "PENDING_REAL_CAMERA_RETEST",
+      "source": "tools/mlnr0_v2.py PROFILES / docs/31 / docs/23:143-147",
+      "note": "PHOTO_SAFE_IS_NOT_YET_A_PASS；且它保留的18点并非都等于本PR条目。"
+    },
+    "S14_raw14bit_photo": {
+      "manifest_status": "FAIL_NO_EFFECT_ON_SENSOR_PATH (v3, 2026-12-13 real-camera)",
+      "verdict": "FAIL_NO_EFFECT_ON_SENSOR_PATH",
+      "tested_real_camera": true,
+      "versions": {
+        "v1": "枚举字段 0x11C83A5B8 / 0x11C83A8B8 改 2→3；补丁在场过曝帧 rawpy max=4095，>4095 像素数为 0。",
+        "v2b": "7 点（含 0x11C83A588 / 0x11C83A6D8 / 0x11C83A90C 等）；P1057952 max=4095，>4095 像素数为 0。",
+        "v3": "单点 0x11C84E24C and w1,w1,#0xf → movz w1,#4；安装回读 PATCHED；在场期间拍 6 张 RW2；rawpy 过曝组 max=4095（14-bit 应 16383），IFD0 BitsPerSample tag10=12，tag14/15/16=4095，文件 22.5/23.9 MB，三验仍为 12-bit。"
+      },
+      "interpretation": "项目现有证据只证明这几个 S14 测试点未让静止 RAW 读出变为 14-bit；不能外推为 PR #4 四个不同地址已被真机判失败。",
+      "sources": [
+        "docs/23_实验记录_成功·失败·挂起.md:167-186",
+        "docs/36_RouteA阶段三_静态位深真源头与v3补丁点_2026-12-12.md:31-35",
+        "CHANGELOG.md:1-6"
+      ]
+    }
+  },
+  "isolation": {
+    "rule": "静态每组必须从可追溯的单一基线出发；不要叠在 S1 full/photo_safe 上。",
+    "why": [
+      "s9_still_patch.py:68-85 只比较当前值属于 stock 还是 patched，不记录安装者；restore 对每个匹配 qword 一律写回 expected，所以不是按安装者撤销的叠层。",
+      "S1 full 在场时，PR 01 的8个 qword 全部已 patched：apply 不写任何新值，restore 会把 S1 的这8点写回原厂。",
+      "photo_safe 在场时，PR 01 只有3个重叠点 patched，PR 04 的2个重叠点 patched；restore 01/04 会撤掉 photo_safe 的这些点，留下混合态。",
+      "tools/mlnr0_v2.py:217-235 的 restore 也不做来源判定；应先由所属工具恢复统一基线（或完整断电回原厂 RAM 态）再开始本归档的单组测试。"
+    ]
+  },
+  "groups": [
+    {
+      "id": "01",
+      "dir": "01_HighEdgeOnly_零白边微锐",
+      "developer_title": "HighEdge-Only 零白边微锐",
+      "display_title": "HighEdge-Only 零白边微锐（开发者声明；未实拍）",
+      "verification_status": "DEVELOPER_CLAIM_ONLY",
+      "real_camera_verified_for_this_group": false,
+      "relation_to_S1": {
+        "overlap_count": 8,
+        "same_va_same_value": true,
+        "all_in_S1_full": true,
+        "photo_safe_member_count": 3,
+        "photo_safe_overlap": [
+          {
+            "pr_note": "R2Y_YNR_OFF",
+            "mlnr0_note": "R2Y_YNR_OFF",
+            "mlnr0_group": "nr2d"
+          },
+          {
+            "pr_note": "R2Y_EdgeNR_OFF",
+            "mlnr0_note": "R2Y_EdgeNR_OFF",
+            "mlnr0_group": "nr2d"
+          },
+          {
+            "pr_note": "R2Y_SkinLPF_OFF",
+            "mlnr0_note": "R2Y_SkinLPF_OFF",
+            "mlnr0_group": "chroma"
+          }
+        ],
+        "not_in_photo_safe_count": 5,
+        "not_in_photo_safe": [
+          "R2Y_LowEdge_Tune_OFF",
+          "R2Y_LowEdge_Setup_OFF",
+          "R2Y_MedEdge_Tune_OFF",
+          "R2Y_MedEdge_Setup_OFF",
+          "R2Y_EdgeDotNoise_OFF"
+        ],
+        "note": "8条都在 S1 full 的28点内；3条恰为 photo_safe 成员不等于 photo_safe 已通过静态验收；S1 full 仅视频 PASS 且已有拍照花屏报告。"
+      },
+      "acceptance": [
+        "同场景同曝光原厂/仅本组对照；硬边（枝叶、栏杆、文字）100% 放大对照白边与暗晕。",
+        "检查平坦区异常粗颗粒、细纹是否被过度锐化及高反差边缘光晕；只有可复核样张才记为通过。"
+      ]
+    },
+    {
+      "id": "02",
+      "dir": "02_真14-bit_RAW",
+      "developer_title": "真 14-bit RAW",
+      "display_title": "开发者称“真 14-bit RAW”（未复现；目录名沿用）",
+      "verification_status": "DEVELOPER_CLAIM_ONLY_CONTRARY_PROJECT_ANALOGUE",
+      "real_camera_verified_for_this_group": false,
+      "relation_to_S1": {
+        "overlap_count": 0,
+        "same_va_same_value": false
+      },
+      "related_project_negative": {
+        "record": "S14_raw14bit_photo",
+        "status": "FAIL_NO_EFFECT_ON_SENSOR_PATH",
+        "same_patch_addresses": false,
+        "address_comparison": {
+          "pr_group_addresses": [
+            "0x11E3D0E14",
+            "0x11E3D0E24",
+            "0x11E3D0E2C",
+            "0x11CC29604"
+          ],
+          "s14_v3_address": "0x11C84E24C"
+        },
+        "note": "项目已有三轮真机仍输出12-bit的反证，但S14测试点与本PR不同；本组只能标未证实/高风险高优先复核，不能写成已被实拍证伪，也不能写成真14-bit已实现。"
+      },
+      "acceptance": [
+        "过曝或近饱和高亮目标拍摄多张 RW2；rawpy 应出现大量 >4095 的样本，过曝组峰值进入14-bit范围（约16383），不能只看文件大小或菜单项。",
+        "检查 RW2 的 IFD0 BitsPerSample(tag10)=14，并与 tag14/15/16、直方图台阶及文件大小一起判读；只有元数据变大而像素仍≤4095不算真14-bit。",
+        "若过曝组仍 max=4095 且 tag10=12，按项目 S14 口径记未读出/未达声称；若画面花屏、黑帧或超时异常则记录失败并恢复原厂态。"
+      ]
+    },
+    {
+      "id": "03",
+      "dir": "03_LTM_硬件3D微反差",
+      "developer_title": "LTM 硬件 3D 微反差",
+      "display_title": "LTM 硬件 3D 微反差（开发者声明；未实拍）",
+      "verification_status": "DEVELOPER_CLAIM_ONLY",
+      "real_camera_verified_for_this_group": false,
+      "relation_to_S1": {
+        "overlap_count": 0,
+        "same_va_same_value": false
+      },
+      "project_pass_record_found": false,
+      "acceptance": [
+        "同场景同曝光原厂/仅本组对照，看高光与阴影的局部微反差、层次是否改善。",
+        "检查亮暗边界过冲/光晕、暗部噪声是否被放大、平滑渐变是否出现 banding；作者 1.25x/1.06x 的比例解释不等于视觉收益已证实。"
+      ]
+    },
+    {
+      "id": "04",
+      "dir": "04_高ISO暗部色彩恢复",
+      "developer_title": "高ISO暗部色彩恢复",
+      "display_title": "关闭 ChromaSupp（作者称高ISO暗部色彩恢复；未实拍）",
+      "verification_status": "DEVELOPER_CLAIM_ONLY",
+      "real_camera_verified_for_this_group": false,
+      "grouping_basis": "归档按 PR note 中的 ChromaSupp 符号及‘关闭’语义归组；原 PR 没有逐地址实拍映射，‘高ISO暗部色彩恢复’是作者卖点/语义解读。",
+      "relation_to_S1": {
+        "overlap_count": 2,
+        "same_va_same_value": true,
+        "all_in_S1_full": true,
+        "photo_safe_member_count": 2,
+        "photo_safe_overlap": [
+          {
+            "pr_note": "R2Y_ChromaSupp_Setup_OFF",
+            "mlnr0_note": "R2Y_ChromaSupp_Setup",
+            "mlnr0_group": "chroma"
+          },
+          {
+            "pr_note": "R2Y_ChromaSupp_Tune_OFF",
+            "mlnr0_note": "R2Y_ChromaSupp_Tune",
+            "mlnr0_group": "chroma"
+          }
+        ],
+        "not_in_photo_safe_count": 0,
+        "note": "两条都在 S1 full 与 photo_safe；但没有任何独立的静态验收 PASS 可转移给本组。"
+      },
+      "acceptance": [
+        "高 ISO（如 6400/12800）拍暗部彩色目标/织物，同曝光对照原厂；同时看暗部彩噪、颜色层次/饱和度与实际可辨细节。",
+        "确认效果方向：补丁语义是关闭 ChromaSupp；若只是色度噪点变多、色斑/色溢或暗部更差，应据样张判定未达‘恢复’目标并恢复。"
+      ]
+    },
+    {
+      "id": "05",
+      "dir": "05_IM_JPEG_超精细Q97",
+      "developer_title": "IM_JPEG 超精细 Q97",
+      "display_title": "IM_JPEG 量化/舍入改动（作者称超精细 Q97；未实拍）",
+      "verification_status": "DEVELOPER_CLAIM_ONLY",
+      "real_camera_verified_for_this_group": false,
+      "relation_to_S1": {
+        "overlap_count": 0,
+        "same_va_same_value": false
+      },
+      "project_pass_record_found": false,
+      "acceptance": [
+        "固定 JPEG 画质档、同场景同曝光拍原厂/仅本组对照；读取输出 JPEG 的实际量化表（DQT）和文件大小，核验是否真有作者宣称的缩放/舍入效果。",
+        "100% 看细密纹理、块效应与振铃，兼顾高反差边；‘Q96–Q97’是作者对实现目标的说明，未由本归档独立测量，更不等于画质已通过。"
+      ]
+    },
+    {
+      "id": "06",
+      "dir": "06_双重ZigZag量化表修复",
+      "developer_title": "双重 ZigZag 量化表修复",
+      "display_title": "开发者称双重 ZigZag 量化表修复（未实拍）",
+      "verification_status": "DEVELOPER_CLAIM_ONLY",
+      "real_camera_verified_for_this_group": false,
+      "relation_to_S1": {
+        "overlap_count": 0,
+        "same_va_same_value": false
+      },
+      "project_pass_record_found": false,
+      "acceptance": [
+        "拍 JPEG 并与原厂对照，先确认新输出可正常打开解码，无大面积错色、错位或块损坏。",
+        "用含细密彩色/黑白周期纹样的样张检查色度/亮度块边界、对角伪影及水平/垂直图案保真；所谓‘修复双重 ZigZag’须由输出对照支持，不能由写入109条地址直接推定。"
+      ]
+    }
+  ],
+  "raw_data_policy": {
+    "rule": "项目实拍结论只进入说明、索引和验收元数据；不修改开发者补丁的 VA/expected/patched/note，也不把未测组标为已验证。"
+  }
+}

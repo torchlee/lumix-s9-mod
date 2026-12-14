@@ -1,0 +1,1277 @@
+{
+  "id": "S3_cs4k_25p",
+  "name": "Track C · 4K/C4K CinemaScope 24/25/30p",
+  "note": "4K/C4K 宽银幕 3840×1600 / 4096×1728 @ 24/25/30p（解决历史停录卡死，--no-lv）",
+  "firmware": "DC-S9 MC8259 FW 0210",
+  "order": [
+    "scratch",
+    "fw"
+  ],
+  "provenance": {
+    "author": "@Roadless",
+    "source": "tools/mlmode_s9.py (MODES['cs4k_25p'], --no-lv)",
+    "extracted_by": "build_verified_modules.py",
+    "verified_offline": "全量 eq 行与 mls9txt.build_mode('cs4k_25p') 逐条一致，stock 值与 P06/P09 镜像逐字节一致",
+    "on_camera": "2026-12-07 真机 PASS：P1057856.MOV = HEVC 4096x1728 @25p yuv420p10le 151.8 Mbps (168 帧 / 6.72s, 比例 2.3704:1), 正常起停回放"
+  },
+  "semantics": {
+    "menu": "MOV · 4K/C4K 25p/24p/29.97p 10-bit HEVC 4:2:0（勿选 H.264 4:2:2），切走再切回一次",
+    "chroma_sampling": "只能选 10-bit HEVC 4:2:0（选 4:2:2 会导致取景冻死/按录即锁）",
+    "live_view_flag": "--no-lv（只改录制管线，跳过 0x11CC5FA70 LV 热写以防 USB-CDC 掉线）",
+    "trigger": "武装后必须在机内菜单切走再切回该画质一次，迫使 LUT/crop/DESC 重算"
+  },
+  "qwords": [
+    {
+      "va": "0x11E5B6040",
+      "stock": "0x0000000000000000",
+      "patch": "0x000C000D000D0004",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_4k_ctu",
+      "desc": "Scratch RAM: 4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11E5B6080",
+      "stock": "0x0000000000000000",
+      "patch": "0x0006000700070008",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_4k_ctu",
+      "desc": "Scratch RAM: 4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11E5B6088",
+      "stock": "0x0000000000000000",
+      "patch": "0x0006000600060006",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_4k_ctu",
+      "desc": "Scratch RAM: 4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11E5B60C0",
+      "stock": "0x0000000000000000",
+      "patch": "0x0008000900090006",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_4k_ctu",
+      "desc": "Scratch RAM: 4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11E5B60C8",
+      "stock": "0x0000000000000000",
+      "patch": "0x0000000000080008",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_4k_ctu",
+      "desc": "Scratch RAM: 4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11E5B6140",
+      "stock": "0x0000000000000000",
+      "patch": "0x000D000E000E0004",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_c4k_ctu",
+      "desc": "Scratch RAM: C4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11E5B6180",
+      "stock": "0x0000000000000000",
+      "patch": "0x0007000700070008",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_c4k_ctu",
+      "desc": "Scratch RAM: C4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11E5B6188",
+      "stock": "0x0000000000000000",
+      "patch": "0x0006000700070007",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_c4k_ctu",
+      "desc": "Scratch RAM: C4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11E5B61C0",
+      "stock": "0x0000000000000000",
+      "patch": "0x0009000900090006",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_c4k_ctu",
+      "desc": "Scratch RAM: C4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11E5B61C8",
+      "stock": "0x0000000000000000",
+      "patch": "0x0000000000090009",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_c4k_ctu",
+      "desc": "Scratch RAM: C4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11C784420",
+      "stock": "0x52810E00B9000020",
+      "patch": "0x5280C800B9000020",
+      "stage": "fw",
+      "part": "P06",
+      "name": "fw_qword",
+      "desc": "P06/P09 firmware geometry/scaler/config qword"
+    },
+    {
+      "va": "0x11C784470",
+      "stock": "0xB900004052810E00",
+      "patch": "0xB90000405280D800",
+      "stage": "fw",
+      "part": "P06",
+      "name": "fw_qword",
+      "desc": "P06/P09 firmware geometry/scaler/config qword"
+    },
+    {
+      "va": "0x11CA8E0D0",
+      "stock": "0x52810E00B9000020",
+      "patch": "0x5280D800B9000020",
+      "stage": "fw",
+      "part": "P06",
+      "name": "fw_qword",
+      "desc": "P06/P09 firmware geometry/scaler/config qword"
+    },
+    {
+      "va": "0x11CA8E0E0",
+      "stock": "0x52807E80B9000040",
+      "patch": "0x52806400B9000040",
+      "stage": "fw",
+      "part": "P06",
+      "name": "fw_qword",
+      "desc": "P06/P09 firmware geometry/scaler/config qword"
+    },
+    {
+      "va": "0x11CA8E128",
+      "stock": "0x52810E00B9000020",
+      "patch": "0x5280C800B9000020",
+      "stage": "fw",
+      "part": "P06",
+      "name": "fw_qword",
+      "desc": "P06/P09 firmware geometry/scaler/config qword"
+    },
+    {
+      "va": "0x11CA8E138",
+      "stock": "0x52808700B9000040",
+      "patch": "0x52806400B9000040",
+      "stage": "fw",
+      "part": "P06",
+      "name": "fw_qword",
+      "desc": "P06/P09 firmware geometry/scaler/config qword"
+    },
+    {
+      "va": "0x11CA919E8",
+      "stock": "0x52810E0017FFFDCD",
+      "patch": "0x5280C80017FFFDCD",
+      "stage": "fw",
+      "part": "P06",
+      "name": "fw_qword",
+      "desc": "P06/P09 firmware geometry/scaler/config qword"
+    },
+    {
+      "va": "0x11CA95A60",
+      "stock": "0x52810E0017FFFCF1",
+      "patch": "0x5280C80017FFFCF1",
+      "stage": "fw",
+      "part": "P06",
+      "name": "fw_qword",
+      "desc": "P06/P09 firmware geometry/scaler/config qword"
+    },
+    {
+      "va": "0x11CBE9EF8",
+      "stock": "0x52820400D65F03C0",
+      "patch": "0x5282AA00D65F03C0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "apsc_c4k_bypass",
+      "desc": "Layer 2: APS-C C4K hardcoded crop bypass"
+    },
+    {
+      "va": "0x11CBE9F00",
+      "stock": "0x52811000B9000280",
+      "patch": "0x52812000B9000280",
+      "stage": "fw",
+      "part": "P06",
+      "name": "apsc_c4k_bypass",
+      "desc": "Layer 2: APS-C C4K hardcoded crop bypass"
+    },
+    {
+      "va": "0x11CBEA6C0",
+      "stock": "0x5282001752810E18",
+      "patch": "0x528200175280D818",
+      "stage": "fw",
+      "part": "P06",
+      "name": "calc_crop_wh",
+      "desc": "Layer 3: P06 calc_crop_wh geometry/scaler"
+    },
+    {
+      "va": "0x11CBEA788",
+      "stock": "0x52810E1854000620",
+      "patch": "0x5280C81854000620",
+      "stage": "fw",
+      "part": "P06",
+      "name": "calc_crop_wh",
+      "desc": "Layer 3: P06 calc_crop_wh geometry/scaler"
+    },
+    {
+      "va": "0x11CBEA840",
+      "stock": "0xB900068052810E00",
+      "patch": "0xB90006805280C800",
+      "stage": "fw",
+      "part": "P06",
+      "name": "calc_crop_wh",
+      "desc": "Layer 3: P06 calc_crop_wh geometry/scaler"
+    },
+    {
+      "va": "0x11CBEC8C0",
+      "stock": "0xB900044052810E00",
+      "patch": "0xB90004405280C800",
+      "stage": "fw",
+      "part": "P06",
+      "name": "fw_qword",
+      "desc": "P06/P09 firmware geometry/scaler/config qword"
+    },
+    {
+      "va": "0x11D55C6C8",
+      "stock": "0x0000001600000870",
+      "patch": "0x0000001600000640",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55C700",
+      "stock": "0x0000000000000043",
+      "patch": "0x0000000000000032",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55C708",
+      "stock": "0x00003ED000000044",
+      "patch": "0x00002EE000000032",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55C728",
+      "stock": "0x0000001600000870",
+      "patch": "0x0000001600000640",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55C760",
+      "stock": "0x000000000000002D",
+      "patch": "0x0000000000000021",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55C768",
+      "stock": "0x00002A300000002D",
+      "patch": "0x00001EF000000021",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55D1A8",
+      "stock": "0x0000001500000870",
+      "patch": "0x0000001500000640",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55D1E0",
+      "stock": "0x0000000000000043",
+      "patch": "0x0000000000000032",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55D1E8",
+      "stock": "0x00003ED000000044",
+      "patch": "0x00002EE000000032",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55D208",
+      "stock": "0x0000001500000870",
+      "patch": "0x0000001500000640",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55D240",
+      "stock": "0x000000000000002D",
+      "patch": "0x0000000000000021",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55D248",
+      "stock": "0x00002A300000002D",
+      "patch": "0x00001EF000000021",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55DE68",
+      "stock": "0x0000001400000870",
+      "patch": "0x0000001400000640",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55DEA0",
+      "stock": "0x0000000000000043",
+      "patch": "0x0000000000000032",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55DEA8",
+      "stock": "0x00003ED000000044",
+      "patch": "0x00002EE000000032",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55DEC8",
+      "stock": "0x0000001400000870",
+      "patch": "0x0000001400000640",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55DF00",
+      "stock": "0x000000000000002D",
+      "patch": "0x0000000000000021",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55DF08",
+      "stock": "0x00002A300000002D",
+      "patch": "0x00001EF000000021",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55EF48",
+      "stock": "0x0000001300000870",
+      "patch": "0x0000001300000640",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55EF80",
+      "stock": "0x0000000000000043",
+      "patch": "0x0000000000000032",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55EF88",
+      "stock": "0x00003ED000000044",
+      "patch": "0x00002EE000000032",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55F008",
+      "stock": "0x0000001300000870",
+      "patch": "0x0000001300000640",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55F040",
+      "stock": "0x000000000000002D",
+      "patch": "0x0000000000000021",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55F048",
+      "stock": "0x00002A300000002D",
+      "patch": "0x00001EF000000021",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D562E48",
+      "stock": "0x0000001600000870",
+      "patch": "0x00000016000006C0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D562E80",
+      "stock": "0x0000000000000043",
+      "patch": "0x0000000000000036",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D562E88",
+      "stock": "0x0000430000000044",
+      "patch": "0x0000360000000036",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D562EA8",
+      "stock": "0x0000001600000870",
+      "patch": "0x00000016000006C0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D562EE0",
+      "stock": "0x000000000000002D",
+      "patch": "0x0000000000000024",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D562EE8",
+      "stock": "0x00002D000000002D",
+      "patch": "0x0000240000000024",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D563208",
+      "stock": "0x0000001500000870",
+      "patch": "0x00000015000006C0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D563240",
+      "stock": "0x0000000000000043",
+      "patch": "0x0000000000000036",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D563248",
+      "stock": "0x0000430000000044",
+      "patch": "0x0000360000000036",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D563268",
+      "stock": "0x0000001500000870",
+      "patch": "0x00000015000006C0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D5632A0",
+      "stock": "0x000000000000002D",
+      "patch": "0x0000000000000024",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D5632A8",
+      "stock": "0x00002D000000002D",
+      "patch": "0x0000240000000024",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D563568",
+      "stock": "0x0000001400000870",
+      "patch": "0x00000014000006C0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D5635A0",
+      "stock": "0x0000000000000043",
+      "patch": "0x0000000000000036",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D5635A8",
+      "stock": "0x0000430000000044",
+      "patch": "0x0000360000000036",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D5635C8",
+      "stock": "0x0000001400000870",
+      "patch": "0x00000014000006C0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D563600",
+      "stock": "0x000000000000002D",
+      "patch": "0x0000000000000024",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D563608",
+      "stock": "0x00002D000000002D",
+      "patch": "0x0000240000000024",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D5638C8",
+      "stock": "0x0000001300000870",
+      "patch": "0x00000013000006C0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D563900",
+      "stock": "0x0000000000000043",
+      "patch": "0x0000000000000036",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D563908",
+      "stock": "0x0000430000000044",
+      "patch": "0x0000360000000036",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D563928",
+      "stock": "0x0000001300000870",
+      "patch": "0x00000013000006C0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D563960",
+      "stock": "0x000000000000002D",
+      "patch": "0x0000000000000024",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D563968",
+      "stock": "0x00002D000000002D",
+      "patch": "0x0000240000000024",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D627880",
+      "stock": "0x000000011D62E804",
+      "patch": "0x000000011E5B6040",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D627920",
+      "stock": "0x000000011D62E804",
+      "patch": "0x000000011E5B6040",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D627CE0",
+      "stock": "0x000000011D62E804",
+      "patch": "0x000000011E5B6140",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D627F60",
+      "stock": "0x000000011D62F044",
+      "patch": "0x000000011E5B6080",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D6281E0",
+      "stock": "0x000000011D62F044",
+      "patch": "0x000000011E5B6180",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D628230",
+      "stock": "0x000000011D62F044",
+      "patch": "0x000000011E5B6180",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D628280",
+      "stock": "0x000000011D62EEFA",
+      "patch": "0x000000011E5B61C0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D628320",
+      "stock": "0x000000011D62EEFA",
+      "patch": "0x000000011E5B60C0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62F640",
+      "stock": "0x0000087000000F00",
+      "patch": "0x0000064000000F00",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62F648",
+      "stock": "0x0000087000000F00",
+      "patch": "0x0000064000000F00",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62F780",
+      "stock": "0x0000087000001000",
+      "patch": "0x000006C000001000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62F788",
+      "stock": "0x0000087000001000",
+      "patch": "0x000006C000001000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FB40",
+      "stock": "0x0000044000000F00",
+      "patch": "0x0000034000000F00",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FB48",
+      "stock": "0x0000087000000F00",
+      "patch": "0x0000064000000F00",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FB60",
+      "stock": "0x0000044000000000",
+      "patch": "0x0000034000000000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FB68",
+      "stock": "0x0000043000000F00",
+      "patch": "0x0000030000000F00",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FB70",
+      "stock": "0x0000087000000F00",
+      "patch": "0x0000064000000F00",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FBE0",
+      "stock": "0x000002E000000F00",
+      "patch": "0x0000024000000F00",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FBE8",
+      "stock": "0x0000087000000F00",
+      "patch": "0x0000064000000F00",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FC00",
+      "stock": "0x000002E000000000",
+      "patch": "0x0000024000000000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FC08",
+      "stock": "0x000002E000000F00",
+      "patch": "0x0000020000000F00",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FC10",
+      "stock": "0x0000087000000F00",
+      "patch": "0x0000064000000F00",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FC28",
+      "stock": "0x000005C000000000",
+      "patch": "0x0000044000000000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FC30",
+      "stock": "0x000002B000000F00",
+      "patch": "0x0000020000000F00",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FC38",
+      "stock": "0x0000087000000F00",
+      "patch": "0x0000064000000F00",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FC80",
+      "stock": "0x0000044000001000",
+      "patch": "0x0000038000001000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FC88",
+      "stock": "0x0000087000001000",
+      "patch": "0x000006C000001000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FCA0",
+      "stock": "0x0000044000000000",
+      "patch": "0x0000038000000000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FCA8",
+      "stock": "0x0000043000001000",
+      "patch": "0x0000034000001000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FCB0",
+      "stock": "0x0000087000001000",
+      "patch": "0x000006C000001000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FDC0",
+      "stock": "0x000002E000001000",
+      "patch": "0x0000024000001000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FDC8",
+      "stock": "0x0000087000001000",
+      "patch": "0x000006C000001000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FDE0",
+      "stock": "0x000002E000000000",
+      "patch": "0x0000024000000000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FDE8",
+      "stock": "0x000002E000001000",
+      "patch": "0x0000024000001000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FDF0",
+      "stock": "0x0000087000001000",
+      "patch": "0x000006C000001000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FE08",
+      "stock": "0x000005C000000000",
+      "patch": "0x0000048000000000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FE10",
+      "stock": "0x000002B000001000",
+      "patch": "0x0000024000001000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D62FE18",
+      "stock": "0x0000087000001000",
+      "patch": "0x000006C000001000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D630360",
+      "stock": "0x0000087000000780",
+      "patch": "0x0000064000000780",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D630368",
+      "stock": "0x0000087000000F00",
+      "patch": "0x0000064000000F00",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D630388",
+      "stock": "0x0000087000000780",
+      "patch": "0x0000064000000780",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D630390",
+      "stock": "0x0000087000000F00",
+      "patch": "0x0000064000000F00",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D630720",
+      "stock": "0x0000087000000800",
+      "patch": "0x000006C000000800",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D630728",
+      "stock": "0x0000087000001000",
+      "patch": "0x000006C000001000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D630748",
+      "stock": "0x0000087000000800",
+      "patch": "0x000006C000000800",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D630750",
+      "stock": "0x0000087000001000",
+      "patch": "0x000006C000001000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D6329A0",
+      "stock": "0x0000087000000780",
+      "patch": "0x0000064000000780",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D6329A8",
+      "stock": "0x0000087000000780",
+      "patch": "0x0000064000000780",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D632AA0",
+      "stock": "0x0000087000000800",
+      "patch": "0x000006C000000800",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D632AA8",
+      "stock": "0x0000087000000800",
+      "patch": "0x000006C000000800",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D632F60",
+      "stock": "0x0000087000000F00",
+      "patch": "0x0000064000000F00",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11D632FE0",
+      "stock": "0x0000087000001000",
+      "patch": "0x000006C000001000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "hevc_tile",
+      "desc": "Layer 4: HEVC TILE table / RECTS / WH"
+    },
+    {
+      "va": "0x11E3D78F0",
+      "stock": "0x00000D2800001770",
+      "patch": "0x00000900000015A0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7900",
+      "stock": "0x00000C6000001770",
+      "patch": "0x0000090000001550",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7960",
+      "stock": "0x000008C000000F90",
+      "patch": "0x00000900000015A0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7970",
+      "stock": "0x00000A6000000DD0",
+      "patch": "0x0000090000001550",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7978",
+      "stock": "0x00000A6000000DD0",
+      "patch": "0x00000900000015A0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7998",
+      "stock": "0x00000D2800001770",
+      "patch": "0x00000900000015A0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D79D0",
+      "stock": "0x00000D2800001770",
+      "patch": "0x00000900000015A0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7A08",
+      "stock": "0x000008C000000F90",
+      "patch": "0x00000900000015A0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7A18",
+      "stock": "0x0000088000001020",
+      "patch": "0x0000090000001550",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7A20",
+      "stock": "0x00000A6000000DD0",
+      "patch": "0x00000900000015A0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7A50",
+      "stock": "0x00000C4000001740",
+      "patch": "0x0000090000001550",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7A78",
+      "stock": "0x00000D2800001770",
+      "patch": "0x00000900000015A0",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7A88",
+      "stock": "0x00000BF000001690",
+      "patch": "0x0000090000001550",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11EE172D0",
+      "stock": "0x52810E051A891042",
+      "patch": "0x5280C8051A891042",
+      "stage": "fw",
+      "part": "P09",
+      "name": "p09_vcl_switch",
+      "desc": "Layer 3: P09 Venus VCL sizing switch"
+    },
+    {
+      "va": "0x11EE17418",
+      "stock": "0x52810E0552800007",
+      "patch": "0x5280C80552800007",
+      "stage": "fw",
+      "part": "P09",
+      "name": "p09_vcl_switch",
+      "desc": "Layer 3: P09 Venus VCL sizing switch"
+    }
+  ],
+  "blobs": []
+}

@@ -1,0 +1,73 @@
+{
+  "id": "S14_raw14bit_photo",
+  "name": "真 14-bit RAW 静态读出（sensor mode 数据表路径）",
+  "note": "4 个 qword（共 4 处 edit，每条 8B 写）：still_drv_table[1] 切 14-bit IMX410 驱动 + still_bit_table[1]/[3] 12->14 + GetStillFinalOutputRawBitSize mov w1,#0xc -> #0xe。绕开代码决策门（0x11C83A4A0 / 0x11C84E230 / 0x11C84E24C，v1/v2b/v3 已证伪），改数据表项属性，真机实拍确认像素进入 14-bit 量程",
+  "firmware": "DC-S9 MC8259 FW 0210",
+  "order": [
+    "fw"
+  ],
+  "provenance": {
+    "author": "@blink1xxxx1",
+    "author_url": "https://github.com/blink1xxxx1",
+    "source_pr": "wlxz-v/lumix-s9-mod#4 (still_master_leica_v2_1)",
+    "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+    "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+    "source": "开发者提交/静态画质修复/02_真14-bit_RAW/edits.json（原 PR #4 data/still_master_leica_v2_1.json 拆分，edits 原样不改值）",
+    "extracted_by": "已过实拍/S14_raw14bit_photo（2026-12-15 由实拍证据反向定档）",
+    "verified_offline": "4 个 P06 qword（0x11E3D0E10 / 0x11E3D0E20 / 0x11E3D0E28 / 0x11CC29600）与分区 06 镜像（分区06_压缩主程序LZ4解压_compress_pr_unpacked.bin，base 0x11C336000，md5 048533a331de577fac2bbc2210198a17）逐字节一致；注入前真机 4/4 回读均为原厂值（纯原厂基线，未叠加 S1/photo_safe）",
+    "on_camera": "2026-12-15 00:5x COM3 注入 4 qword，逐字回读 4/4 一致（PATCHED），随后实拍 4 张 RW2（H:/DCIM/105_PANA/P1057974-77）：过曝组 rawpy max=16383、>4095 像素 1,234,768 / 1,091,331；正常组 max=5416 / 6185；四张 IFD0 tag10(BitsPerSample)=14、white_level=16319、black_level=[512,512,512,512]"
+  },
+  "semantics": {
+    "purpose": "让静止像真正以 14-bit 从 IMX410 读出并写入 RW2（原厂仅 12-bit），提升高光余量与后期宽容度",
+    "root_cause": "位深由 sensor mode 数据表项属性决定；代码门 0x11C83A4A0（ISPPM RAW 打包描述符）、0x11C84E230（位深决策链）、0x11C84E24C（v3 单点）只是请求值/元数据值，改它们不改变读出（v1/v2b/v3 三轮实测全 12-bit）",
+    "target_edits": [
+      "0x11E3D0E14 (qword 0x11E3D0E10 +4): still_drv_table[1] drv=1 -> 0 (14-bit IMX410 驱动)",
+      "0x11E3D0E24 (qword 0x11E3D0E20 +4): still_bit_table[1] 12-bit -> 14-bit",
+      "0x11E3D0E2C (qword 0x11E3D0E28 +4): still_bit_table[3] (Elec-Alt) 12-bit -> 14-bit",
+      "0x11CC29604 (qword 0x11CC29600 +4): GetStillFinalOutputRawBitSize mov w1,#0xc -> mov w1,#0xe"
+    ],
+    "acceptance_criteria": "rawpy 解码原始像素突破 4095，过曝组峰值进入 16383 量级；IFD0 tag10=14；白电平 16319；暗部直方图逐值连续（存在奇数/间隔 1 的相邻值）以排除 12bit<<2 高位补零；文件尺寸 +22~31%；无花屏/黑帧/重启",
+    "idempotency": "四点均不在 S1_nr0_full 的 28 个站点内，与 prores_menu_ram / S2..S12 等视频档无地址重叠，可叠加；但必须从统一原厂基线起装，photo_safe 尚未与本组联合实拍",
+    "risk": "14-bit 静止读出使 ESR 读出时间接近翻倍，S9 无机械快门；极端场景可能触发读出超时/果冻加剧。若出现花屏或黑帧判 FAIL_SENSOR_READOUT_LIMIT 并立即 restore",
+    "post_action": "拔 USB 线后切换一次照片风格（如 Standard -> V-Lite -> Standard）强制 R2Y/LTM 与 ISP 位深决策重载；画面质量不因 14-bit 自动提升，收益在高光余量与后期拉伸"
+  },
+  "qwords": [
+    {
+      "va": "0x11E3D0E10",
+      "stock": "0x0000000100000000",
+      "patch": "0x0000000000000000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "still_drv_table_1",
+      "desc": "qword 含 lo32=0x11E3D0E10（全 0，不动）与 hi32=0x11E3D0E14（still_drv_table[1] drv=1 -> 0，切 14-bit IMX410 驱动）"
+    },
+    {
+      "va": "0x11E3D0E20",
+      "stock": "0x0000000C0000000E",
+      "patch": "0x0000000E0000000E",
+      "stage": "fw",
+      "part": "P06",
+      "name": "still_bit_table_1_hi",
+      "desc": "lo32(+0)=0x11E3D0E20 已是 0x0E 不改；hi32(+4)=0x11E3D0E24 即 edits.json 的 still_bit_table[1] 位深 0x0C -> 0x0E（edits.csv 里的 0x11E3D0E24 是 +4 字节内偏移，不是 8B qword 地址）"
+    },
+    {
+      "va": "0x11E3D0E28",
+      "stock": "0x0000000C0000000E",
+      "patch": "0x0000000E0000000E",
+      "stage": "fw",
+      "part": "P06",
+      "name": "still_bit_table_hi_3",
+      "desc": "lo32(+0)=0x11E3D0E28 已是 0x0E 不改；hi32(+4)=0x11E3D0E2C 即 edits.json 的 still_bit_table[3] (Elec-Alt) 位深 0x0C -> 0x0E"
+    },
+    {
+      "va": "0x11CC29600",
+      "stock": "0x5280018152800100",
+      "patch": "0x528001C152800100",
+      "stage": "fw",
+      "part": "P06",
+      "name": "GetStillFinalOutputRawBitSize",
+      "desc": "lo32=0x11CC29600 movz w0,#0x8（不动），hi32=0x11CC29604 movz w1,#0xC -> #0xE（最终 RAW 输出位深请求 14）"
+    }
+  ],
+  "blobs": []
+}

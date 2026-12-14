@@ -1,0 +1,67 @@
+{
+  "id": "bt_flash_ble_fixed",
+  "name": "蓝牙闪光灯 · 固定功率快门同步钩（56 B 最小版）",
+  "note": "56 B 最小快门→BLE 触发 trampoline @ 0x11E5B7000（固定功率版）：挂钩 P06 0x11CBFF970，每次快门把共享邮箱 0x10169F100 +0x0C 的 trigger_seq 加 1 后跳回原厂；效果自观",
+  "summary": "固定功率快门→BLE 触发同步钩（56 B 最小版）；效果自观",
+  "firmware": "DC-S9 MC8259 FW 0210",
+  "track": "Track BT-Flash / 蓝牙闪光灯",
+  "risk": 3,
+  "flags": [
+    "bluetooth",
+    "needs_ble_lamp",
+    "effect_self_observe"
+  ],
+  "order": [
+    "fw"
+  ],
+  "provenance": {
+    "author": "@blink1xxxx1",
+    "author_url": "https://github.com/blink1xxxx1",
+    "source_pr": "wlxz-v/lumix-s9-mod#4 (tools/bt_flash)",
+    "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+    "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+    "source": "开发者提交/蓝牙闪光灯/bt_flash/hook_shutter_ble_flash.py",
+    "extracted_by": "tools/_gen_bt_flash.py（2026-12-15 归档）",
+    "verified_offline": "56 B trampoline 由原脚本 build_trampoline() 重新生成，与归档 bin 的 sha256 相符；14 条指令逐字核对（stp/…/dc civac/dsb sy/bl/ldp/ret）",
+    "on_camera": "提交作者 @blink1xxxx1 称已完成实拍（本仓未见独立实拍证据文件，归档依据为作者声明）；效果自观",
+    "effect_note": "效果自观"
+  },
+  "semantics": {
+    "purpose": "最小化快门→BLE 同步：每次快门让 trigger_seq++；亮度/脉宽取邮箱当前值（由 hotpatch 侧默认 100% / 200 ms）",
+    "mailbox": {
+      "MAILBOX_VA": "0x10169f100",
+      "trigger_seq_off": "0x0C",
+      "op": "ldr w10,[x9,#0xc]; add w10,w10,#1; str w10,[x9,#0xc]; dc civac x9; dsb sy"
+    },
+    "cli": {
+      "--dry-run": "只打印反汇编",
+      "--restore": "写回原厂 BL"
+    },
+    "effect_note": "效果自观",
+    "known_notes": [
+      "本最小版不检查邮箱 magic / state==4：灯未就绪时按快门也会让 trigger_seq 递增（历史复核意见）",
+      "与 ADI 版二选一（同一入口 0x11CBFF970）；ADI 版安装时会把已装的 BLE hook 静默接管"
+    ],
+    "restore": "eq 写 0x11CBFF970 低 32 位回原厂 BL 0x9400A764；RAM-only，断电即复原"
+  },
+  "qwords": [
+    {
+      "va": "0x11cbff970",
+      "part": "P06",
+      "name": "ble_fixed_shutter_hook_bl",
+      "width": 32,
+      "stock_word": "0x9400A764",
+      "patch_word": "0x9466DDA4",
+      "desc": "0x11CBFF970 低 32 位：bl 0x11CC29700 → bl 0x11E5B7000（高 32 位原样保留，只写低字）"
+    }
+  ],
+  "blobs": [
+    {
+      "name": "ble_fixed_tramp",
+      "va": "0x11e5b7000",
+      "size": 56,
+      "file": "ble_flash_tramp.bin",
+      "sha256": "7b6cf88f99fba5a24a248ffd296cdb28987cb2b09649322b04a24c0d405dd2c3"
+    }
+  ]
+}

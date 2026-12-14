@@ -1,0 +1,359 @@
+{
+  "id": "X422_4K_OG_50p",
+  "name": "Track X4 · 4K Open Gate 变形宽银幕 50p (H.264 10-bit 4:2:2)",
+  "note": "编码器保持原厂 UHD50 3840×2160，传感器 5952×3968(3:2) 压入 16:9（37 个改动 qword，含 200M 码率覆盖）",
+  "firmware": "DC-S9 MC8259 FW 0210",
+  "order": [
+    "scratch",
+    "fw"
+  ],
+  "provenance": {
+    "author": "@Roadless",
+    "source": "tools/mlmode_s9_422_exp.py (EXPERIMENTAL_MODES['x422_4k_og_50p'], _set_bps('x422_4k_og_50p'))",
+    "extracted_by": "build_verified_modules.py",
+    "verified_offline": "37 个改动 qword 与 mlmode_s9_422_exp install/status（含 200M 码率覆盖）及 P06/P09 镜像逐字节一致",
+    "on_camera": "2026-12-09 真机 PASS：P1057915.MOV = H.264 High 4:2:2 3840x2160 @50.000p yuv422p10le 199.5 Mbps (480 帧 / 9.6s)"
+  },
+  "semantics": {
+    "menu": "MOV · 4K (3840x2160) 50p · H.264 10-bit 4:2:2 · 200M，切走再切回一次",
+    "chroma_sampling": "H.264 High 4:2:2 (yuv422p10le)",
+    "geometry": "3:2 全幅 5952x3968 非等比压入 3840x2160（16:9）；取景与回放纵向压扁属预期，后期无损校正：ffmpeg -i IN.MOV -c copy -aspect 3:2 OUT.mov（SAR 27:32 / DAR 3:2）",
+    "note_37_vs_21": "含 MODE_BPS 200M 码率覆盖共 37 条改动（与 docs/26 实测 status PATCHED 37 / OTHER 0 完全一致）"
+  },
+  "qwords": [
+    {
+      "va": "0x11E5B6000",
+      "stock": "0x0000000000000000",
+      "patch": "0x00000000003C0002",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_4k_ctu",
+      "desc": "Scratch RAM: 4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11E5B6040",
+      "stock": "0x0000000000000000",
+      "patch": "0x0011001100110004",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_4k_ctu",
+      "desc": "Scratch RAM: 4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11E5B6080",
+      "stock": "0x0000000000000000",
+      "patch": "0x0009000900090008",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_4k_ctu",
+      "desc": "Scratch RAM: 4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11E5B6088",
+      "stock": "0x0000000000000000",
+      "patch": "0x0008000800080009",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_4k_ctu",
+      "desc": "Scratch RAM: 4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11E5B60C0",
+      "stock": "0x0000000000000000",
+      "patch": "0x000B000C000C0006",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_4k_ctu",
+      "desc": "Scratch RAM: 4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11E5B60C8",
+      "stock": "0x0000000000000000",
+      "patch": "0x00000000000B000B",
+      "stage": "scratch",
+      "part": "scratch-ctu",
+      "name": "scr_4k_ctu",
+      "desc": "Scratch RAM: 4K HEVC CTU col/row array"
+    },
+    {
+      "va": "0x11CA8E130",
+      "stock": "0x5280F000B9000420",
+      "patch": "0x5280CA80B9000420",
+      "stage": "fw",
+      "part": "P06",
+      "name": "fw_qword",
+      "desc": "P06/P09 firmware geometry/scaler/config qword"
+    },
+    {
+      "va": "0x11D55F448",
+      "stock": "0x23C3460000000000",
+      "patch": "0x0BEBC20000000000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55F450",
+      "stock": "0x00000000000927C0",
+      "patch": "0x0000000000030D40",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55F4A8",
+      "stock": "0x2FAF080000000000",
+      "patch": "0x0BEBC20000000000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55F4B0",
+      "stock": "0x00000000000C3500",
+      "patch": "0x0000000000030D40",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55F688",
+      "stock": "0x23C3460000000000",
+      "patch": "0x0BEBC20000000000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55F690",
+      "stock": "0x00000000000927C0",
+      "patch": "0x0000000000030D40",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55F6E8",
+      "stock": "0x2FAF080000000000",
+      "patch": "0x0BEBC20000000000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55F6F0",
+      "stock": "0x00000000000C3500",
+      "patch": "0x0000000000030D40",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55FAA8",
+      "stock": "0x23C3460000000000",
+      "patch": "0x0BEBC20000000000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55FAB0",
+      "stock": "0x00000000000927C0",
+      "patch": "0x0000000000030D40",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55FB08",
+      "stock": "0x2FAF080000000000",
+      "patch": "0x0BEBC20000000000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D55FB10",
+      "stock": "0x00000000000C3500",
+      "patch": "0x0000000000030D40",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D5605E8",
+      "stock": "0x23C3460000000000",
+      "patch": "0x0BEBC20000000000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D5605F0",
+      "stock": "0x00000000000927C0",
+      "patch": "0x0000000000030D40",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D560648",
+      "stock": "0x2FAF080000000000",
+      "patch": "0x0BEBC20000000000",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11D560650",
+      "stock": "0x00000000000C3500",
+      "patch": "0x0000000000030D40",
+      "stage": "fw",
+      "part": "P06",
+      "name": "enc_desc",
+      "desc": "Layer 4: Encoder DESC geometry/fps/bitrate record"
+    },
+    {
+      "va": "0x11E3CD9E0",
+      "stock": "0x0000000E00000008",
+      "patch": "0x0000000800000008",
+      "stage": "fw",
+      "part": "P06",
+      "name": "sensor_lut",
+      "desc": "Layer 1: Master Sensor-Mode LUT slot"
+    },
+    {
+      "va": "0x11E3CD9E8",
+      "stock": "0x0000000E0000000E",
+      "patch": "0x0000000800000008",
+      "stage": "fw",
+      "part": "P06",
+      "name": "sensor_lut",
+      "desc": "Layer 1: Master Sensor-Mode LUT slot"
+    },
+    {
+      "va": "0x11E3CD9F0",
+      "stock": "0x000000010000000E",
+      "patch": "0x0000000100000008",
+      "stage": "fw",
+      "part": "P06",
+      "name": "sensor_lut",
+      "desc": "Layer 1: Master Sensor-Mode LUT slot"
+    },
+    {
+      "va": "0x11E3CDAB0",
+      "stock": "0x0000000E0000FFFF",
+      "patch": "0x000000080000FFFF",
+      "stage": "fw",
+      "part": "P06",
+      "name": "sensor_lut",
+      "desc": "Layer 1: Master Sensor-Mode LUT slot"
+    },
+    {
+      "va": "0x11E3CDAB8",
+      "stock": "0x0000000E0000000E",
+      "patch": "0x0000000800000008",
+      "stage": "fw",
+      "part": "P06",
+      "name": "sensor_lut",
+      "desc": "Layer 1: Master Sensor-Mode LUT slot"
+    },
+    {
+      "va": "0x11E3CDAC0",
+      "stock": "0x0000000D0000000E",
+      "patch": "0x0000000D00000008",
+      "stage": "fw",
+      "part": "P06",
+      "name": "sensor_lut",
+      "desc": "Layer 1: Master Sensor-Mode LUT slot"
+    },
+    {
+      "va": "0x11E3D78F0",
+      "stock": "0x00000D2800001770",
+      "patch": "0x00000F8000001740",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7958",
+      "stock": "0x00000A6000000F90",
+      "patch": "0x00000F8000001740",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7960",
+      "stock": "0x000008C000000F90",
+      "patch": "0x00000F8000001740",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7998",
+      "stock": "0x00000D2800001770",
+      "patch": "0x00000F8000001740",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D79D0",
+      "stock": "0x00000D2800001770",
+      "patch": "0x00000F8000001740",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7A00",
+      "stock": "0x00000A6000000F90",
+      "patch": "0x00000F8000001740",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7A08",
+      "stock": "0x000008C000000F90",
+      "patch": "0x00000F8000001740",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    },
+    {
+      "va": "0x11E3D7A78",
+      "stock": "0x00000D2800001770",
+      "patch": "0x00000F8000001740",
+      "stage": "fw",
+      "part": "P06",
+      "name": "isp_crop_tbl",
+      "desc": "Layer 2: ISP crop matrix entry"
+    }
+  ],
+  "blobs": []
+}

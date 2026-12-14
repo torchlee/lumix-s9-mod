@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/sh
-# LUMIX DC-S9 网页激活器 · Termux 启动器（安卓）
-# 用法：把 dist_web/ 拷到手机（如 ~/s9web），再 sh 启动网页激活器.sh
+# LUMIX DC-S9 Verified Module Activator · Termux launcher (Android) / 已过实拍模块激活器
+# 用法：把 dist/web/ 拷到手机（如 ~/s9web），再 sh 启动网页激活器.sh
 # 前提：pkg install python
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -11,8 +11,8 @@ if ! command -v python >/dev/null 2>&1; then
   exit 1
 fi
 
-echo "从 $DIR/dist_web 起服务 http://127.0.0.1:$PORT/"
-echo "用 Chrome 打开 http://127.0.0.1:$PORT/  （localhost 才算安全上下文）"
-echo "按 Ctrl-C 停止"
+echo "Serving $DIR/dist/web at http://127.0.0.1:$PORT/  (从 $DIR/dist/web 起服务)"
+echo "Open in Chrome: http://127.0.0.1:$PORT/  ·  用 Chrome 打开（localhost 才算安全上下文）"
+echo "Ctrl-C to stop / 按 Ctrl-C 停止 · 功能激活 Feature activation / 视频制式 Video formats"
 
-cd "$DIR/dist_web" && exec python -m http.server $PORT --bind 127.0.0.1
+cd "$DIR/dist/web" && exec python -m http.server $PORT --bind 127.0.0.1

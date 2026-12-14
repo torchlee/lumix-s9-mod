@@ -1,0 +1,47 @@
+{
+  "name": "still_fix_05_IM_JPEG_超精细_Q97",
+  "target_model": "DC-S9",
+  "target_fw": "0210",
+  "feature_id": "05",
+  "feature_title": "IM_JPEG 超精细 Q97",
+  "source_pack": "still_master_leica_v2_1",
+  "description": "JPG_SF_1..5 改 JPEG 量化表缩放：Luma [2..18]→[1..9]、Chrm [2..16]→[1..8]、最小步长 1 下限、舍入移位。",
+  "post_action": "拔掉 USB 线切换一次照片风格重载 R2Y/LTM，即享 100% 对称无分块超精细 Q97 JPG + 真 14-bit RAW",
+  "edits": [
+    {
+      "va": "0x11D33A7D8",
+      "kind": "arm64",
+      "expected": "0x510004A4",
+      "patched": "0x110004A5",
+      "note": "JPG_SF_1: add w5,w5,#1 (JPEG量化表全局除2 -> Luma [2..18]->[1..9], Chrm [2..16]->[1..8] 真Q96-97超精细)"
+    },
+    {
+      "va": "0x11D33A7DC",
+      "kind": "arm64",
+      "expected": "0x52800021",
+      "patched": "0x510004A4",
+      "note": "JPG_SF_2: sub w4,w5,#1 (精确四舍五入位移)"
+    },
+    {
+      "va": "0x11D33A7E0",
+      "kind": "arm64",
+      "expected": "0x1AC42024",
+      "patched": "0x52800021",
+      "note": "JPG_SF_3: mov w1,#1 (保留最小量化步长=1下限)"
+    },
+    {
+      "va": "0x11D33A7E4",
+      "kind": "arm64",
+      "expected": "0x710000BF",
+      "patched": "0x1AC42024",
+      "note": "JPG_SF_4: lsl w4,w1,w4 (rounding = 1 << (shift-1))"
+    },
+    {
+      "va": "0x11D33A7E8",
+      "kind": "arm64",
+      "expected": "0x1A9F1084",
+      "patched": "0xD503201F",
+      "note": "JPG_SF_5: nop"
+    }
+  ]
+}

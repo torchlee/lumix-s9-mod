@@ -4,7 +4,7 @@ on:
   push:
     branches: [master]
     paths:
-      - 'dist_web/**'
+      - 'dist/web/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -26,10 +26,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Stage dist_web as site root
+      - name: Stage dist/web as site root
         run: |
           mkdir -p _site
-          cp -r dist_web/. _site/
+          cp -r dist/web/. _site/
           # 构建用的分片源文件不对外发（页面已把 CSS/JS 内联进 index.html）
           rm -f _site/_app.js _site/_body.html _site/_style.css
       - name: Setup Pages

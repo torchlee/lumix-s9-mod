@@ -91,7 +91,7 @@ RAM 表补丁能成立的根本原因）。真正缺的只有一环——**冷�
 
 ---
 
-## 5 落地内容（dist_emmc）
+## 5 落地内容（dist/emmc）
 
 imgs 2048B 布局（`imgs[k]` → RAM `0x11E5AA2D0 + (k-1)`）：
 
@@ -146,7 +146,7 @@ eMMC 载荷装上去之后，唯一有保证的回滚是官方 `.UPD`。官方�
 
 ```bat
 python mls9keep.py build
-rem 产物在 dist_keep\emmc\：install-1..4 + install-6
+rem 产物在 dist/keep\emmc\：install-1..4 + install-6
 python mls9emmcd.py selftest
 rem 真机：按 docs/10 的 7 步顺序单步写，先只写 install-1 验证 FNV 链
 ```
@@ -156,7 +156,7 @@ rem 真机：按 docs/10 的 7 步顺序单步写，先只写 install-1 验证 F
 ```bat
 rem 改 mls9txt 的补丁集 → 重新生成快照 → 只换卡上的 S9KEEP.DAT
 python mls9keep.py build
-rem 把 dist_keep\S9KEEP.DAT 拷到卡根目录，覆盖旧的即可
+rem 把 dist/keep\S9KEEP.DAT 拷到卡根目录，覆盖旧的即可
 ```
 
 **eMMC 一步都不用再动。** 改错了最简单的恢复 = 拔卡（boot 段读不到文件返回

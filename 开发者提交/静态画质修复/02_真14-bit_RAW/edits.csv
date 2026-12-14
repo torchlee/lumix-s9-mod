@@ -1,0 +1,5 @@
+index,va,kind,expected,patched,note
+0,0x11E3D0E14,u32,0x00000001,0x00000000,"still_drv_table[1] (Elec): drv=1 -> drv=0 (14-bit IMX410)"
+1,0x11E3D0E24,u32,0x0000000C,0x0000000E,"still_bit_table[1] (Elec): 12-bit -> 14-bit"
+2,0x11E3D0E2C,u32,0x0000000C,0x0000000E,"still_bit_table[3] (Elec-Alt): 12-bit -> 14-bit"
+3,0x11CC29604,arm64,0x52800181,0x528001C1,"GetStillFinalOutputRawBitSize: mov w1,#0xc -> mov w1,#0xe (14-bit RW2)"

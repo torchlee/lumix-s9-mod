@@ -1,0 +1,1540 @@
+{
+  "id": "still_jpeg_dezz",
+  "name": "双重 ZigZag 量化表修复（JPEG Chrm/Luma DeZZ）",
+  "note": "58 个 qword（109 处 edit 归并），JPEG_Chrm_DeZZ 58 条 + JPEG_Luma_DeZZ 51 条，修复原厂双重 ZigZag 错位、水平/垂直对称；机内 JPEG 的量化表索引不再被二次 ZigZag，块对称性与色度伪影改善；效果自观",
+  "firmware": "DC-S9 MC8259 FW 0210",
+  "order": [
+    "fw"
+  ],
+  "track": "Track S / 静态画质",
+  "risk": 2,
+  "flags": [
+    "needs_style_reload"
+  ],
+  "summary": "JPEG_Chrm_DeZZ 58 条 + JPEG_Luma_DeZZ 51 条，修复原厂双重 ZigZag 错位、水平/垂直对称；效果自观",
+  "provenance": {
+    "author": "@blink1xxxx1",
+    "author_url": "https://github.com/blink1xxxx1",
+    "source_pr": "wlxz-v/lumix-s9-mod#4 (still_master_leica_v2_1)",
+    "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+    "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+    "source": "开发者提交/静态画质修复/06_双重ZigZag量化表修复/edits.json（原 PR #4 data/still_master_leica_v2_1.json 拆分，edits 原样不改值）",
+    "extracted_by": "tools/_gen_still_stages.py（2026-12-15 按用户实拍确认归档）",
+    "verified_offline": "58 个 qword 的 stock 与分区镜像逐字节一致（不符 0 处）；109 处 edit 归并为 58 个写入点（51 条 eq 整写 + 7 条 ed 半字写），半字写的未触及半字保持原厂值",
+    "on_camera": "2026-12-15 用户实拍通过，确认对称色度与块伪影改善、文件正常可解码，故收入已过实拍",
+    "observed": "水平/垂直块对称改善，色度块伪影下降；无错色/错位、无解码报错"
+  },
+  "semantics": {
+    "purpose": "修正 IM_JPEG 量化表的下标映射，消除「索引被 ZigZag 两次」导致的错位",
+    "acceptance_criteria": "先确认 JPEG/RAW 可正常保存、解码无报错；拍原厂 vs 本组同场景同档照片（细密彩色/黑白周期纹样、文字、自然高频、平滑渐变），100% 放大做量化对照：块伪影、错色/错位、对角与水平/垂直保真是否改善",
+    "idempotency": "与 still_jpeg_q97 地址不重叠，可叠加（推荐一同安装）；与 ProRes / 视频档无重叠",
+    "risk": "58 个 qword 里大量条目是 u32 半字写；本模块已把 109 条 u32 归并成 58 个整 qword 写，并逐条核对了未触及半字（见 spec 的 merge_check）。禁止用 ed 逐条半字写来复现本表——本模块只提供 eq 整 qword 写",
+    "overlap": "与 S1_nr0_full / photo_safe 无重叠；与 still_jpeg_q97 地址不重叠",
+    "post_action": "拔 USB 线后切换一次照片风格；建议与 still_jpeg_q97 联合安装",
+    "needs_trigger": "写完需在相机菜单里切换一次照片风格（或退出重进照片风格），让 R2Y/LTM/ISP 重载结构"
+  },
+  "qwords": [
+    {
+      "va": "0x11E5771E0",
+      "stock": "0x0000000200000000",
+      "patch": "0x0000000400000000",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11E5771E4",
+          "kind": "u32",
+          "value": "0x00000004"
+        }
+      ],
+      "parts": [
+        "0x11E5771E4 (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[3]",
+      "desc": "0x11E5771E4 = 0x00000002 -> 0x00000004",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5771E8",
+      "stock": "0x0000000200000002",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E5771E8",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E5771E8",
+        "0x11E5771EC (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[4]/JPEG_Chrm_DeZZ[5]",
+      "desc": "0x11E5771E8 = 0x00000002 -> 0x00000006; 0x11E5771EC = 0x00000002 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5771F0",
+      "stock": "0x0000000200000004",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E5771F0",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E5771F0",
+        "0x11E5771F4 (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[6]/JPEG_Chrm_DeZZ[7]",
+      "desc": "0x11E5771F0 = 0x00000004 -> 0x00000006; 0x11E5771F4 = 0x00000002 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5771F8",
+      "stock": "0x0000000400000000",
+      "patch": "0x0000000200000000",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11E5771FC",
+          "kind": "u32",
+          "value": "0x00000002"
+        }
+      ],
+      "parts": [
+        "0x11E5771FC (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[9]",
+      "desc": "0x11E5771FC = 0x00000004 -> 0x00000002",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577200",
+      "stock": "0x0000000000000009",
+      "patch": "0x0000000000000002",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11E577200",
+          "kind": "u32",
+          "value": "0x00000002"
+        }
+      ],
+      "parts": [
+        "0x11E577200"
+      ],
+      "name": "JPEG_Chrm_DeZZ[10]",
+      "desc": "0x11E577200 = 0x00000009 -> 0x00000002",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577208",
+      "stock": "0x0000000000000005",
+      "patch": "0x0000000000000006",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11E577208",
+          "kind": "u32",
+          "value": "0x00000006"
+        }
+      ],
+      "parts": [
+        "0x11E577208"
+      ],
+      "name": "JPEG_Chrm_DeZZ[12]",
+      "desc": "0x11E577208 = 0x00000005 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577210",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577210",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E577210",
+        "0x11E577214 (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[14]/JPEG_Chrm_DeZZ[15]",
+      "desc": "0x11E577210 = 0x00000009 -> 0x00000006; 0x11E577214 = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577218",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000200000002",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577218",
+          "kind": "qword",
+          "value": "0x0000000200000002"
+        }
+      ],
+      "parts": [
+        "0x11E577218",
+        "0x11E57721C (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[16]/JPEG_Chrm_DeZZ[17]",
+      "desc": "0x11E577218 = 0x00000009 -> 0x00000002; 0x11E57721C = 0x00000009 -> 0x00000002",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577220",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000005",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577220",
+          "kind": "qword",
+          "value": "0x0000000600000005"
+        }
+      ],
+      "parts": [
+        "0x11E577220",
+        "0x11E577224 (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[18]/JPEG_Chrm_DeZZ[19]",
+      "desc": "0x11E577220 = 0x00000009 -> 0x00000005; 0x11E577224 = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577228",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577228",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E577228",
+        "0x11E57722C (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[20]/JPEG_Chrm_DeZZ[21]",
+      "desc": "0x11E577228 = 0x00000009 -> 0x00000006; 0x11E57722C = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577230",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577230",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E577230",
+        "0x11E577234 (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[22]/JPEG_Chrm_DeZZ[23]",
+      "desc": "0x11E577230 = 0x00000009 -> 0x00000006; 0x11E577234 = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577238",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000004",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577238",
+          "kind": "qword",
+          "value": "0x0000000600000004"
+        }
+      ],
+      "parts": [
+        "0x11E577238",
+        "0x11E57723C (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[24]/JPEG_Chrm_DeZZ[25]",
+      "desc": "0x11E577238 = 0x00000009 -> 0x00000004; 0x11E57723C = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577240",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577240",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E577240",
+        "0x11E577244 (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[26]/JPEG_Chrm_DeZZ[27]",
+      "desc": "0x11E577240 = 0x00000009 -> 0x00000006; 0x11E577244 = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577248",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577248",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E577248",
+        "0x11E57724C (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[28]/JPEG_Chrm_DeZZ[29]",
+      "desc": "0x11E577248 = 0x00000009 -> 0x00000006; 0x11E57724C = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577250",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577250",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E577250",
+        "0x11E577254 (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[30]/JPEG_Chrm_DeZZ[31]",
+      "desc": "0x11E577250 = 0x00000009 -> 0x00000006; 0x11E577254 = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577258",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577258",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E577258",
+        "0x11E57725C (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[32]/JPEG_Chrm_DeZZ[33]",
+      "desc": "0x11E577258 = 0x00000009 -> 0x00000006; 0x11E57725C = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577260",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577260",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E577260",
+        "0x11E577264 (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[34]/JPEG_Chrm_DeZZ[35]",
+      "desc": "0x11E577260 = 0x00000009 -> 0x00000006; 0x11E577264 = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577268",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577268",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E577268",
+        "0x11E57726C (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[36]/JPEG_Chrm_DeZZ[37]",
+      "desc": "0x11E577268 = 0x00000009 -> 0x00000006; 0x11E57726C = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577270",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577270",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E577270",
+        "0x11E577274 (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[38]/JPEG_Chrm_DeZZ[39]",
+      "desc": "0x11E577270 = 0x00000009 -> 0x00000006; 0x11E577274 = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577278",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577278",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E577278",
+        "0x11E57727C (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[40]/JPEG_Chrm_DeZZ[41]",
+      "desc": "0x11E577278 = 0x00000009 -> 0x00000006; 0x11E57727C = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577280",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577280",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E577280",
+        "0x11E577284 (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[42]/JPEG_Chrm_DeZZ[43]",
+      "desc": "0x11E577280 = 0x00000009 -> 0x00000006; 0x11E577284 = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577288",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577288",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E577288",
+        "0x11E57728C (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[44]/JPEG_Chrm_DeZZ[45]",
+      "desc": "0x11E577288 = 0x00000009 -> 0x00000006; 0x11E57728C = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577290",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577290",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E577290",
+        "0x11E577294 (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[46]/JPEG_Chrm_DeZZ[47]",
+      "desc": "0x11E577290 = 0x00000009 -> 0x00000006; 0x11E577294 = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577298",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577298",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E577298",
+        "0x11E57729C (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[48]/JPEG_Chrm_DeZZ[49]",
+      "desc": "0x11E577298 = 0x00000009 -> 0x00000006; 0x11E57729C = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5772A0",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E5772A0",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E5772A0",
+        "0x11E5772A4 (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[50]/JPEG_Chrm_DeZZ[51]",
+      "desc": "0x11E5772A0 = 0x00000009 -> 0x00000006; 0x11E5772A4 = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5772A8",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E5772A8",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E5772A8",
+        "0x11E5772AC (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[52]/JPEG_Chrm_DeZZ[53]",
+      "desc": "0x11E5772A8 = 0x00000009 -> 0x00000006; 0x11E5772AC = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5772B0",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E5772B0",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E5772B0",
+        "0x11E5772B4 (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[54]/JPEG_Chrm_DeZZ[55]",
+      "desc": "0x11E5772B0 = 0x00000009 -> 0x00000006; 0x11E5772B4 = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5772B8",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E5772B8",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E5772B8",
+        "0x11E5772BC (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[56]/JPEG_Chrm_DeZZ[57]",
+      "desc": "0x11E5772B8 = 0x00000009 -> 0x00000006; 0x11E5772BC = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5772C0",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E5772C0",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E5772C0",
+        "0x11E5772C4 (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[58]/JPEG_Chrm_DeZZ[59]",
+      "desc": "0x11E5772C0 = 0x00000009 -> 0x00000006; 0x11E5772C4 = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5772C8",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E5772C8",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E5772C8",
+        "0x11E5772CC (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[60]/JPEG_Chrm_DeZZ[61]",
+      "desc": "0x11E5772C8 = 0x00000009 -> 0x00000006; 0x11E5772CC = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5772D0",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000600000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E5772D0",
+          "kind": "qword",
+          "value": "0x0000000600000006"
+        }
+      ],
+      "parts": [
+        "0x11E5772D0",
+        "0x11E5772D4 (+4)"
+      ],
+      "name": "JPEG_Chrm_DeZZ[62]/JPEG_Chrm_DeZZ[63]",
+      "desc": "0x11E5772D0 = 0x00000009 -> 0x00000006; 0x11E5772D4 = 0x00000009 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5772E8",
+      "stock": "0x0000000100000001",
+      "patch": "0x0000000300000002",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E5772E8",
+          "kind": "qword",
+          "value": "0x0000000300000002"
+        }
+      ],
+      "parts": [
+        "0x11E5772E8",
+        "0x11E5772EC (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[4]/JPEG_Luma_DeZZ[5]",
+      "desc": "0x11E5772E8 = 0x00000001 -> 0x00000002; 0x11E5772EC = 0x00000001 -> 0x00000003",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5772F0",
+      "stock": "0x0000000100000001",
+      "patch": "0x0000000500000004",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E5772F0",
+          "kind": "qword",
+          "value": "0x0000000500000004"
+        }
+      ],
+      "parts": [
+        "0x11E5772F0",
+        "0x11E5772F4 (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[6]/JPEG_Luma_DeZZ[7]",
+      "desc": "0x11E5772F0 = 0x00000001 -> 0x00000004; 0x11E5772F4 = 0x00000001 -> 0x00000005",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577300",
+      "stock": "0x0000000100000002",
+      "patch": "0x0000000200000001",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577300",
+          "kind": "qword",
+          "value": "0x0000000200000001"
+        }
+      ],
+      "parts": [
+        "0x11E577300",
+        "0x11E577304 (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[10]/JPEG_Luma_DeZZ[11]",
+      "desc": "0x11E577300 = 0x00000002 -> 0x00000001; 0x11E577304 = 0x00000001 -> 0x00000002",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577308",
+      "stock": "0x0000000200000001",
+      "patch": "0x0000000500000002",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577308",
+          "kind": "qword",
+          "value": "0x0000000500000002"
+        }
+      ],
+      "parts": [
+        "0x11E577308",
+        "0x11E57730C (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[12]/JPEG_Luma_DeZZ[13]",
+      "desc": "0x11E577308 = 0x00000001 -> 0x00000002; 0x11E57730C = 0x00000002 -> 0x00000005",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577310",
+      "stock": "0x0000000300000002",
+      "patch": "0x0000000600000005",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577310",
+          "kind": "qword",
+          "value": "0x0000000600000005"
+        }
+      ],
+      "parts": [
+        "0x11E577310",
+        "0x11E577314 (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[14]/JPEG_Luma_DeZZ[15]",
+      "desc": "0x11E577310 = 0x00000002 -> 0x00000005; 0x11E577314 = 0x00000003 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577318",
+      "stock": "0x0000000200000002",
+      "patch": "0x0000000100000001",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577318",
+          "kind": "qword",
+          "value": "0x0000000100000001"
+        }
+      ],
+      "parts": [
+        "0x11E577318",
+        "0x11E57731C (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[16]/JPEG_Luma_DeZZ[17]",
+      "desc": "0x11E577318 = 0x00000002 -> 0x00000001; 0x11E57731C = 0x00000002 -> 0x00000001",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577320",
+      "stock": "0x0000000000000002",
+      "patch": "0x0000000000000001",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11E577320",
+          "kind": "u32",
+          "value": "0x00000001"
+        }
+      ],
+      "parts": [
+        "0x11E577320"
+      ],
+      "name": "JPEG_Luma_DeZZ[18]",
+      "desc": "0x11E577320 = 0x00000002 -> 0x00000001",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577328",
+      "stock": "0x0000000400000002",
+      "patch": "0x0000000500000003",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577328",
+          "kind": "qword",
+          "value": "0x0000000500000003"
+        }
+      ],
+      "parts": [
+        "0x11E577328",
+        "0x11E57732C (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[20]/JPEG_Luma_DeZZ[21]",
+      "desc": "0x11E577328 = 0x00000002 -> 0x00000003; 0x11E57732C = 0x00000004 -> 0x00000005",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577330",
+      "stock": "0x0000000300000003",
+      "patch": "0x0000000500000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577330",
+          "kind": "qword",
+          "value": "0x0000000500000006"
+        }
+      ],
+      "parts": [
+        "0x11E577330",
+        "0x11E577334 (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[22]/JPEG_Luma_DeZZ[23]",
+      "desc": "0x11E577330 = 0x00000003 -> 0x00000006; 0x11E577334 = 0x00000003 -> 0x00000005",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577338",
+      "stock": "0x0000000300000002",
+      "patch": "0x0000000100000001",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577338",
+          "kind": "qword",
+          "value": "0x0000000100000001"
+        }
+      ],
+      "parts": [
+        "0x11E577338",
+        "0x11E57733C (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[24]/JPEG_Luma_DeZZ[25]",
+      "desc": "0x11E577338 = 0x00000002 -> 0x00000001; 0x11E57733C = 0x00000003 -> 0x00000001",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577340",
+      "stock": "0x0000000400000005",
+      "patch": "0x0000000200000002",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577340",
+          "kind": "qword",
+          "value": "0x0000000200000002"
+        }
+      ],
+      "parts": [
+        "0x11E577340",
+        "0x11E577344 (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[26]/JPEG_Luma_DeZZ[27]",
+      "desc": "0x11E577340 = 0x00000005 -> 0x00000002; 0x11E577344 = 0x00000004 -> 0x00000002",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577348",
+      "stock": "0x0000000500000005",
+      "patch": "0x0000000700000004",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577348",
+          "kind": "qword",
+          "value": "0x0000000700000004"
+        }
+      ],
+      "parts": [
+        "0x11E577348",
+        "0x11E57734C (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[28]/JPEG_Luma_DeZZ[29]",
+      "desc": "0x11E577348 = 0x00000005 -> 0x00000004; 0x11E57734C = 0x00000005 -> 0x00000007",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577350",
+      "stock": "0x0000000400000005",
+      "patch": "0x0000000500000007",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577350",
+          "kind": "qword",
+          "value": "0x0000000500000007"
+        }
+      ],
+      "parts": [
+        "0x11E577350",
+        "0x11E577354 (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[30]/JPEG_Luma_DeZZ[31]",
+      "desc": "0x11E577350 = 0x00000005 -> 0x00000007; 0x11E577354 = 0x00000004 -> 0x00000005",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577358",
+      "stock": "0x0000000500000005",
+      "patch": "0x0000000200000002",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577358",
+          "kind": "qword",
+          "value": "0x0000000200000002"
+        }
+      ],
+      "parts": [
+        "0x11E577358",
+        "0x11E57735C (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[32]/JPEG_Luma_DeZZ[33]",
+      "desc": "0x11E577358 = 0x00000005 -> 0x00000002; 0x11E57735C = 0x00000005 -> 0x00000002",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577360",
+      "stock": "0x0000000600000006",
+      "patch": "0x0000000500000003",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577360",
+          "kind": "qword",
+          "value": "0x0000000500000003"
+        }
+      ],
+      "parts": [
+        "0x11E577360",
+        "0x11E577364 (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[34]/JPEG_Luma_DeZZ[35]",
+      "desc": "0x11E577360 = 0x00000006 -> 0x00000003; 0x11E577364 = 0x00000006 -> 0x00000005",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577368",
+      "stock": "0x0000000700000008",
+      "patch": "0x0000000900000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577368",
+          "kind": "qword",
+          "value": "0x0000000900000006"
+        }
+      ],
+      "parts": [
+        "0x11E577368",
+        "0x11E57736C (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[36]/JPEG_Luma_DeZZ[37]",
+      "desc": "0x11E577368 = 0x00000008 -> 0x00000006; 0x11E57736C = 0x00000007 -> 0x00000009",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577370",
+      "stock": "0x0000000600000006",
+      "patch": "0x0000000700000009",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577370",
+          "kind": "qword",
+          "value": "0x0000000700000009"
+        }
+      ],
+      "parts": [
+        "0x11E577370",
+        "0x11E577374 (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[38]/JPEG_Luma_DeZZ[39]",
+      "desc": "0x11E577370 = 0x00000006 -> 0x00000009; 0x11E577374 = 0x00000006 -> 0x00000007",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577378",
+      "stock": "0x0000000600000007",
+      "patch": "0x0000000300000002",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577378",
+          "kind": "qword",
+          "value": "0x0000000300000002"
+        }
+      ],
+      "parts": [
+        "0x11E577378",
+        "0x11E57737C (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[40]/JPEG_Luma_DeZZ[41]",
+      "desc": "0x11E577378 = 0x00000007 -> 0x00000002; 0x11E57737C = 0x00000006 -> 0x00000003",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577380",
+      "stock": "0x0000000500000006",
+      "patch": "0x0000000600000005",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577380",
+          "kind": "qword",
+          "value": "0x0000000600000005"
+        }
+      ],
+      "parts": [
+        "0x11E577380",
+        "0x11E577384 (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[42]/JPEG_Luma_DeZZ[43]",
+      "desc": "0x11E577380 = 0x00000006 -> 0x00000005; 0x11E577384 = 0x00000005 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577390",
+      "stock": "0x0000000700000007",
+      "patch": "0x000000080000000A",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577390",
+          "kind": "qword",
+          "value": "0x000000080000000A"
+        }
+      ],
+      "parts": [
+        "0x11E577390",
+        "0x11E577394 (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[46]/JPEG_Luma_DeZZ[47]",
+      "desc": "0x11E577390 = 0x00000007 -> 0x0000000A; 0x11E577394 = 0x00000007 -> 0x00000008",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E577398",
+      "stock": "0x0000000800000008",
+      "patch": "0x0000000600000004",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E577398",
+          "kind": "qword",
+          "value": "0x0000000600000004"
+        }
+      ],
+      "parts": [
+        "0x11E577398",
+        "0x11E57739C (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[48]/JPEG_Luma_DeZZ[49]",
+      "desc": "0x11E577398 = 0x00000008 -> 0x00000004; 0x11E57739C = 0x00000008 -> 0x00000006",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5773A0",
+      "stock": "0x0000000900000009",
+      "patch": "0x0000000700000007",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E5773A0",
+          "kind": "qword",
+          "value": "0x0000000700000007"
+        }
+      ],
+      "parts": [
+        "0x11E5773A0",
+        "0x11E5773A4 (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[50]/JPEG_Luma_DeZZ[51]",
+      "desc": "0x11E5773A0 = 0x00000009 -> 0x00000007; 0x11E5773A4 = 0x00000009 -> 0x00000007",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5773A8",
+      "stock": "0x0000000500000000",
+      "patch": "0x0000000A00000000",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11E5773AC",
+          "kind": "u32",
+          "value": "0x0000000A"
+        }
+      ],
+      "parts": [
+        "0x11E5773AC (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[53]",
+      "desc": "0x11E5773AC = 0x00000005 -> 0x0000000A",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5773B0",
+      "stock": "0x0000000A00000007",
+      "patch": "0x000000090000000A",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E5773B0",
+          "kind": "qword",
+          "value": "0x000000090000000A"
+        }
+      ],
+      "parts": [
+        "0x11E5773B0",
+        "0x11E5773B4 (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[54]/JPEG_Luma_DeZZ[55]",
+      "desc": "0x11E5773B0 = 0x00000007 -> 0x0000000A; 0x11E5773B4 = 0x0000000A -> 0x00000009",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5773B8",
+      "stock": "0x0000000A0000000A",
+      "patch": "0x0000000800000006",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E5773B8",
+          "kind": "qword",
+          "value": "0x0000000800000006"
+        }
+      ],
+      "parts": [
+        "0x11E5773B8",
+        "0x11E5773BC (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[56]/JPEG_Luma_DeZZ[57]",
+      "desc": "0x11E5773B8 = 0x0000000A -> 0x00000006; 0x11E5773BC = 0x0000000A -> 0x00000008",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5773C0",
+      "stock": "0x0000000A00000009",
+      "patch": "0x0000000800000008",
+      "write_mode": "qword",
+      "writes": [
+        {
+          "va": "0x11E5773C0",
+          "kind": "qword",
+          "value": "0x0000000800000008"
+        }
+      ],
+      "parts": [
+        "0x11E5773C0",
+        "0x11E5773C4 (+4)"
+      ],
+      "name": "JPEG_Luma_DeZZ[58]/JPEG_Luma_DeZZ[59]",
+      "desc": "0x11E5773C0 = 0x00000009 -> 0x00000008; 0x11E5773C4 = 0x0000000A -> 0x00000008",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 2,
+        "write_mode": "qword",
+        "fw_image_match": true
+      }
+    },
+    {
+      "va": "0x11E5773C8",
+      "stock": "0x0000000000000008",
+      "patch": "0x000000000000000A",
+      "write_mode": "u32",
+      "writes": [
+        {
+          "va": "0x11E5773C8",
+          "kind": "u32",
+          "value": "0x0000000A"
+        }
+      ],
+      "parts": [
+        "0x11E5773C8"
+      ],
+      "name": "JPEG_Luma_DeZZ[60]",
+      "desc": "0x11E5773C8 = 0x00000008 -> 0x0000000A",
+      "stage": "fw",
+      "part": "P06",
+      "merge_check": {
+        "edits_merged": 1,
+        "write_mode": "u32",
+        "fw_image_match": true
+      }
+    }
+  ],
+  "blobs": []
+}

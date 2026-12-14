@@ -1,0 +1,277 @@
+{
+  "id": "S1_nr0_full",
+  "name": "Track B · 真 0% NR & 0% 锐化全链路 v2【视频专用】",
+  "note": "【视频专用】28 条 4 字节 ARM64 指令 / 11 个 ISP 阶段（修复 ALPHASEL=1，含 pq_3dnr + SPNR0/1 + 双路径 R2Y）；静态拍照存在花屏，切勿用于拍照",
+  "firmware": "DC-S9 MC8259 FW 0210",
+  "order": [
+    "fw"
+  ],
+  "provenance": {
+    "author": "@Roadless",
+    "source": "tools/mlnr0_v2.py --profile full / data/verified_modes_manifest.json",
+    "extracted_by": "build_verified_modules.py",
+    "verified_offline": "28/28 指令汇编与 P06 镜像逐字节一致",
+    "on_camera": "2026-12-07 视频受控 A/B PASS：P1057853.MOV(B1) vs P1057854.MOV(T1), scene_rms_diff=3.35, 1056块配对时间域噪声中位 1.276x/p90 1.680x, 梯度锐度 0.914x, Lap p99 0.812x（仅视频路径 PASS）"
+  },
+  "semantics": {
+    "usage_scope": "【视频专用】仅用于视频录制；拍照路径禁用（实测拍照静态花屏）",
+    "menu": "任意视频画质；武装后务必切换一次 Photo Style（Standard -> V-Log -> Standard）触发 ISP setup+tuning 重载",
+    "chroma_sampling": "与采样无关（仅改 ISP，不影响编码器）",
+    "photo_path_status": "PHOTO_CORRUPTION_REPORTED_2026-12-12（视频 PASS，但 28 点全开态拍照花屏；剔除 SPNR0/1 的 18 点 photo_safe 档尚待实拍复测）"
+  },
+  "qwords": [
+    {
+      "va": "0x11CB58020",
+      "stock": "0x12001C0053087C01",
+      "patch": "0x5280000053087C01",
+      "stage": "fw",
+      "part": "P06",
+      "name": "3DNR_Weight_Max(tdnr)",
+      "desc": "3DNR_Weight_Max (tdnr): and w0, w0, #0xff -> mov w0, #0"
+    },
+    {
+      "va": "0x11D37BA20",
+      "stock": "0x3940002354000248",
+      "patch": "0x5280002354000248",
+      "stage": "fw",
+      "part": "P06",
+      "name": "3DNR_AlphaSel_1(tdnr)",
+      "desc": "3DNR_AlphaSel_1 (tdnr): ldrb w3, [x1] -> mov w3, #1"
+    },
+    {
+      "va": "0x11D37BA40",
+      "stock": "0x33001C6239400423",
+      "patch": "0x33001C6252801FE3",
+      "stage": "fw",
+      "part": "P06",
+      "name": "3DNR_AlphaVal_B1_FF(tdnr)",
+      "desc": "3DNR_AlphaVal_B1_FF (tdnr): ldrb w3, [x1, #1] -> mov w3, #0xff"
+    },
+    {
+      "va": "0x11D37BA48",
+      "stock": "0x33181C6239400823",
+      "patch": "0x33181C6252801FE3",
+      "stage": "fw",
+      "part": "P06",
+      "name": "3DNR_AlphaVal_B2_FF(tdnr)",
+      "desc": "3DNR_AlphaVal_B2_FF (tdnr): ldrb w3, [x1, #2] -> mov w3, #0xff"
+    },
+    {
+      "va": "0x11D37BA50",
+      "stock": "0x33101C2239400C21",
+      "patch": "0x33101C2252801FE1",
+      "stage": "fw",
+      "part": "P06",
+      "name": "3DNR_AlphaVal_B3_FF(tdnr)",
+      "desc": "3DNR_AlphaVal_B3_FF (tdnr): ldrb w1, [x1, #3] -> mov w1, #0xff"
+    },
+    {
+      "va": "0x11D37D110",
+      "stock": "0x94019DE339400042",
+      "patch": "0x94019DE352800002",
+      "stage": "fw",
+      "part": "P06",
+      "name": "3DNR_SPNR0_OFF(spnr)",
+      "desc": "3DNR_SPNR0_OFF (spnr): ldrb w2, [x2] -> mov w2, #0"
+    },
+    {
+      "va": "0x11D37D118",
+      "stock": "0x39400662911C0281",
+      "patch": "0x52800002911C0281",
+      "stage": "fw",
+      "part": "P06",
+      "name": "3DNR_SPNR1_OFF(spnr)",
+      "desc": "3DNR_SPNR1_OFF (spnr): ldrb w2, [x19, #1] -> mov w2, #0"
+    },
+    {
+      "va": "0x11D384E90",
+      "stock": "0x33000003B9400020",
+      "patch": "0xD503201FB9400020",
+      "stage": "fw",
+      "part": "P06",
+      "name": "CNR_OFL_C_0_OFF(chroma)",
+      "desc": "CNR_OFL_C_0_OFF (chroma): bfxil w3, w0, #0, #1 -> nop"
+    },
+    {
+      "va": "0x11D384EB8",
+      "stock": "0xB900088233000062",
+      "patch": "0xB9000882D503201F",
+      "stage": "fw",
+      "part": "P06",
+      "name": "CNR_OFL_C_1_OFF(chroma)",
+      "desc": "CNR_OFL_C_1_OFF (chroma): bfxil w2, w3, #0, #1 -> nop"
+    },
+    {
+      "va": "0x11D384EC8",
+      "stock": "0xB920200233000062",
+      "patch": "0xB9202002D503201F",
+      "stage": "fw",
+      "part": "P06",
+      "name": "CNR_OFL_C_2_OFF(chroma)",
+      "desc": "CNR_OFL_C_2_OFF (chroma): bfxil w2, w3, #0, #1 -> nop"
+    },
+    {
+      "va": "0x11D385228",
+      "stock": "0x9000000033000002",
+      "patch": "0x90000000D503201F",
+      "stage": "fw",
+      "part": "P06",
+      "name": "CNR_OTF_C_0_OFF(chroma)",
+      "desc": "CNR_OTF_C_0_OFF (chroma): bfxil w2, w0, #0, #1 -> nop"
+    },
+    {
+      "va": "0x11D385240",
+      "stock": "0x33000062B9400423",
+      "patch": "0xD503201FB9400423",
+      "stage": "fw",
+      "part": "P06",
+      "name": "CNR_OTF_C_1_OFF(chroma)",
+      "desc": "CNR_OTF_C_1_OFF (chroma): bfxil w2, w3, #0, #1 -> nop"
+    },
+    {
+      "va": "0x11D385250",
+      "stock": "0x33000062B9400823",
+      "patch": "0xD503201FB9400823",
+      "stage": "fw",
+      "part": "P06",
+      "name": "CNR_OTF_C_2_OFF(chroma)",
+      "desc": "CNR_OTF_C_2_OFF (chroma): bfxil w2, w3, #0, #1 -> nop"
+    },
+    {
+      "va": "0x11D385700",
+      "stock": "0x33000062B9400023",
+      "patch": "0xD503201FB9400023",
+      "stage": "fw",
+      "part": "P06",
+      "name": "CNR_OTF_Y_0_OFF(nr2d)",
+      "desc": "CNR_OTF_Y_0_OFF (nr2d): bfxil w2, w3, #0, #1 -> nop"
+    },
+    {
+      "va": "0x11D3D9F18",
+      "stock": "0x79400423B92F0003",
+      "patch": "0x79400423B92F001F",
+      "stage": "fw",
+      "part": "P06",
+      "name": "R2Y_YNR_OFF(nr2d)",
+      "desc": "R2Y_YNR_OFF (nr2d): str w3, [x0, #0x2f00] -> str wzr, [x0, #0x2f00]"
+    },
+    {
+      "va": "0x11D3DA060",
+      "stock": "0xD36D1C0039400023",
+      "patch": "0xD36D1C0052800003",
+      "stage": "fw",
+      "part": "P06",
+      "name": "R2Y_EdgeNR_OFF(nr2d)",
+      "desc": "R2Y_EdgeNR_OFF (nr2d): ldrb w3, [x1] -> mov w3, #0"
+    },
+    {
+      "va": "0x11D3DA2B8",
+      "stock": "0x3300022239400031",
+      "patch": "0x121F784239400031",
+      "stage": "fw",
+      "part": "P06",
+      "name": "R2Y_HighEdge_Setup(sharp)",
+      "desc": "R2Y_HighEdge_Setup (sharp): bfxil w2, w17, #0, #1 -> and w2, w2, #0xfffffffe"
+    },
+    {
+      "va": "0x11D3DA640",
+      "stock": "0x3940002638646862",
+      "patch": "0x5280000638646862",
+      "stage": "fw",
+      "part": "P06",
+      "name": "R2Y_HighEdge_Tune(sharp)",
+      "desc": "R2Y_HighEdge_Tune (sharp): ldrb w6, [x1] -> mov w6, #0"
+    },
+    {
+      "va": "0x11D3DAAC8",
+      "stock": "0x3300022239400031",
+      "patch": "0x121F784239400031",
+      "stage": "fw",
+      "part": "P06",
+      "name": "R2Y_MedEdge_Setup(sharp)",
+      "desc": "R2Y_MedEdge_Setup (sharp): bfxil w2, w17, #0, #1 -> and w2, w2, #0xfffffffe"
+    },
+    {
+      "va": "0x11D3DAE50",
+      "stock": "0x3940002638646862",
+      "patch": "0x5280000638646862",
+      "stage": "fw",
+      "part": "P06",
+      "name": "R2Y_MedEdge_Tune(sharp)",
+      "desc": "R2Y_MedEdge_Tune (sharp): ldrb w6, [x1] -> mov w6, #0"
+    },
+    {
+      "va": "0x11D3DB2E8",
+      "stock": "0x382A696233000122",
+      "patch": "0x382A6962121F7842",
+      "stage": "fw",
+      "part": "P06",
+      "name": "R2Y_LowEdge_Setup(sharp)",
+      "desc": "R2Y_LowEdge_Setup (sharp): bfxil w2, w9, #0, #1 -> and w2, w2, #0xfffffffe"
+    },
+    {
+      "va": "0x11D3DB680",
+      "stock": "0x330000A239400025",
+      "patch": "0x330000A252800005",
+      "stage": "fw",
+      "part": "P06",
+      "name": "R2Y_LowEdge_Tune(sharp)",
+      "desc": "R2Y_LowEdge_Tune (sharp): ldrb w5, [x1] -> mov w5, #0"
+    },
+    {
+      "va": "0x11D3DB9E8",
+      "stock": "0x79400423B9310003",
+      "patch": "0x79400423B931001F",
+      "stage": "fw",
+      "part": "P06",
+      "name": "R2Y_EdgeDotNoise_OFF(sharp)",
+      "desc": "R2Y_EdgeDotNoise_OFF (sharp): str w3, [x0, #0x3100] -> str wzr, [x0, #0x3100]"
+    },
+    {
+      "va": "0x11D3DBEF8",
+      "stock": "0xB93214028B000060",
+      "patch": "0xB932141F8B000060",
+      "stage": "fw",
+      "part": "P06",
+      "name": "R2Y_CRefEdgeAdj_OFF(sharp)",
+      "desc": "R2Y_CRefEdgeAdj_OFF (sharp): str w2, [x0, #0x3214] -> str wzr, [x0, #0x3214]"
+    },
+    {
+      "va": "0x11D3DC200",
+      "stock": "0xB93400028B000060",
+      "patch": "0xB934001F8B000060",
+      "stage": "fw",
+      "part": "P06",
+      "name": "R2Y_ColorNR_OFF(chroma)",
+      "desc": "R2Y_ColorNR_OFF (chroma): str w2, [x0, #0x3400] -> str wzr, [x0, #0x3400]"
+    },
+    {
+      "va": "0x11D3DC4B8",
+      "stock": "0x3300004739400022",
+      "patch": "0x121F78E739400022",
+      "stage": "fw",
+      "part": "P06",
+      "name": "R2Y_ChromaSupp_Setup(chroma)",
+      "desc": "R2Y_ChromaSupp_Setup (chroma): bfxil w7, w2, #0, #1 -> and w7, w7, #0xfffffffe"
+    },
+    {
+      "va": "0x11D3DC6C8",
+      "stock": "0x3940042333000062",
+      "patch": "0x39400423D503201F",
+      "stage": "fw",
+      "part": "P06",
+      "name": "R2Y_ChromaSupp_Tune(chroma)",
+      "desc": "R2Y_ChromaSupp_Tune (chroma): bfxil w2, w3, #0, #1 -> nop"
+    },
+    {
+      "va": "0x11D3DFF70",
+      "stock": "0xB93300028B000060",
+      "patch": "0xB933001F8B000060",
+      "stage": "fw",
+      "part": "P06",
+      "name": "R2Y_SkinLPF_OFF(chroma)",
+      "desc": "R2Y_SkinLPF_OFF (chroma): str w2, [x0, #0x3300] -> str wzr, [x0, #0x3300]"
+    }
+  ],
+  "blobs": []
+}

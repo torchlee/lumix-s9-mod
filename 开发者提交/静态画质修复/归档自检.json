@@ -1,0 +1,87 @@
+{
+  "source_edits": 138,
+  "source_qwords": 81,
+  "split_edits": 138,
+  "split_qwords": 81,
+  "cross_group_qwords": 0,
+  "set_identical": true,
+  "groups": [
+    [
+      "01_HighEdgeOnly_零白边微锐",
+      8,
+      8
+    ],
+    [
+      "02_真14-bit_RAW",
+      4,
+      4
+    ],
+    [
+      "03_LTM_硬件3D微反差",
+      10,
+      6
+    ],
+    [
+      "04_高ISO暗部色彩恢复",
+      2,
+      2
+    ],
+    [
+      "05_IM_JPEG_超精细Q97",
+      5,
+      3
+    ],
+    [
+      "06_双重ZigZag量化表修复",
+      109,
+      58
+    ]
+  ],
+  "offline_checks": {
+    "py_compile": "PASS",
+    "hook_shutter_adi_ttl_test": "ALL 7 UNICORN ARM64 ADI TTL TESTS PASSED 100%",
+    "hotpatch_dry_run": "[DRY-RUN] Patched 968 B payload for MAC AA:BB:CC:DD:EE:FF",
+    "s9_still_patch_help": "PASS"
+  },
+  "archive_enrichment": {
+    "date": "2026-12-14",
+    "evidence_matrix": "../项目实拍证据.json",
+    "evidence_manifest_version": "v1.4.2",
+    "raw_patch_data_modified": false,
+    "source_pr_pack_byte_identical": true,
+    "split_files_data_fields_unchanged": true,
+    "groups_with_pr_isolated_real_camera_pass": [],
+    "all_six_statuses": {
+      "01": "DEVELOPER_CLAIM_ONLY",
+      "02": "DEVELOPER_CLAIM_ONLY_CONTRARY_PROJECT_ANALOGUE",
+      "03": "DEVELOPER_CLAIM_ONLY",
+      "04": "DEVELOPER_CLAIM_ONLY",
+      "05": "DEVELOPER_CLAIM_ONLY",
+      "06": "DEVELOPER_CLAIM_ONLY"
+    },
+    "s1_overlap": {
+      "count": 10,
+      "same_va_same_value": true,
+      "groups": {
+        "01": 8,
+        "04": 2
+      },
+      "photo_safe_members_total": 5,
+      "pr_groups_in_any_still_pass": []
+    },
+    "project_still_evidence_note": "S1 full 仅视频 PASS 且已被用户报告静态花屏；photo_safe 仍待复测；S14 三轮实拍仍 12-bit，测试点与 PR 02 不同。",
+    "final_validation": {
+      "original_files_backed_up": 40,
+      "backup_byte_identical": true,
+      "unchanged_original_files": 26,
+      "protected_patch_data_and_tool_files_byte_identical_to_backup": 23,
+      "modified_original_files": 13,
+      "reissued_checksum_manifest": 1,
+      "new_evidence_files": 2,
+      "archive_files_total": 42,
+      "all_raw_json_parse": true,
+      "archive_manifest_entries": 41,
+      "note": "原 40 文件逐字节备份在仓库外。26 个旧文件未动：23 个补丁数据、工具、二进制及原件，加 3 份蓝牙原说明。有意改写的 13 个旧文件是 11 份说明/记录模板及 2 份验证元数据 JSON；旧 SHA256SUMS.txt 重算为新的 41 项清单；另新增 2 份证据文件，归档共 42 文件。新 SHA256SUMS.txt 覆盖归档内除自身外的 41 个文件，不覆盖仓库外备份。"
+    }
+  }
+}

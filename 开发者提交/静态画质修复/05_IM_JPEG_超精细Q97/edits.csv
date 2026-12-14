@@ -1,0 +1,6 @@
+index,va,kind,expected,patched,note
+0,0x11D33A7D8,arm64,0x510004A4,0x110004A5,"JPG_SF_1: add w5,w5,#1 (JPEG量化表全局除2 -> Luma [2..18]->[1..9], Chrm [2..16]->[1..8] 真Q96-97超精细)"
+1,0x11D33A7DC,arm64,0x52800021,0x510004A4,"JPG_SF_2: sub w4,w5,#1 (精确四舍五入位移)"
+2,0x11D33A7E0,arm64,0x1AC42024,0x52800021,"JPG_SF_3: mov w1,#1 (保留最小量化步长=1下限)"
+3,0x11D33A7E4,arm64,0x710000BF,0x1AC42024,"JPG_SF_4: lsl w4,w1,w4 (rounding = 1 << (shift-1))"
+4,0x11D33A7E8,arm64,0x1A9F1084,0xD503201F,"JPG_SF_5: nop"

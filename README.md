@@ -1,203 +1,136 @@
-# lumix-s9-mod — Panasonic LUMIX DC-S9 (FW 0210) 全画幅解锁与实测归档套件
+# lumix-s9-mod — Panasonic LUMIX DC-S9（FW 0210）实测模块归档与双语激活套件
 
-> ### 🌐 网页激活器（免安装 · 免 Python · 打开即用）
->
-> **https://wlxz-v.github.io/lumix-s9-mod/**
->
-> Chrome / Edge / 安卓 Chrome 直接打开，四步走完：WebUSB 开串口 → WebSerial 注入 ProRes → 原生菜单 + 15 档（含 4:2:2，可多档一并导入） → 实时日志。
-> 本地离线用 `启动网页激活器.bat`（Windows）/ `.command`（macOS）/ `-linux.sh`（Linux）/ `.sh`（Termux）。
-> 纯前端，无后端、无上传、无 CDN 依赖；全部补丁字来自 `tools/mlprores.py` 与 `tools/mls9txt.py`，构建期逐字节比对。
+**在线激活器（纯前端、免安装、免 Python）**：<https://wlxz-v.github.io/lumix-s9-mod/>
 
-> **适用机型**：Panasonic LUMIX DC-S9（机型码 `MC8259`，固件严格锁定 **`0210` / V2.10**，IMX410 传感器 / Socionext Venus Engine AArch64）  
-> ### ⚠️ 试验版（探索性）内容警示
->
-> 本仓库分两类内容，**请务必分清**：
-> 1. **已验证档位（`S0b` – `S13` 共 14 个 + `X422_4K_OG_50p` / `X422_4K_5994p` 共 16 档）**：均已在 DC-S9 真机上实拍并通过 `ffprobe` + 几何/唯一性量化验收，可放心使用（`S13_2kog_60p` 除外，标注「待实拍」）。
-> 2. **探索版 · 未实测（`x422_*` 共 16 个，全部在 [`experimental_422_untested/`](experimental_422_untested/)）**：H.264 10-bit 4:2:2 编码路径的试验补丁，**从未在真机上拍过一分钟的片**。默认视作会冻机。已实测 PASS 的两档（`x422_4k_og_50p` / `x422_4k_5994p`）已上移到验证表；其余 16 档含**整条 C4K 线已判定为死路**（见下）。
->
-> **试验版最可能出现的异常**：取景冻死（水平仪仍在动）／按录即锁／录制 1–3 秒自动停／绿边与画面错位／成片无索引打不开／SD 卡速不足报错／开机 logo 循环。逐条说明与因应手段见 [`experimental_422_untested/README_422_UNTESTED.md`](experimental_422_untested/README_422_UNTESTED.md#五可能出现的异常逐条读完再动手)。
->
-> **万能复原**：关机 → 取下电池 → 等 5 秒 → 装回 → 开机。全部补丁 100% RAM-only，断电即消失，**不写 Flash、不变砖**；代价只是本次拍摄的素材可能不可用。
+适用机型：**Panasonic LUMIX DC-S9 / MC8259，固件严格锁定 0210（V2.10）**。所有激活都在运行期修改易失性 RAM 的代码/数据表/暂存区，`100% RAM-only`，不写 Flash、eMMC、EEPROM；关机取下电池 5–10 秒重新装上即可回到原厂。仓库不附带厂商固件二进制。
 
-> **安全底线**：**100% RAM-only**（仅读写易失性 RAM 代码段、数据表与暂存区；**零 Flash / eMMC / EEPROM 写入**；断电扣电池 5 秒即 100% 回归原厂）  
-> **归档范围**：收录 **2026-12-07 ~ 2026-12-08** 在真机上经 `ffprobe` / 逐块配对统计 / 锁机位几何对齐 **全部实测通过（PASS）的 5 大方向 / 13 档核心能力**（含 Track E 全画幅 HFR 100/120p 五档），以及同步证伪的物理/固件边界结论。
+> **English** — LUMIX DC-S9 (FW 0210) verified-module archive and bilingual activator. Open the GitHub Pages link above in Chrome or Edge, click **ENGLISH** in the header to switch the whole page to English (中文 to switch back). Everything is RAM-only and reverts by pulling the battery for 5–10 seconds. Modules are grouped into **Feature activation** (ProRes menu, 0% NR/sharpness, still-image tuning, Bluetooth flash trigger) and **Video formats** (3K Open Gate, CinemaScope, HFR, H.264 4:2:2 and helper layers).
 
----
+## 当前状态（v1.8.0 · 网页载荷 schema 11）
 
-## 一、本日真机验证通过成果总览（14 档真机 PASS + 1 档待实拍）
+- **已过实拍归档**共 **24 个独立目录**：`已过实拍/<模块>/`，每个目录含原始提交的 JSON/Python/二进制数据、实拍/溯源记录与统一格式 `README.md`。
+- **双语网页激活器**共收录 **25 个可执行条目**：**功能激活 11** + **视频制式 14**。`已过实拍/bt_flash/` 是唯一多规格目录：两种静态热补丁（ADI TTL、BLE 固定功率）进入可执行列表；第三种 `bt_gatt` 依赖现场动态抓取 BLE GATT，不生成静态写入计划，按目录内 README 操作。
+- 中文/英文切换覆盖首页标题、分组、每个模块名称与描述、按钮、提示和日志；选择写入 `localStorage`，重载后保持。
+- 网页、`S9_INJECT.bat`、`tools/archive_cli.py` **读取同一份生成的 `dist/web/payload.js`**，写入计划逐条一致。
+- 网页载荷由 `tools/webgen/_emit_payload.py` 从 `已过实拍/*/*.json` 自动生成：原始归档 JSON 保持原样，不手改载荷地址或字值。
 
-| 阶段 ID | 所属方向 | 解锁能力 | 机内菜单入口 | 真机实测核心数据（`105_PANA`） | 状态 |
-|---|---|---|---|---|---|
-| **`S0b_native_menu`** | 原生菜单解锁 | **42 档 ProRes 422/HQ** + **43 档 200–800M All-Intra** + 4K Bank-7 | 原生「录制文件格式」→ `ProRes`；`MOV` 列表底部 → `All-I` | `P1057845`/`P1057846`：**ProRes 4096×2160 @25p `yuv422p10le` 818.0 Mbps**，菜单/录制/回放均正常 | ✅ PASS |
-| **`S1_nr0_full`** | 0% NR & 0% 锐化 | **28 条指令 / 11 个 ISP 阶段**全链路关降噪与锐化（修复 `ALPHASEL=1`） | 武装后切换一次 Photo Style 触发 ISP 重载 | 受控同机位 A/B（`P1057853` vs `P1057854`，scene diff=3.35，1056 块配对）：**时间域噪声中位 1.276×、平坦区 p90 1.680×**；**梯度锐度 0.914×、Laplacian p99 0.812×** | ✅ PASS |
-| **`S2_cs6k_25p`** | 6K CinemaScope | **6K 宽银幕 `5952×2512` @ 24/25/30p**（全幅 2.37:1） | `MOV · 6K (5952×3968) 25p/24p/29.97p` 10-bit HEVC | `P1057855`：**HEVC `5952×2512` @25p** `yuv420p10le` **198.9 Mbps**（比例 **2.3699:1**） | ✅ PASS |
-| **`S3_cs4k_25p`** | 4K CinemaScope | **4K/C4K 宽银幕 `3840×1600` / `4096×1728` @ 24/25/30p**（解决历史停录卡死） | `MOV · 4K/C4K 25p/24p/29.97p` 10-bit HEVC 4:2:0 | `P1057856`：**HEVC `4096×1728` @25p** `yuv420p10le` **151.8 Mbps**（比例 **2.3704:1**），正常起停回放 | ✅ PASS |
-| **`S4_cs4k_240`** | 4K CinemaScope HFR | **4K/C4K 宽银幕 `3840×1600` / `4096×1728` @ 48/50/60p**（全宽 11-bit `drv=0x0C`） | `MOV · 4K/C4K 50p/48p/59.94p` 10-bit HEVC 4:2:0 | `P1057857`：**HEVC `4096×1728` @50p** `yuv420p10le` **196.9 Mbps**（288 帧 / 5.76s，354 MP/s） | ✅ PASS |
-| **`S5_cs4k_83`** | 4K XPan 满宽 8:3 | **4K/C4K XPan `3840×1440` / `4096×1536` @ 48/50/60p**（100% 满宽 5952） | `MOV · 4K/C4K 50p/48p/59.94p` 10-bit HEVC 4:2:0 | `P1057858`：**HEVC `4096×1536` @50p** `yuv420p10le` **196.4 Mbps**（比例 **2.6667 = 8:3**） | ✅ PASS |
-| **`S6_3kog_2880`** | 3K Open Gate | **3K Open Gate `2880×1920` @ 48/50/60p**（2×2 Binning 12-bit 黄金安全档） | `MOV · 4K (3840×2160) 50p/59.94p/48p` 10-bit HEVC 4:2:0 | `P1057860`：**HEVC `2880×1920` @50p** `yuv420p10le` **196.3 Mbps**（比例 **1.500 = 3:2**） | ✅ PASS |
-| **`S7_3kog_2976`** | 3K Open Gate（核心） | **3K Open Gate `2976×1984` @ 48/50/60p**（精确 6K÷2，全幅 2×2 Binning 12-bit） | `MOV · 4K (3840×2160) 50p/59.94p/48p` 10-bit HEVC 4:2:0 | `P1057866` vs 锁机位原厂 6K `P1057865`：**`2976×1984` @50p 197.1 Mbps**；**FOV `k=1.010`、匹配分 `0.981`、中心偏移 `(-0.2%, -0.2%)`**，SIFT 仿射 `sx/sy=1.0214` → **真全幅方形像素 3:2**（彻底摆脱原厂 4K50p 的 1.49× APS-C 裁切） | ✅ PASS |
-| **`S8_2kog_120p`** | Track E / 2K Open Gate | **2K Open Gate 1920×1280 @ 100/119.88p**（全幅 3×3 Binning 11-bit，`drv=0x06`） | `MOV · FHD 119.88p (0x0177) / 100.00p (0x00FB)` 10-bit HEVC 4:2:0 150M | `P1057884.MOV`：**HEVC `1920x1280` @100p** `yuv420p10le` **65.9 Mbps**（672 帧 / 6.72s，245.8 MP/s）；**CLAHE-SIFT `k=sx/sy`=`1.0000`**（175 内点）、97/100 唯一帧（MAD 0.8） | ✅ PASS |
-| **`S9_3k_cs_120p`** | Track E / 3K CinemaScope | **3K 宽银幕 2880×1152 @ 100/119.88p**（全幅 2×2 原生 HFR 11-bit，`drv=0x17`，裁切 5760×2304） | `MOV · FHD 119.88p (0x0177) / 100.00p (0x00FB)` 10-bit HEVC 4:2:0 150M | `P1057885.MOV`：**HEVC `2880x1152` @100p** `yuv420p10le` **114.6 Mbps**（480 帧 / 4.8s，331.8 MP/s）；**CLAHE-SIFT `k=sx/sy`=`1.0000`**（474 内点）、100/100 唯一帧（MAD 1.52） | ✅ PASS |
-| **`S10_3k_us_120p`** | Track E / 3K UltraScope | **3K 超宽 2880×960 @ 100/119.88p**（全幅 2×2 原生 HFR 11-bit，`drv=0x17`，裁切 5760×1920） | `MOV · FHD 119.88p (0x0177) / 100.00p (0x00FB)` 10-bit HEVC 4:2:0 150M | `P1057886.MOV`：**HEVC `2880x960` @100p** `yuv420p10le` **106.7 Mbps**（576 帧 / 5.76s，276.5 MP/s）；**CLAHE-SIFT `k=sx/sy`=`1.0000`**（474 内点）、100/100 唯一帧（MAD 1.7） | ✅ PASS |
-| **`S11_24k_og_100p`** ⚠️**已下架** | Track E / 2.4K Open Gate | **2.4K Open Gate 2400×1600 @ 100.00p**（全幅 2×2 11-bit `drv=0x09` + 自定义时序 `hmax=448 / vmax=2142 / ws5=60`） | `MOV · FHD 100.00p (0x00FB)` 10-bit HEVC 4:2:0 150M（PAL） | `P1057892.MOV`：**HEVC `2400x1600` @100p** `yuv420p10le` **111.1 Mbps**（1104 帧 / 11.04s，384.0 MP/s）；**CLAHE-SIFT `k=sx/sy`=`1.0000`**（405 内点）、100/100 唯一帧（MAD 1.66） | ✅ PASS |
-| **`S12_3kog_100p`** | Track E / 3K Open Gate 旗舰 | **3K Open Gate 2880×1920 @ 100.00p**（全幅 2×2 11-bit `drv=0x09`，553 MP/s 单核甜点，`hmax=448 / vmax=2142 / ws60`） | `MOV · FHD 100.00p (0x00FB)` 10-bit HEVC 4:2:0 150M（PAL） | `P1057894.MOV`：**HEVC `2880x1920` @100p** `yuv420p10le` **40.7 Mbps**（1056 帧 / 10.56s，553.0 MP/s）；**CLAHE-SIFT `k=sx/sy`=`1.0000`**（405 内点）、100/100 唯一帧（MAD 1.39） | ✅ PASS |
+### 功能激活 / Feature activation（11 条）
 
-| **`S13_2kog_60p`** | Track D / 2K Open Gate | **2K Open Gate 1920×1280 @ 48/50/60p**（全幅 3:2，UHD 路径 2×2 Binning 12-bit `drv=0x08`） | `MOV · 4K (3840×2160) 50p/59.94p/48p` 10-bit HEVC 4:2:0 | 离线编译 **110 qword**（102 固件 + 8 Scratch，与 `S6`/`S7` 同构，二者均已真机 PASS）；成片待落 | ⏳ 待实拍 |
-| **`X422_4K_OG_50p`** | Track X4 / H.264 10-bit 4:2:2（编码器标准几何） | **4K Open Gate 3840×2160 @ 50p**（编码器保持原厂 UHD50 几何，传感器 5952×3968 3:2 裁切压入 16:9，回放纵向压扁） | `MOV · 4K (3840×2160) 50p · H.264 10-bit 4:2:2 · 200M`，切走再切回 | `P1057915.MOV`：**H.264 High 4:2:2 `3840x2160` @50p** `yuv422p10le` **199.5 Mbps**（480 帧 / 9.6s）；SAR 1:1（`-aspect 3:2` remux → 27:32 / 3:2） | ✅ PASS |
-| **`X422_4K_5994p`** | Track X4 / H.264 10-bit 4:2:2（编码器标准几何） | **4K Open Gate 3840×2160 @ 59.94p**（3:2 全幅 5952×3968 压入 16:9，取景边界与 6K OG 一致；回放需 `-aspect 3:2` remux；像素率 497.2 MP/s = 原厂编码器已验证上限 1.00×） | `MOV · 4K (3840×2160) 59.94p · H.264 10-bit 4:2:2 · 200M [NTSC]`，切走再切回 | `P1057925.MOV`：**H.264 High 4:2:2 `3840x2160` @59.94p** `yuv422p10le` **190.5 Mbps**（540 帧 / 9.0s，`60000/1001`），`status` **OTHER 0** | ✅ PASS |
-> **Track E 实拍状态**：五档已全部真机 PASS（`S8` - `S12`），量化复验见 [`evidence/2026-12-08_hfr_verify.md`](evidence/2026-12-08_hfr_verify.md)；Plan B `S13_2kog_60p`（1920×1280 @48/50/60p）仍未实拍。
+| ID | 条目 | 作者 | 写入条数 | 说明 |
+|---|---|---|---:|---|
+| `prores_menu_ram` | ProRes 42 档 422/HQ + All-Intra 43 档原生菜单 | @Roadless | 307 | 表/代码 → 门槛 → 指针；保留原厂 MP4 Lite |
+| `prores_bank7_4k` | P09 Bank-7 环缓冲补丁 | @Roadless | 1 | 4K ProRes 与低速卡的大缓冲录制 |
+| `S1_nr0_full` | 真 0% NR & 0% 锐化全链路 v2 | @Roadless | 28 | 11 个 ISP 阶段；武装后切一次 Photo Style 触发重载 |
+| `S14_raw14bit_photo` | 真 14-bit RAW 静态读出（sensor mode 数据表路径） | @blink1xxxx1 | 4 | **已实测确认，无需标注「效果自观」** |
+| `still_sharp_heo` | HighEdge-Only 零白边微锐 | @blink1xxxx1 | 8 | **效果自观** |
+| `still_ltm_micro` | LTM 硬件 3D 微反差 | @blink1xxxx1 | 6 | **效果自观** |
+| `still_chroma_rec` | 高 ISO 暗部色彩恢复 | @blink1xxxx1 | 2 | **效果自观** |
+| `still_jpeg_q97` | IM_JPEG 超精细 Q97 | @blink1xxxx1 | 3 | **效果自观** |
+| `still_jpeg_dezz` | JPEG ZigZag 量化表修复 | @blink1xxxx1 | 58 | **效果自观** |
+| `bt_flash_adi_ttl` | 蓝牙闪光灯 · ADI TTL 自动测距/曝光（0 ms） | @blink1xxxx1 | 63 | **效果自观**；作者自述已完成实拍，本仓无独立实测证据 |
+| `bt_flash_ble_fixed` | 蓝牙闪光灯 · 固定功率快门同步 | @blink1xxxx1 | 8 | **效果自观**；作者自述已完成实拍，本仓无独立实测证据 |
 
-> **Plan B = `S13_2kog_60p`（待实拍）**：`1920×1280 @48/50/60p`，复用已验证全幅几何的 UHD 路径（`_build_3kog`，与 `S6`/`S7` 同一 P06/P09 补丁族，离线编译 110 qword）；已注册进总控：`mlmood.py install S13_2kog_60p --port COM3`。
+静态画质作者原提交为 32 位半字 edit：单半字 qword 用 4 字节 `ed`，两半都覆盖才用 8 字节 `eq`；网页/CLI 已按此生成。
 
-### 色度采样硬约束：哪些档**只能**选 10-bit HEVC 4:2:0
+### 视频制式 / Video formats（14 条）
 
-> 补丁只重写了 **HEVC 10-bit 4:2:0 LongGOP** 的 `DESC` 与 `TILE` 行（`0x11D5509C0` / `0x11D560DA0` / `0x11D6276E8` 一带），**4:2:2 编码路径仍是原厂 3840x2160 配置**。所以选错质量条目 = 自定义分辨率撞上原厂 4:2:2 切片与码率表 -> 取景冻死 / 按录即锁。
+| 分类 | ID | 能力 |
+|---|---|---|
+| 3K Open Gate | `S6_3kog_2880` | 2880×1920 @ 48/50/60p，2×2 Binning 12-bit，黄金安全档 |
+| 3K Open Gate | `S7_3kog_2976` | 2976×1984 @ 48/50/60p，核心全幅 3:2 |
+| 3K Open Gate | `S12_3kog_100p` | 2880×1920 @ 100p，553 MP/s 甜点 |
+| Open Gate LV 层 | `S6_3kog_2880_lv_3to2` | 配合 S6 的 3:2 实时取景比例补丁层（依赖层，不是独立新档） |
+| HFR 辅助层 | `3k169_120p` | 3K 16:9 2880×1600 @ 119.88p 实验/辅助层，按归档说明使用 |
+| 2K Open Gate | `S8_2kog_120p` | 1920×1280 @ 100/119.88p，3×3 Binning 11-bit |
+| 3K CinemaScope | `S9_3k_cs_120p` | 2880×1152 @ 100/119.88p |
+| 3K UltraScope | `S10_3k_us_120p` | 2880×960 @ 100/119.88p |
+| 6K CinemaScope | `S2_cs6k_25p` | 5952×2512 @ 24/25/30p |
+| 4K/C4K CinemaScope | `S3_cs4k_25p` | 3840×1600 / 4096×1728 @ 24/25/30p |
+| 4K/C4K CinemaScope HFR | `S4_cs4k_240` | 48/50/60p |
+| 4K/C4K XPan 满宽 8:3 | `S5_cs4k_83` | 4096×1536 @ 48/50/60p |
+| H.264 10-bit 4:2:2 | `X422_4K_OG_50p` | 4K Open Gate 变形宽银幕 50p |
+| H.264 10-bit 4:2:2 | `X422_4K_5994p` | 4K Open Gate 变形宽银幕 59.94p |
 
-| 档位组 | 允许的采样格式 | 误选后果 | 实拍证据 |
-|---|---|---|---|
-| `S2` - `S13`（12 档自定义几何/帧率） | **只能 10-bit HEVC 4:2:0** | 取景冻死（水平仪仍在动）/ 按录即锁 / 录 1-3 秒停录 | `P1057860` / `P1057892` 等全部 `hevc / yuv420p10le` |
-| `S0b_native_menu`（ProRes 422/HQ 42 档 + 200-800M All-Intra） | **只有 4:2:2**（原厂表内**无** 4:2:0 ProRes 条目） | 此档不存在 4:2:0 可选，无需担心 | `P1057845/P1057846`: `prores / yuv422p10le` 818.0 Mbps |
-| `S1_nr0_full`（28 点 ISP，0% NR/锐化） | 与采样**无关** | 无 | `P1057853/P1057854`: `h264 / yuv422p10le` 150M 亦可 |
+视频档位一次只装一档；切换前先恢复原厂或断电取电池。`S6_3kog_2880_lv_3to2` 与 `3k169_120p` 为归档中的实验/辅助层，按各自目录 README 与真机记录使用，不与已验证的独立成片档混为一谈。完整真机数据、失败边界和逐档来源见 `data/verified_modes_manifest.json`、`docs/`、`evidence/` 与各模块目录 `README.md`。
 
-成片一条命令定生死（`S2`-`S13` 必须出现 `yuv420p10le`）：
+## 快速开始
 
-```bash
-ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,profile,pix_fmt -of default=nw=1 CLIP.MOV
-# 正确: codec_name=hevc  profile=Main 10  pix_fmt=yuv420p10le
-# 若为 yuv422p10le 且档位属于 S2-S13 -> 选错质量条目，立刻停录，扣电池 5 秒复原
-```
+### 1. 网页激活器（推荐）
 
-机内判别：质量条目文字必须带 **`4:2:0`**（本项目所有自定义档的菜单锚点都写作「... 10-bit HEVC 4:2:0 ...」）；只写 `4:2:2` / All-Intra 的条目对 `S2`-`S13` 一律不可用。
+- 在线：打开 <https://wlxz-v.github.io/lumix-s9-mod/>，Chrome / Edge / 安卓 Chrome。
+- 离线 Windows：双击 `启动网页激活器.bat`；macOS：`启动网页激活器.command`；Linux：`启动网页激活器-linux.sh`；安卓 Termux：`sh 启动网页激活器.sh`。
+- 页面右上角 **ENGLISH ⇄ 中文** 一键切整页。步骤：WebUSB 探测/开串口（安卓走 CDC-ACM）→ WebSerial 连接 → 在「功能激活」或「视频制式」中展开写入计划预览 → 安装 → 自动整段回读校验。
+- 必须经 `http(s)://` 或 `localhost` 打开，`file://` 下浏览器禁用 WebUSB/WebSerial。
 
-### 拍什么档 → 机内画质选哪条（模式对照表）
+### 2. 批处理激活器
 
-> **一句话规则**：先按「我想拍的分辨率/帧率」找左列，再照「机内画质设置」一列把菜单点到位。**选错这一列 = 冻机或停录**（见下一节色度采样硬约束）。
-> 表中「切走再切回」= 在机内菜单切到别的画质条目再切回来一次，迫使 `calc_crop` 与编码器 DESC 重算，不切则沿用原厂几何。
+双击根目录 `S9_INJECT.bat`：菜单中文/English 可切，列出两类模块，输入 ID 后先 `--dry-run` 展示全部写入行，再确认直连相机下发并回读。
 
-| 想拍的档 | 输出规格 | **机内画质设置（必须照此选）** | 制式 | 附加开关 |
-|---|---|---|---|---|
-| `S2_cs6k_25p` | 6K 宽银幕 5952×2512 | **MOV · 6K (5952×3968) 25p/24p/29.97p · 10-bit HEVC 4:2:0** | 任意 | 切走再切回 |
-| `S3_cs4k_25p` | 4K/C4K 宽银幕 3840×1600 / 4096×1728 | **MOV · 4K/C4K 25p/24p/29.97p · 10-bit HEVC 4:2:0**（**勿选 H.264 4:2:2**） | 任意 | 切走再切回 |
-| `S4_cs4k_240` | 同上 @ 48/50/60p | **MOV · 4K/C4K 50p/48p/59.94p · 10-bit HEVC 4:2:0** | 任意 | 切走再切回 |
-| `S5_cs4k_83` | 4K XPan 8:3 3840×1440 / 4096×1536 | **MOV · 4K/C4K 50p/48p/59.94p · 10-bit HEVC 4:2:0** | 任意 | 切走再切回 |
-| `S6_3kog_2880` | 3K Open Gate 2880×1920 @ 48/50/60p | **MOV · 4K (3840×2160) 50p/59.94p/48p · 10-bit HEVC 4:2:0** | 任意 | 切走再切回 |
-| `S7_3kog_2976` | 3K Open Gate 2976×1984 @ 48/50/60p | **MOV · 4K (3840×2160) 50p/59.94p/48p · 10-bit HEVC 4:2:0** | 任意 | 切走再切回 |
-| `S13_2kog_60p`（待实拍） | 2K Open Gate 1920×1280 @ 48/50/60p | **MOV · 4K (3840×2160) 50p/59.94p/48p · 10-bit HEVC 4:2:0** | 任意 | 关闭 E-防抖；切走再切回 |
-| `S8_2kog_120p` | 2K Open Gate 1920×1280 @ 100 / 119.88p | **MOV · FHD 119.88p（0x0177）或 100.00p（0x00FB）· 10-bit HEVC 4:2:0 150M** | 100p 需 **PAL** | 关闭 E-防抖；切走再切回 |
-| `S9_3k_cs_120p` | 3K 宽银幕 2880×1152 @ 100 / 119.88p | **MOV · FHD 119.88p（0x0177）或 100.00p（0x00FB）· 10-bit HEVC 4:2:0 150M** | 100p 需 **PAL** | 关闭 E-防抖；切走再切回 |
-| `S10_3k_us_120p` | 3K UltraScope 2880×960 @ 100 / 119.88p | **MOV · FHD 119.88p（0x0177）或 100.00p（0x00FB）· 10-bit HEVC 4:2:0 150M** | 100p 需 **PAL** | 关闭 E-防抖；切走再切回 |
-| ~~`S11_24k_og_100p`~~ ⚠️**已下架（恶性 bug）** | 2.4K Open Gate 2400×1600 @ 100.00p | **MOV · FHD 100.00p（0x00FB）· 10-bit HEVC 4:2:0 150M** | 必须 **PAL** | 关闭 E-防抖；切走再切回 |
-| `S12_3kog_100p` | 3K Open Gate 2880×1920 @ 100.00p | **MOV · FHD 100.00p（0x00FB）· 10-bit HEVC 4:2:0 150M** | 必须 **PAL** | 关闭 E-防抖；切走再切回 |
-| `S0b_native_menu` | 原生 42 档 ProRes 422/HQ + 43 档 200–800M All-Intra | **录制文件格式 → ProRes**；或 **MOV 列表底部 200M–800M · 10-bit 4:2:2 All-Intra** | 任意 | 武装后切一次系统频率/录制格式刷新菜单 |
-| `S1_nr0_full` | 任意画质（只改 ISP，不动编码） | 任意（建议 ProRes 818M 或 4K 25p 150M） | 任意 | **武装后切一次 Photo Style**（Standard→V-Log→Standard） |
-
-> **读表要点**：左列是「实际能拍出什么」，右列是「相机以为自己在拍什么」。相机永远以为自己在拍最普通的那个档——这正是自定义分辨率能生效的前提：挂靠的菜单条目决定编码器走哪条管线与哪套时序。
-
-### 本日同步证伪的边界结论（详见 [`docs/05_已验证边界与不可行结论.md`](docs/05_已验证边界与不可行结论.md)）
-
-> 成功 / 失败 / 挂起的三段完整台账见 [`docs/23_实验记录_成功·失败·挂起.md`](docs/23_实验记录_成功·失败·挂起.md)：§1 可交付档位、§2 逐档判死的负向边界与根因、§3 未上机的挂起候选池。
-- **Live View 钩子热写限制**：运行期向 `0x11CC5FA70`（`disp_letterbox_wrapper`）热写会触发 USB-CDC 掉线重枚举；本套件统一默认 **`--no-lv`**（只改录制管线，100% 稳定，成片比例严格正确）。
-- **~~Open Gate 100/120p 物理不可行~~ -> v1.1.0 已推翻**：原结论（FHD HFR 感光窗口锁死 16:9 / 1080 行）系补丁不完整所致：缺 PAL 100p LUT `slot 50`、`calc_crop` 只改部分点位、未给 `drv=0x09` 写自定义时序。补全后 **`S8–S12` 五档全部真机 PASS**，`k=sx/sy` 均为 `1.0000`，详见 [`docs/05`](docs/05_已验证边界与不可行结论.md) 第二节复盘。
-- **机内 ProRes RAW & CDNG 物理/内核不可行**：固件表虽保留 52 条 `codec=10` ProRes RAW 与 8 条 `codec=12` CDNG，且 `RAW_RCM=300MB` + `bIsProResRAW=1` + 全部 7 个 Gate 均可满足，但原生 4K（`res=11`，512M/1024M 环、600M/1106M 码率）一按录制编码器管线即死锁冻帧；3K（`res=23`）菜单不可达；强改 `res_id`（11→23）触发模式自洽校验拒绝（提示「请关闭相机重新打开」）；`RAW_DNG=0MB`。结论：S9 编码器/内核层未实现机内 Bayer→RAW 管线。
-
----
-
-## 二、快速开始
-
-### 1. 离线预检（无需连接相机）
+### 3. 统一 CLI（网页与批处理共用载荷）
 
 ```bash
-python -X utf8 tools/mlmood.py preflight
+python -X utf8 tools/archive_cli.py list            # 两类全部模块；加 --en 英文
+python -X utf8 tools/archive_cli.py list --en
+python -X utf8 tools/archive_cli.py plan S6_3kog_2880
+python -X utf8 tools/archive_cli.py install S6_3kog_2880 --port COM3 --dry-run
+python -X utf8 tools/archive_cli.py install S14_raw14bit_photo --port COM3
+python -X utf8 tools/archive_cli.py install still_sharp_heo --port COM3 --dry-run
 ```
 
-> 离线预检会自动定位自备的 DC-S9 FW 0210 分区镜像（`P05` / `P06` / `P09`，详见 [`firmware/README.md`](firmware/README.md)），对全部补丁地址执行**原厂字节逐字核对 + ARM64 反汇编校验**。
+不带 `--port` 时自动选第一个串口；写入前校验相机 `DC-S9` + `0210`，逐条检查 EEPROM 禁区/可写窗口/对齐，完成后整段回读。`--no-verify` 仅用于排障。`bt_flash_gatt` 没有静态计划，CLI 会提示改用 `已过实拍/bt_flash/README.md` 的现场流程。
 
-### 2. 查看全部已验证通过档位
+### 4. 构建与自检
 
 ```bash
-python -X utf8 tools/mlmood.py list
+python -X utf8 tools/webgen/_emit_payload.py   # 已过实拍 JSON → dist/web/payload.js（schema 11）
+python -X utf8 tools/webgen/_sync_inline.py    # 重建 index.html 与 dist/s9_web_bundle.zip
+node tools/webgen/test_payload.js              # 25 模块、1601 条写入计划逐条校验、自观标注/14bit 例外
+node tools/webgen/test_browser.js              # 需本地 8741 服务 + CDP 9333 的 Edge/Chrome，中英切换与 25 模块烟测
+python -X utf8 tools/s9direct.py selftest      # 旧直连工具离线自检（保留）
 ```
 
-### 3. 连接相机并安装 / 查询 / 复原
+离线核心测试已通过：schema 11 / v1.8.0，功能 11 + 视频 14，合计 **1601 条写操作**，首行/尾行、顺序、半字 `ed` 与全字 `eq`、窗口校验全部通过；无头 Edge 实际渲染确认中文/英文整页切换、25 个模块与安装按钮/计划表存在。
 
-```bash
-# 安装原生菜单（42 档 ProRes 422/HQ + 43 档 200-800M All-I）
-python -X utf8 tools/mlmood.py install S0b_native_menu --port COM3
-
-# 安装真 0% NR & 0% 锐化（安装后切一次 Photo Style 触发 ISP 重载）
-python -X utf8 tools/mlmood.py install S1_nr0_full --port COM3
-
-# 安装核心全画幅 3K Open Gate 2976x1984 @ 48/50/60p（默认 --no-lv）
-python -X utf8 tools/mlmood.py install S7_3kog_2976 --port COM3
-
-# 安装 Track E 全画幅 HFR（一次只武装一档，PAL 制式）
-# 3K Open Gate 2880x1920 @100p - 553 MP/s 单核甜点，优先
-python -X utf8 tools/mlmood.py install S12_3kog_100p   --port COM3
-# 2.4K Open Gate 2400x1600 @100p / 3K 宽银幕 2880x1152 @119.88p
-python -X utf8 tools/mlmood.py install S11_24k_og_100p --port COM3
-python -X utf8 tools/mlmood.py install S9_3k_cs_120p   --port COM3
-
-# 安装 4K CinemaScope 4096x1728 @ 50p / 4K XPan 8:3 / 6K CS
-python -X utf8 tools/mlmood.py install S4_cs4k_240 --port COM3
-python -X utf8 tools/mlmood.py install S5_cs4k_83  --port COM3
-python -X utf8 tools/mlmood.py install S2_cs6k_25p --port COM3
-
-# 查询状态 / 单档复原 / 全部复原
-python -X utf8 tools/mlmood.py status  S7_3kog_2976 --port COM3
-python -X utf8 tools/mlmood.py restore S7_3kog_2976 --port COM3
-python -X utf8 tools/mlmood.py restore-all          --port COM3
-```
-
-> **重要操作纪律**：
-> 0. **Track E（`S8–S12`）另有更严纪律**：一次只武装一档、PAL 制式、安装后必须切一次画质迫使 `calc_crop` 重算，详见 [`docs/03`](docs/03_操作指南与模式速查.md) 第二节第 4 小节。
-> 1. 切换模式类补丁（`S2–S7`）前，请先 `restore` 上一个模式或**真断电扣电池 5 秒**（仅拨电源开关/插拔 SD 卡可能不会清 RAM！）。
-> 2. 武装 `S2–S7` 后，务必在机内菜单**切到其他画质再切回来一次**，迫使传感器 LUT 与 ISP 裁切矩阵重载。
-> 3. 武装 `S1_nr0_full` 后，务必切换一次 **Photo Style**（如 Standard → V-Log → Standard），迫使 ISP setup+tuning 函数重跑。
-> 4. `S3–S5` 4K/C4K CinemaScope 必须选 **10-bit HEVC 4:2:0**（切勿选 H.264 4:2:2）。
-
----
-
-## 三、文档与目录导航
+## 目录导航
 
 ```text
 lumix-s9-mod/
-├── README.md                                  # 本文件：成果总览与快速开始
-├── CHANGELOG.md                               # 版本与归档记录 (v1.2.0)
-├── LICENSE                                    # MIT 开源许可
-├── THIRD_PARTY_NOTICES.md                     # 第三方声明与致谢
-├── requirements.txt                           # 依赖清单（运行零依赖）
-├── docs/
-│   ├── 01_技术原理与实现方法.md                # 四大通过方向的固件机制与架构详解
-│   ├── 02_真机验证成果与实测台账.md            # 全量 ffprobe / NR A/B / 锁机位 FOV 实测数据
-│   ├── 03_操作指南与模式速查.md                # 完整上机流程、避坑纪律与故障排查
-│   ├── 04_补丁地址与字节对照表.md              # P05/P06/P09 地址、机器码、反汇编与 SCRATCH 地图
-│   ├── 05_已验证边界与不可行结论.md            # LV 热写 / OG 100-120p 复盘 / ProRes RAW / CDNG 证伪记录
-│   └── 23_实验记录_成功·失败·挂起.md           # 成功/失败/挂起三段台账（自动生成，二次开发必读）
+├── README.md / CHANGELOG.md / LICENSE / THIRD_PARTY_NOTICES.md
+├── 启动网页激活器.bat / .command / -linux.sh / .sh   # 网页激活器各平台启动器（双语提示）
+├── S9_INJECT.bat                                    # 双语菜单批处理激活器（调用 archive_cli.py）
+├── 已过实拍/                  # ★ 24 个实测/归档模块目录（原始文件保持原样；模板 prores_menu_ram/）
+│   ├── prores_menu_ram/ … S14_raw14bit_photo/ still_*/ bt_flash/ …
+│   └── README.md              # 归档索引与模块列表
+├── 实时取景模式/              # LV 登记表、核心库、fixtures 与测试
+├── 开发者提交/                # 原始提交材料与溯源
+├── docs/                      # 技术文档、接线/操作指南、导出表
+├── data/                      # verified_modes_manifest.json（v1.8.0）、patch_inventory.json 等
+├── evidence/                  # 真机验收记录与截图
+├── firmware/                  # 自备 FW 0210 分区镜像说明（镜像不入库）
+├── dist/web/                  # 纯前端产物：index.html + payload.js + 分片源 + README
+├── dist/s9_web_bundle.zip     # 离线网页包
+├── android/                   # Android WebView 壳工程、assets 与 release APK
 ├── tools/
-│   ├── mlmood.py                              # 统一总控 CLI（13 档已验证 PASS + 1 档待实拍）
-│   ├── fw_locate.py                           # P05/P06/P09 固件自动定位器
-│   ├── mlunlock_s9.py                         # [S0b] 原生 ProRes + All-I 菜单解锁
-│   ├── mlnr0_v2.py                            # [S1]  28 点 0% NR & 0% 锐化全链路
-│   ├── mlmode_s9.py                           # [S2-S12] 全画幅 CS / XPan / 3K OG + HFR 统一引擎
-│   ├── mlprores.py / mlconsole.py / mlbin.py  # 串口传输层与载荷工具
-│   ├── mlservice.py / mlusb.py                # 冷机服务模式临时串口开启
-│   └── analysis/                              # 8 个量化验收脚本（NR/FOV/Affine/HFR/文档同步）
-├── data/
-│   ├── verified_modes_manifest.json           # 机器可读的实测成果与实拍文件台账
-│   └── patch_inventory.json                   # 机器可读的补丁地址与 SCRATCH 分区清册
-├── firmware/
-│   └── README.md                              # 自备 FW 0210 分区镜像说明（不入库）
-└── evidence/
-    ├── 2026-12-07_08_实测验收原始记录.md       # 经纠偏的真机实测完整流水账
-    ├── 2026-12-08_TrackE_HFR_验收记录.md        # Track E 五档验收原始记录（含复现命令）
-    ├── 2026-12-08_hfr_verify.md / .json          # hfr_verify.py 机器可读复验产物
-    └── 2026-12-08_hfr_verify.jpg                 # 五档首帧接触印相（正圆复核）
+│   ├── archive_cli.py         # ★ 统一模块激活 CLI（schema 11）
+│   ├── webgen/                # _emit_payload.py、_sync_inline.py、test_payload.js、test_browser.js
+│   ├── mlmood.py s9direct.py mls9txt.py mlmode_s9.py mlnr0_v2.py mlprores.py …  # 研究/直连工具
+│   ├── analysis/              # 量化验收（NR / FOV / Affine / HFR / 文档同步）
+│   └── _archive/              # 历史补丁、探针与一次性脚本（禁重跑的部分仅留档）
+├── archive/                   # 旧版工具/备份/过期包/wip（见 archive/README.md）
+├── experimental_422_untested/ # 未实测实验分支（保留原位，高风险）
+└── experimental_hfr_120p_untested/
 ```
 
----
+## 安全与操作纪律
 
-## 四、安全铁律
+1. **严格 DC-S9 + FW 0210**：CLI/网页连接后校验机型和固件；离线仍对每条目标做 EEPROM 禁区、可写窗口、对齐与位宽检查。
+2. **一次一档**：切换视频制式前恢复原厂或彻底断电取电池 5 秒；仅关电源或插拔 SD 不保证清 RAM。
+3. **触发重载**：`S1_nr0_full` 安装后切一次 Photo Style；ProRes 菜单安装后切一次录制格式或 PAL/NTSC；S2–S12 按归档 README 切一次机内菜单/画质迫使 LUT 与裁切矩阵重算。
+4. **仍按原厂规则选编码**：S2–S12 选择归档指定的 10-bit HEVC 4:2:0 质量档；选错编码/质量条目的异常按各模块 README 处理。
+5. **异常恢复**：关机 → 取电池等 5–10 秒 → 装回开机。RAM-only 补丁随之消失。
+6. **证据分级**：`verified_pass_stages` 记录本仓真机验收；蓝牙闪光灯与部分作者提交条目按 `author_claimed_archived_stages` 保留“作者自述已完成、效果自观”的标注，不冒充本仓独立复验。`S14_raw14bit_photo` 已实测确认，不标「效果自观」。
+7. **实验分支**：`experimental_422_untested/` 与 `experimental_hfr_120p_untested/` 里未实测的档位不进入激活器列表；不要将其混同于 `已过实拍`。
 
-1. **严格锁定 `DC-S9` + `FW 0210`**——每次连接串口前均自动校验 `version` 回显，并在写入前对每个目标 qword 做原厂字节 Preflight 校验，不符即中止。
-2. **100% RAM-only**——绝不写 Flash、eMMC 或 EEPROM（严格避开 `0x10F810000..0x10F9163FF`）；任何异常只需关机扣电池 5–10 秒即可 100% 恢复原厂。
-3. **本仓不附带任何厂商固件二进制**——离线校验所需 P05/P06/P09 由设备所有者自行从官方 2.10 固件提取。
+## 变更记录
+
+本轮 v1.8.0：网页/批处理/CLI 统一 schema 11 双语激活器；已过实拍按功能激活与视频制式两类呈现；新增英语整页切换；补齐 25 模块写入计划与浏览器/载荷测试。历史变更见 [CHANGELOG.md](CHANGELOG.md)。

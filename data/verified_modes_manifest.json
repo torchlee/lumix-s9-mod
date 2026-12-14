@@ -1,7 +1,7 @@
 {
   "project": "lumix-s9-mod",
-  "version": "1.2.1",
-  "archived_at": "2026-12-08T04:50:00+08:00",
+  "version": "v1.8.0",
+  "archived_at": "2026-12-15T01:35:00+08:00",
   "target_device": {
     "model": "Panasonic LUMIX DC-S9",
     "model_code": "MC8259",
@@ -33,6 +33,7 @@
   "verified_pass_stages": [
     {
       "stage_id": "S0b_native_menu",
+      "author": "@Roadless",
       "track": "Track A: Native RTOS Menu Unlock",
       "tool": "tools/mlunlock_s9.py",
       "status": "PASS",
@@ -62,6 +63,7 @@
     },
     {
       "stage_id": "S1_nr0_full",
+      "author": "@Roadless",
       "track": "Track B: True 0% NR & 0% Sharpness v2",
       "tool": "tools/mlnr0_v2.py",
       "status": "PASS",
@@ -79,14 +81,18 @@
         "temporal_noise_ratio_median": 1.276,
         "temporal_noise_ratio_mean": 1.334,
         "temporal_noise_ratio_p90": 1.68,
-        "blocks_gt_1_3x_pct": 45.0,
+        "blocks_gt_1_3x_pct": 45,
         "blocks_gt_1_5x_pct": 22.7,
         "acutance_grad_rms_ratio": 0.914,
         "laplacian_p99_ratio": 0.812
-      }
+      },
+      "photo_path_status": "PHOTO_CORRUPTION_REPORTED_2026-12-12",
+      "photo_path_fix": "mlnr0_v2 photo_safe profile (18 insns, SPNR0/1 excluded, root cause: shared SPNR packer 0x11D3E48A0 breaks photo pipeline register layout)",
+      "photo_path_verification": "PENDING real-camera retest: restore full -> install photo_safe -> switch Photo Style -> 3 stills + video recheck"
     },
     {
       "stage_id": "S2_cs6k_25p",
+      "author": "@Roadless",
       "track": "Track C: 6K CinemaScope",
       "tool": "tools/mlmode_s9.py",
       "mode_arg": "cs6k_25p",
@@ -111,6 +117,7 @@
     },
     {
       "stage_id": "S3_cs4k_25p",
+      "author": "@Roadless",
       "track": "Track C: 4K CinemaScope 24/25/30p",
       "tool": "tools/mlmode_s9.py",
       "mode_arg": "cs4k_25p",
@@ -136,6 +143,7 @@
     },
     {
       "stage_id": "S4_cs4k_240",
+      "author": "@Roadless",
       "track": "Track C: 4K CinemaScope 48/50/60p",
       "tool": "tools/mlmode_s9.py",
       "mode_arg": "cs4k_240",
@@ -162,6 +170,7 @@
     },
     {
       "stage_id": "S5_cs4k_83",
+      "author": "@Roadless",
       "track": "Track C: 4K XPan Full-Width 8:3",
       "tool": "tools/mlmode_s9.py",
       "mode_arg": "cs4k_83",
@@ -186,6 +195,7 @@
     },
     {
       "stage_id": "S6_3kog_2880",
+      "author": "@Roadless",
       "track": "Track D: 3K Open Gate 2880x1920 @48/50/60p",
       "tool": "tools/mlmode_s9.py",
       "mode_arg": "3kog_2880",
@@ -210,6 +220,7 @@
     },
     {
       "stage_id": "S7_3kog_2976",
+      "author": "@Roadless",
       "track": "Track D: 3K Open Gate 2976x1984 @48/50/60p (Core Target)",
       "tool": "tools/mlmode_s9.py",
       "mode_arg": "3kog_2976",
@@ -246,6 +257,7 @@
     },
     {
       "stage_id": "S8_2kog_120p",
+      "author": "@Roadless",
       "track": "Track E: Full-Frame HFR 100/120p (2K Open Gate)",
       "tool": "tools/mlmode_s9.py",
       "mode_arg": "2kog_120p",
@@ -275,13 +287,14 @@
       ],
       "geometry_verification": {
         "reference_6k_stock": "105_PANA/P1057891.MOV",
-        "clahe_sift_sx_sy": 1.0,
+        "clahe_sift_sx_sy": 1,
         "visual_lens_cap": "true circle (正圆)",
         "frame_uniqueness_100f": "97/99 unique (MAD=0.81)"
       }
     },
     {
       "stage_id": "S9_3k_cs_120p",
+      "author": "@Roadless",
       "track": "Track E: Full-Frame HFR 100/120p (3K CinemaScope 2.50:1)",
       "tool": "tools/mlmode_s9.py",
       "mode_arg": "3k_cs_120p",
@@ -306,7 +319,7 @@
           "fps": "100/1",
           "nb_frames": 480,
           "duration_s": 4.8,
-          "bitrate_mbps": 121.0
+          "bitrate_mbps": 121
         }
       ],
       "geometry_verification": {
@@ -318,6 +331,7 @@
     },
     {
       "stage_id": "S10_3k_us_120p",
+      "author": "@Roadless",
       "track": "Track E: Full-Frame HFR 100/120p (3K UltraScope 3.00:1)",
       "tool": "tools/mlmode_s9.py",
       "mode_arg": "3k_us_120p",
@@ -338,7 +352,7 @@
           "pix_fmt": "yuv420p10le",
           "width": 2880,
           "height": 960,
-          "aspect_ratio": 3.0,
+          "aspect_ratio": 3,
           "fps": "100/1",
           "nb_frames": 576,
           "duration_s": 5.76,
@@ -355,6 +369,7 @@
     },
     {
       "stage_id": "S11_24k_og_100p",
+      "author": "@Roadless",
       "track": "Track E: Full-Frame HFR 100p (2.4K Open Gate 2x2 Binning)",
       "tool": "tools/mlmode_s9.py",
       "mode_arg": "24k_og_100p",
@@ -366,7 +381,7 @@
         5952,
         3968
       ],
-      "pixel_rate_mps": 384.0,
+      "pixel_rate_mps": 384,
       "status": "PASS",
       "evidence_clips": [
         {
@@ -394,6 +409,7 @@
     },
     {
       "stage_id": "S12_3kog_100p",
+      "author": "@Roadless",
       "track": "Track E: Full-Frame HFR 100p (3K Open Gate 2x2 Flagship)",
       "tool": "tools/mlmode_s9.py",
       "mode_arg": "3kog_100p",
@@ -405,7 +421,7 @@
         5952,
         3968
       ],
-      "pixel_rate_mps": 553.0,
+      "pixel_rate_mps": 553,
       "status": "PASS",
       "evidence_clips": [
         {
@@ -431,6 +447,7 @@
     },
     {
       "stage_id": "X422_4K_OG_50p",
+      "author": "@Roadless",
       "track": "Track X4: H.264 10-bit 4:2:2 (encoder-standard geometry)",
       "tool": "tools/mlmode_s9_422_exp.py",
       "status": "PASS",
@@ -455,6 +472,990 @@
       ],
       "notes": "Display aspect is 16:9 square-pixel because H.264 encoder does not emit pasp for custom crop; lossless remux with -c copy -aspect 3:2 sets SAR 27:32 / DAR 3:2 with zero re-encode. In-camera SAR not yet exposed.",
       "verified_at": "2026-12-09T01:14:17"
+    },
+    {
+      "stage_id": "S14_raw14bit_photo",
+      "author": "@blink1xxxx1",
+      "author_url": "https://github.com/blink1xxxx1",
+      "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+      "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+      "track": "Track S: Still Image / RAW Bit Depth (sensor mode data-table path)",
+      "tool": "已过实拍/S14_raw14bit_photo/S14_raw14bit_photo.py",
+      "status": "PASS_SENSOR_PATH_14BIT",
+      "summary": "真 14-bit RAW 静态读出：still_drv_table[1] 切 14-bit IMX410 驱动 + still_bit_table[1]/[3] 12->14 + GetStillFinalOutputRawBitSize mov w1,#0xc -> #0xe（4 qword）。绕开已证伪的代码决策门路径（v1/v2b/v3），直接改 sensor mode 数据表项属性。",
+      "evidence_clips": [
+        {
+          "file": "105_PANA/P1057974.RW2",
+          "role": "overexposed-A",
+          "size_bytes": 28810240,
+          "ifd0_tag10_bits_per_sample": 14,
+          "black_level": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "white_level": 16319,
+          "rawpy_peak": 16383,
+          "pixels_gt_4095": 1234768,
+          "pixels_gt_8191": 259110,
+          "pixels_at_peak": 149768,
+          "dark_hist_zero_cells": 0,
+          "verdict": "PASS"
+        },
+        {
+          "file": "105_PANA/P1057975.RW2",
+          "role": "overexposed-B",
+          "size_bytes": 28868608,
+          "ifd0_tag10_bits_per_sample": 14,
+          "black_level": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "white_level": 16319,
+          "rawpy_peak": 16383,
+          "pixels_gt_4095": 1091331,
+          "pixels_gt_8191": 192495,
+          "pixels_at_peak": 149518,
+          "dark_hist_zero_cells": 0,
+          "verdict": "PASS"
+        },
+        {
+          "file": "105_PANA/P1057976.RW2",
+          "role": "normal-A",
+          "size_bytes": 29510144,
+          "ifd0_tag10_bits_per_sample": 14,
+          "rawpy_peak": 5416,
+          "pixels_gt_4095": 3088,
+          "dark_hist_zero_cells": 0,
+          "verdict": "NORMAL-EXPOSURE"
+        },
+        {
+          "file": "105_PANA/P1057977.RW2",
+          "role": "normal-B",
+          "size_bytes": 29495808,
+          "ifd0_tag10_bits_per_sample": 14,
+          "rawpy_peak": 6185,
+          "pixels_gt_4095": 7826,
+          "dark_hist_zero_cells": 0,
+          "verdict": "NORMAL-EXPOSURE"
+        }
+      ],
+      "qword_patches": [
+        {
+          "va": "0x11E3D0E10",
+          "stock": "0x0000000100000000",
+          "patch": "0x0000000000000000",
+          "part": "P06",
+          "name": "still_drv_table[1] drv 1->0 (14-bit IMX410)"
+        },
+        {
+          "va": "0x11E3D0E20",
+          "stock": "0x0000000C0000000E",
+          "patch": "0x0000000E0000000E",
+          "part": "P06",
+          "name": "still_bit_table[1] hi32: 0x0C->0x0E"
+        },
+        {
+          "va": "0x11E3D0E28",
+          "stock": "0x0000000C0000000E",
+          "patch": "0x0000000E0000000E",
+          "part": "P06",
+          "name": "still_bit_table[3] hi32: 0x0C->0x0E"
+        },
+        {
+          "va": "0x11CC29600",
+          "stock": "0x5280018152800100",
+          "patch": "0x528001C152800100",
+          "part": "P06",
+          "name": "GetStillFinalOutputRawBitSize movz w1,#0xC->#0xE"
+        }
+      ],
+      "root_cause": "位深由 sensor mode 数据表项属性决定；代码门 0x11C83A4A0 / 0x11C84E230 / 0x11C84E24C 只写入请求值/元数据值，不改变传感器读出。",
+      "verified_on": "2026-12-15",
+      "baseline": "纯原厂基线，注入前 4 个 qword 真机回读均为 stock，未叠加 S1_nr0_full / photo_safe",
+      "acceptance_criteria": "tag10=14 且过曝组 rawpy peak=16383 量级且 >4095 像素数>0 且暗部 200 级直方图无 0 计数格（排除 12bit<<2 补零）且尺寸 +22~31%",
+      "risk": "14-bit 静止读出使 ESR 读出时间接近翻倍（S9 无机械快门）；如出现花屏/黑帧/超时判 FAIL_SENSOR_READOUT_LIMIT 并立即 restore",
+      "post_action": "拔 USB 后切换一次照片风格强制 R2Y/LTM 与 ISP 位深决策重载",
+      "idempotency": "与 S1_nr0_full 的 28 站点无重叠；与 prores_menu_ram / S2..S12 视频档无地址重叠，可叠加；photo_safe 尚未与本组联合实拍"
+    },
+    {
+      "stage_id": "still_sharp_heo",
+      "author": "@blink1xxxx1",
+      "author_url": "https://github.com/blink1xxxx1",
+      "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+      "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+      "track": "Track S: Still Image / R2Y Sharpness & Noise Reduction",
+      "tool": "已过实拍/still_sharp_heo/still_sharp_heo.py",
+      "status": "PASS_STILL_R2Y_HIGHEDGE_ONLY",
+      "summary": "HighEdge-Only 零白边微锐（静态 R2Y 锐化/降噪全关，只留 HighEdge）（8 qword / 8 写入点，写宽 u32）。关闭 YNR / EdgeNR / SkinLPF / LowEdge(MedEdge) Tune+Setup / EdgeDotNoise，只保留 HighEdge 锐化路径；效果自观",
+      "evidence_clips": [],
+      "qword_patches": [
+        {
+          "va": "0x11D3D9F18",
+          "stock": "0x00000000B92F0003",
+          "patch": "0x00000000B92F001F",
+          "part": "P06",
+          "name": "R2Y_YNR_OFF",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11D3D9F18",
+              "kind": "u32",
+              "value": "0xB92F001F"
+            }
+          ]
+        },
+        {
+          "va": "0x11D3DA060",
+          "stock": "0x0000000039400023",
+          "patch": "0x0000000052800003",
+          "part": "P06",
+          "name": "R2Y_EdgeNR_OFF",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11D3DA060",
+              "kind": "u32",
+              "value": "0x52800003"
+            }
+          ]
+        },
+        {
+          "va": "0x11D3DAAC8",
+          "stock": "0x3300022200000000",
+          "patch": "0x121F784200000000",
+          "part": "P06",
+          "name": "R2Y_MedEdge_Setup_OFF",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11D3DAACC",
+              "kind": "u32",
+              "value": "0x121F7842"
+            }
+          ]
+        },
+        {
+          "va": "0x11D3DAE50",
+          "stock": "0x3940002600000000",
+          "patch": "0x5280000600000000",
+          "part": "P06",
+          "name": "R2Y_MedEdge_Tune_OFF",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11D3DAE54",
+              "kind": "u32",
+              "value": "0x52800006"
+            }
+          ]
+        },
+        {
+          "va": "0x11D3DB2E8",
+          "stock": "0x0000000033000122",
+          "patch": "0x00000000121F7842",
+          "part": "P06",
+          "name": "R2Y_LowEdge_Setup_OFF",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11D3DB2E8",
+              "kind": "u32",
+              "value": "0x121F7842"
+            }
+          ]
+        },
+        {
+          "va": "0x11D3DB680",
+          "stock": "0x0000000039400025",
+          "patch": "0x0000000052800005",
+          "part": "P06",
+          "name": "R2Y_LowEdge_Tune_OFF",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11D3DB680",
+              "kind": "u32",
+              "value": "0x52800005"
+            }
+          ]
+        },
+        {
+          "va": "0x11D3DB9E8",
+          "stock": "0x00000000B9310003",
+          "patch": "0x00000000B931001F",
+          "part": "P06",
+          "name": "R2Y_EdgeDotNoise_OFF",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11D3DB9E8",
+              "kind": "u32",
+              "value": "0xB931001F"
+            }
+          ]
+        },
+        {
+          "va": "0x11D3DFF70",
+          "stock": "0xB933000200000000",
+          "patch": "0xB933001F00000000",
+          "part": "P06",
+          "name": "R2Y_SkinLPF_OFF",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11D3DFF74",
+              "kind": "u32",
+              "value": "0xB933001F"
+            }
+          ]
+        }
+      ],
+      "root_cause": "静态 R2Y 链同时跑 YNR/EdgeNR/SkinLPF/低中频边缘提取/边缘点噪声，硬边因此出现白色描边与暗晕；只保留 HighEdge 提取即可去掉白边而保住锐度。",
+      "verified_on": "2026-12-15",
+      "baseline": "纯原厂基线，注入前全部写入点真机回读均为 stock，未叠加 S1_nr0_full / photo_safe",
+      "acceptance_criteria": "同场景同曝光拍原厂 vs 本组 RAW+JPEG，100% 以上放大：硬边白色描边、暗晕、文字/栏杆/枝叶是否改善；平坦区不得出现异常颗粒或细纹过锐。语义解读不代替功效结论",
+      "risk": "8 条与 S1_nr0_full 的 28 站点同址同值（YNR/EdgeNR/SkinLPF/EdgeDotNoise 4 条字面相同，另 4 条多 _OFF 后缀）。S1 full 在场时这 8 个 qword 已是 patched：apply 预检视为已就绪，不会写新值，但 restore 会把这 8 点一起还原（含 S1 的对应点）。S1 视频 PASS 不等于本组静态 PASS，且用户实测 S1 full 拍照静态花屏——本组单独在纯原厂基线上实拍通过，不得与 S1 full 混装后再声称「只装了本组」",
+      "post_action": "拔 USB 线后切换一次照片风格（Standard -> V-Lite -> Standard）强制 R2Y/LTM 与 ISP 重载，否则旧锐化结构仍在缓存",
+      "idempotency": "8 点与 S1_nr0_full / photo_safe 的 nr2d·chroma·sharp 组同址同值；与 ProRes / 视频档无地址重叠。建议在统一原厂基线上单独装本组做实拍对照",
+      "overlap": "与 S1_nr0_full 的 28 站点同址同值 8 点（4 条字面相同 + 4 条多 _OFF 后缀）；S1 full 在场时这 8 点已 patched，restore 会一并撤掉。",
+      "write_width_note": "源数据是 32 位半字 edit；单半字 qword 用 ed 半字写，两半都覆盖的 qword 才固化 eq 整写。与 S14_raw14bit_photo 的整 qword 写形态不同。",
+      "archived_at": "已过实拍/still_sharp_heo/"
+    },
+    {
+      "stage_id": "still_ltm_micro",
+      "author": "@blink1xxxx1",
+      "author_url": "https://github.com/blink1xxxx1",
+      "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+      "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+      "track": "Track S: Still Image / LTM Micro-Contrast",
+      "tool": "已过实拍/still_ltm_micro/still_ltm_micro.py",
+      "status": "PASS_STILL_LTM_MICRO_CONTRAST",
+      "summary": "LTM 硬件 3D 微反差（YSBPOF 1.25x / YSBNOF 1.06x）（6 qword / 6 写入点，写宽 qword/u32）。LTM_YSBPOF_1..5 -> 0x140（320 = 1.25x），LTM_YSBNOF_1..5 -> 0x110（272 = 1.06x，修复原厂砍半 0.5x），直接写入 YSBPOF0/1 与 YSBNOF0/1 寄存器；效果自观",
+      "evidence_clips": [],
+      "qword_patches": [
+        {
+          "va": "0x11D3AB6E0",
+          "stock": "0xD280000200000000",
+          "patch": "0xD280280200000000",
+          "part": "P06",
+          "name": "LTM_YSBPOF_1",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11D3AB6E4",
+              "kind": "u32",
+              "value": "0xD2802802"
+            }
+          ]
+        },
+        {
+          "va": "0x11D3AB6E8",
+          "stock": "0xB340206279400023",
+          "patch": "0xF2C02802F2A02802",
+          "part": "P06",
+          "name": "LTM_YSBPOF_2/LTM_YSBPOF_3",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11D3AB6F0",
+          "stock": "0xB370206279400423",
+          "patch": "0x14000005F2E02802",
+          "part": "P06",
+          "name": "LTM_YSBPOF_4/LTM_YSBPOF_5",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11D3AB7E0",
+          "stock": "0xD280000200000000",
+          "patch": "0xD280220200000000",
+          "part": "P06",
+          "name": "LTM_YSBNOF_1",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11D3AB7E4",
+              "kind": "u32",
+              "value": "0xD2802202"
+            }
+          ]
+        },
+        {
+          "va": "0x11D3AB7E8",
+          "stock": "0xB340206279400023",
+          "patch": "0xF2C02202F2A02202",
+          "part": "P06",
+          "name": "LTM_YSBNOF_2/LTM_YSBNOF_3",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11D3AB7F0",
+          "stock": "0xB370206279400423",
+          "patch": "0x14000005F2E02202",
+          "part": "P06",
+          "name": "LTM_YSBNOF_4/LTM_YSBNOF_5",
+          "write_mode": "qword"
+        }
+      ],
+      "root_cause": "LTM 的亮部/暗部微反差系数被原厂常量压在 0.5x；抬到 320（1.25x）/ 272（1.06x）并常驻 P06 后，中间调立体感恢复。",
+      "verified_on": "2026-12-15",
+      "baseline": "纯原厂基线，注入前全部写入点真机回读均为 stock，未叠加 S1_nr0_full / photo_safe",
+      "acceptance_criteria": "同曝光同场景拍原厂 vs 本组 RAW+JPEG，在亮部微反差、中间调层次、暗部细节与渐变 banding 上做对照；同时查高光过冲、边缘光晕、暗部噪声是否变差",
+      "risk": "1.25×/1.06× 是作者对常量/安装路径的解释，本归档未独立验证其实际系数；常量写入不等于已实拍。不得叠加在 S1_nr0_full 之上再声称「只装了本组」",
+      "post_action": "拔 USB 线后切换一次照片风格，强制 LTM/ISP 重载；写完切一次风格才会让 YSBPOF/YSBNOF 常驻值生效",
+      "idempotency": "6 个 qword 均不在 S1 的 28 个点中，与 ProRes / 视频档无地址重叠，可叠加",
+      "overlap": "6 个 qword 均不在 S1_nr0_full 的 28 站点内，也不在 photo_safe 中。",
+      "write_width_note": "源数据是 32 位半字 edit；单半字 qword 用 ed 半字写，两半都覆盖的 qword 才固化 eq 整写。与 S14_raw14bit_photo 的整 qword 写形态不同。",
+      "archived_at": "已过实拍/still_ltm_micro/"
+    },
+    {
+      "stage_id": "still_chroma_rec",
+      "author": "@blink1xxxx1",
+      "author_url": "https://github.com/blink1xxxx1",
+      "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+      "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+      "track": "Track S: Still Image / Chroma Suppression",
+      "tool": "已过实拍/still_chroma_rec/still_chroma_rec.py",
+      "status": "PASS_STILL_CHROMA_RECOVERY",
+      "summary": "高 ISO 暗部色彩恢复（关闭 R2Y ChromaSupp）（2 qword / 2 写入点，写宽 u32）。关闭 R2Y_ChromaSupp_Setup 与 R2Y_ChromaSupp_Tune（2 条）；效果自观",
+      "evidence_clips": [],
+      "qword_patches": [
+        {
+          "va": "0x11D3DC4B8",
+          "stock": "0x3300004700000000",
+          "patch": "0x121F78E700000000",
+          "part": "P06",
+          "name": "R2Y_ChromaSupp_Setup_OFF",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11D3DC4BC",
+              "kind": "u32",
+              "value": "0x121F78E7"
+            }
+          ]
+        },
+        {
+          "va": "0x11D3DC6C8",
+          "stock": "0x0000000033000062",
+          "patch": "0x00000000D503201F",
+          "part": "P06",
+          "name": "R2Y_ChromaSupp_Tune_OFF",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11D3DC6C8",
+              "kind": "u32",
+              "value": "0xD503201F"
+            }
+          ]
+        }
+      ],
+      "root_cause": "R2Y 链的 ChromaSupp Setup/Tune 在高 ISO 下把暗部色度抹平；停用两项后暗部彩色层次回来。设备代码语义是「关闭两项 ChromaSupp」，「暗部色彩恢复」是功效层面的描述。",
+      "verified_on": "2026-12-15",
+      "baseline": "纯原厂基线，注入前全部写入点真机回读均为 stock，未叠加 S1_nr0_full / photo_safe",
+      "acceptance_criteria": "固定高 ISO（6400 / 12800）拍含色卡/织物/暗部场景，原厂 vs 本组 RAW+JPEG 对照：暗部可辨颜色层次、偏色、彩噪、色溢、亮度细节。若只是更花更噪，不记「恢复」",
+      "risk": "2 条与 S1 photo_safe 同址同值（字面少 _OFF 后缀）。「高 ISO 暗部色彩恢复」是按 note/符号语义的解读，设备代码的直接语义是关闭两项 ChromaSupp",
+      "post_action": "拔 USB 线后切换一次照片风格强制 R2Y 重载",
+      "idempotency": "2 点与 S1 photo_safe 同址同值，可与 S1 photo_safe 幂等叠加；与 ProRes / 视频档无重叠",
+      "overlap": "2 条与 S1_nr0_full 的 photo_safe 同址同值（字面少 _OFF 后缀），可幂等叠加。",
+      "write_width_note": "源数据是 32 位半字 edit；单半字 qword 用 ed 半字写，两半都覆盖的 qword 才固化 eq 整写。与 S14_raw14bit_photo 的整 qword 写形态不同。",
+      "archived_at": "已过实拍/still_chroma_rec/"
+    },
+    {
+      "stage_id": "still_jpeg_q97",
+      "author": "@blink1xxxx1",
+      "author_url": "https://github.com/blink1xxxx1",
+      "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+      "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+      "track": "Track S: Still Image / JPEG Quantization",
+      "tool": "已过实拍/still_jpeg_q97/still_jpeg_q97.py",
+      "status": "PASS_STILL_JPEG_Q97",
+      "summary": "IM_JPEG 超精细 Q97（量化表缩放 + 精确舍入）（3 qword / 3 写入点，写宽 qword/u32）。JPG_SF_1..5 改 JPEG 量化表缩放：Luma [2..18]->[1..9]、Chrm [2..16]->[1..8]、最小步长 1 下限、舍入移位；效果自观",
+      "evidence_clips": [],
+      "qword_patches": [
+        {
+          "va": "0x11D33A7D8",
+          "stock": "0x52800021510004A4",
+          "patch": "0x510004A4110004A5",
+          "part": "P06",
+          "name": "JPG_SF_1/JPG_SF_2",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11D33A7E0",
+          "stock": "0x710000BF1AC42024",
+          "patch": "0x1AC4202452800021",
+          "part": "P06",
+          "name": "JPG_SF_3/JPG_SF_4",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11D33A7E8",
+          "stock": "0x000000001A9F1084",
+          "patch": "0x00000000D503201F",
+          "part": "P06",
+          "name": "JPG_SF_5",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11D33A7E8",
+              "kind": "u32",
+              "value": "0xD503201F"
+            }
+          ]
+        }
+      ],
+      "root_cause": "IM_JPEG 编码器量化表按原厂常量缩放，高频步长偏大；整体缩半并加精确四舍五入后，等效 Q96-97。",
+      "verified_on": "2026-12-15",
+      "baseline": "纯原厂基线，注入前全部写入点真机回读均为 stock，未叠加 S1_nr0_full / photo_safe",
+      "acceptance_criteria": "同场景同风格同曝光拍原厂 vs 本组原始 JPEG（同时留 RAW 对齐），解析实际 DQT 表与文件大小确认量化改动在场，100% 以上放大对比细密纹理、低对比细节、块效应、振铃、色边、噪声。仅文件变大不能独立证明画质提升",
+      "risk": "「除 2」「Luma [2..18]->[1..9]」「真 Q96-97」是作者声明；写入成功、文件变大或 DQT 变化都不能独立证明主观画质提升。单独装本组而不装 06 时，双重 ZigZag 错位仍在，效果不完整",
+      "post_action": "拔 USB 线后切换一次照片风格；建议与 still_jpeg_dezz 联合，否则 ZigZag 错位未修复会掩盖 Q97 收益",
+      "idempotency": "3 个 qword 均不在 S1 的 28 个点中；与 06 双重 ZigZag 组地址不重叠，强烈建议与 still_jpeg_dezz 一起装",
+      "overlap": "3 个 qword 均不在 S1_nr0_full 的 28 站点内；与 still_jpeg_dezz 地址不重叠，强烈建议联合安装。",
+      "write_width_note": "源数据是 32 位半字 edit；单半字 qword 用 ed 半字写，两半都覆盖的 qword 才固化 eq 整写。与 S14_raw14bit_photo 的整 qword 写形态不同。",
+      "archived_at": "已过实拍/still_jpeg_q97/"
+    },
+    {
+      "stage_id": "still_jpeg_dezz",
+      "author": "@blink1xxxx1",
+      "author_url": "https://github.com/blink1xxxx1",
+      "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+      "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+      "track": "Track S: Still Image / JPEG ZigZag Mapping",
+      "tool": "已过实拍/still_jpeg_dezz/still_jpeg_dezz.py",
+      "status": "PASS_STILL_JPEG_DEZZ",
+      "summary": "双重 ZigZag 量化表修复（JPEG Chrm/Luma DeZZ）（58 qword / 58 写入点，写宽 qword/u32）。JPEG_Chrm_DeZZ 58 条 + JPEG_Luma_DeZZ 51 条，修复原厂双重 ZigZag 错位、水平/垂直对称；效果自观",
+      "evidence_clips": [],
+      "qword_patches": [
+        {
+          "va": "0x11E5771E0",
+          "stock": "0x0000000200000000",
+          "patch": "0x0000000400000000",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[3]",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11E5771E4",
+              "kind": "u32",
+              "value": "0x00000004"
+            }
+          ]
+        },
+        {
+          "va": "0x11E5771E8",
+          "stock": "0x0000000200000002",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[4]/JPEG_Chrm_DeZZ[5]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5771F0",
+          "stock": "0x0000000200000004",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[6]/JPEG_Chrm_DeZZ[7]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5771F8",
+          "stock": "0x0000000400000000",
+          "patch": "0x0000000200000000",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[9]",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11E5771FC",
+              "kind": "u32",
+              "value": "0x00000002"
+            }
+          ]
+        },
+        {
+          "va": "0x11E577200",
+          "stock": "0x0000000000000009",
+          "patch": "0x0000000000000002",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[10]",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11E577200",
+              "kind": "u32",
+              "value": "0x00000002"
+            }
+          ]
+        },
+        {
+          "va": "0x11E577208",
+          "stock": "0x0000000000000005",
+          "patch": "0x0000000000000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[12]",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11E577208",
+              "kind": "u32",
+              "value": "0x00000006"
+            }
+          ]
+        },
+        {
+          "va": "0x11E577210",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[14]/JPEG_Chrm_DeZZ[15]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577218",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000200000002",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[16]/JPEG_Chrm_DeZZ[17]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577220",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000005",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[18]/JPEG_Chrm_DeZZ[19]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577228",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[20]/JPEG_Chrm_DeZZ[21]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577230",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[22]/JPEG_Chrm_DeZZ[23]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577238",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000004",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[24]/JPEG_Chrm_DeZZ[25]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577240",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[26]/JPEG_Chrm_DeZZ[27]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577248",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[28]/JPEG_Chrm_DeZZ[29]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577250",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[30]/JPEG_Chrm_DeZZ[31]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577258",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[32]/JPEG_Chrm_DeZZ[33]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577260",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[34]/JPEG_Chrm_DeZZ[35]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577268",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[36]/JPEG_Chrm_DeZZ[37]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577270",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[38]/JPEG_Chrm_DeZZ[39]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577278",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[40]/JPEG_Chrm_DeZZ[41]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577280",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[42]/JPEG_Chrm_DeZZ[43]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577288",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[44]/JPEG_Chrm_DeZZ[45]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577290",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[46]/JPEG_Chrm_DeZZ[47]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577298",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[48]/JPEG_Chrm_DeZZ[49]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5772A0",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[50]/JPEG_Chrm_DeZZ[51]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5772A8",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[52]/JPEG_Chrm_DeZZ[53]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5772B0",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[54]/JPEG_Chrm_DeZZ[55]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5772B8",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[56]/JPEG_Chrm_DeZZ[57]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5772C0",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[58]/JPEG_Chrm_DeZZ[59]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5772C8",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[60]/JPEG_Chrm_DeZZ[61]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5772D0",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000600000006",
+          "part": "P06",
+          "name": "JPEG_Chrm_DeZZ[62]/JPEG_Chrm_DeZZ[63]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5772E8",
+          "stock": "0x0000000100000001",
+          "patch": "0x0000000300000002",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[4]/JPEG_Luma_DeZZ[5]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5772F0",
+          "stock": "0x0000000100000001",
+          "patch": "0x0000000500000004",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[6]/JPEG_Luma_DeZZ[7]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577300",
+          "stock": "0x0000000100000002",
+          "patch": "0x0000000200000001",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[10]/JPEG_Luma_DeZZ[11]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577308",
+          "stock": "0x0000000200000001",
+          "patch": "0x0000000500000002",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[12]/JPEG_Luma_DeZZ[13]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577310",
+          "stock": "0x0000000300000002",
+          "patch": "0x0000000600000005",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[14]/JPEG_Luma_DeZZ[15]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577318",
+          "stock": "0x0000000200000002",
+          "patch": "0x0000000100000001",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[16]/JPEG_Luma_DeZZ[17]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577320",
+          "stock": "0x0000000000000002",
+          "patch": "0x0000000000000001",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[18]",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11E577320",
+              "kind": "u32",
+              "value": "0x00000001"
+            }
+          ]
+        },
+        {
+          "va": "0x11E577328",
+          "stock": "0x0000000400000002",
+          "patch": "0x0000000500000003",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[20]/JPEG_Luma_DeZZ[21]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577330",
+          "stock": "0x0000000300000003",
+          "patch": "0x0000000500000006",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[22]/JPEG_Luma_DeZZ[23]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577338",
+          "stock": "0x0000000300000002",
+          "patch": "0x0000000100000001",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[24]/JPEG_Luma_DeZZ[25]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577340",
+          "stock": "0x0000000400000005",
+          "patch": "0x0000000200000002",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[26]/JPEG_Luma_DeZZ[27]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577348",
+          "stock": "0x0000000500000005",
+          "patch": "0x0000000700000004",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[28]/JPEG_Luma_DeZZ[29]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577350",
+          "stock": "0x0000000400000005",
+          "patch": "0x0000000500000007",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[30]/JPEG_Luma_DeZZ[31]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577358",
+          "stock": "0x0000000500000005",
+          "patch": "0x0000000200000002",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[32]/JPEG_Luma_DeZZ[33]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577360",
+          "stock": "0x0000000600000006",
+          "patch": "0x0000000500000003",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[34]/JPEG_Luma_DeZZ[35]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577368",
+          "stock": "0x0000000700000008",
+          "patch": "0x0000000900000006",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[36]/JPEG_Luma_DeZZ[37]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577370",
+          "stock": "0x0000000600000006",
+          "patch": "0x0000000700000009",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[38]/JPEG_Luma_DeZZ[39]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577378",
+          "stock": "0x0000000600000007",
+          "patch": "0x0000000300000002",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[40]/JPEG_Luma_DeZZ[41]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577380",
+          "stock": "0x0000000500000006",
+          "patch": "0x0000000600000005",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[42]/JPEG_Luma_DeZZ[43]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577390",
+          "stock": "0x0000000700000007",
+          "patch": "0x000000080000000A",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[46]/JPEG_Luma_DeZZ[47]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E577398",
+          "stock": "0x0000000800000008",
+          "patch": "0x0000000600000004",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[48]/JPEG_Luma_DeZZ[49]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5773A0",
+          "stock": "0x0000000900000009",
+          "patch": "0x0000000700000007",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[50]/JPEG_Luma_DeZZ[51]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5773A8",
+          "stock": "0x0000000500000000",
+          "patch": "0x0000000A00000000",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[53]",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11E5773AC",
+              "kind": "u32",
+              "value": "0x0000000A"
+            }
+          ]
+        },
+        {
+          "va": "0x11E5773B0",
+          "stock": "0x0000000A00000007",
+          "patch": "0x000000090000000A",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[54]/JPEG_Luma_DeZZ[55]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5773B8",
+          "stock": "0x0000000A0000000A",
+          "patch": "0x0000000800000006",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[56]/JPEG_Luma_DeZZ[57]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5773C0",
+          "stock": "0x0000000A00000009",
+          "patch": "0x0000000800000008",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[58]/JPEG_Luma_DeZZ[59]",
+          "write_mode": "qword"
+        },
+        {
+          "va": "0x11E5773C8",
+          "stock": "0x0000000000000008",
+          "patch": "0x000000000000000A",
+          "part": "P06",
+          "name": "JPEG_Luma_DeZZ[60]",
+          "write_mode": "u32",
+          "writes": [
+            {
+              "va": "0x11E5773C8",
+              "kind": "u32",
+              "value": "0x0000000A"
+            }
+          ]
+        }
+      ],
+      "root_cause": "IM_JPEG 量化表索引被 ZigZag 两次，导致块内系数错位；重映射 Chrm 58 条 + Luma 51 条索引后恢复正确映射。",
+      "verified_on": "2026-12-15",
+      "baseline": "纯原厂基线，注入前全部写入点真机回读均为 stock，未叠加 S1_nr0_full / photo_safe",
+      "acceptance_criteria": "先确认 JPEG/RAW 可正常保存、解码无报错；拍原厂 vs 本组同场景同档照片（细密彩色/黑白周期纹样、文字、自然高频、平滑渐变），100% 放大做量化对照：块伪影、错色/错位、对角与水平/垂直保真是否改善",
+      "risk": "58 个 qword 里大量条目是 u32 半字写；本模块已把 109 条 u32 归并成 58 个整 qword 写，并逐条核对了未触及半字（见 spec 的 merge_check）。禁止用 ed 逐条半字写来复现本表——本模块只提供 eq 整 qword 写",
+      "post_action": "拔 USB 线后切换一次照片风格；建议与 still_jpeg_q97 联合安装",
+      "idempotency": "与 still_jpeg_q97 地址不重叠，可叠加（推荐一同安装）；与 ProRes / 视频档无重叠",
+      "overlap": "与 S1_nr0_full / photo_safe 无重叠；与 still_jpeg_q97 地址不重叠，建议联合安装。",
+      "write_width_note": "源数据是 32 位半字 edit；单半字 qword 用 ed 半字写，两半都覆盖的 qword 才固化 eq 整写。与 S14_raw14bit_photo 的整 qword 写形态不同。",
+      "archived_at": "已过实拍/still_jpeg_dezz/"
     }
   ],
   "pending_verification_stages": [
@@ -658,6 +1659,64 @@
         "S10 (3K US 2880x1152 119.88p)"
       ],
       "date": "2026-12-09"
+    }
+  ],
+  "hypothesis_stages": [
+    {
+      "stage_id": "S14_raw14bit_photo",
+      "title": "14bit RAW photo via psm RAW_BIT injection (community claim)",
+      "status": "PASS_SENSOR_PATH_14BIT (2026-12-15 real-camera, sensor mode data-table path)",
+      "claim_source": "community message 2026-12-12, no RW2 evidence provided",
+      "stock_baseline": "S9 RAW color depth = 12 bits (official manual DC-S9_DVQP3138)",
+      "project_path_exists": "tools/mlphoto_inject.py photo_format_raw (PHOTO_FORMAT=raw+jpeg, RAW_BIT=14bit), docs/16-22, docs/20 SOP",
+      "verification_protocol": "docs/32 sec3: exiftool BitsPerSample + histogram 16384-level step test (detect 12bit-padded-as-14bit), file size +17% check; FAIL_NO_EFFECT_ON_SENSOR_PATH if accepted but not consumed",
+      "note": "psm acceptance != sensor path execution; serial COM3 path cannot set psm settings; in-camera RAW video already closed (encoder absent)",
+      "serial_path_feasibility": "FEASIBLE-CLASS (2026-12-12 offline, docs/33): photo pipeline carries sRawBitInfo{eStillSensorMode,eStillFinalOutputRawBitSize,ePpmWriteBitSize,ePpmWriteRawCompress} + 14BIT enum; postboot5 psm menu template has raw_bit_12/raw_bit_14 items (enable-gated); CMOS native 14bit ADC (IMX410 family, S5 same HW ships 14bit). COM3 RAM-write route viable via decision-gate patch (Route A). Main risk: 14bit still readout doubles ES readout time (S9 has no mechanical shutter).",
+      "resolution": "v1/v2b/v3 改代码决策门全 12-bit（FAIL_NO_EFFECT_ON_SENSOR_PATH）；改走 still_drv_table[1] + still_bit_table[1]/[3] + GetStillFinalOutputRawBitSize（4 qword）后真机实拍 tag10=14 / peak=16383 / >4095 像素 1.23M / 暗部无补零空洞 → PASS。证明位深由 sensor mode 表项属性决定，代码门仅为请求值。",
+      "verified_at": "2026-12-15",
+      "module": "已过实拍/S14_raw14bit_photo/"
+    }
+  ],
+  "version_notes": "v1.5.0 (2026-12-15): S14_raw14bit_photo 由 FAIL_NO_EFFECT_ON_SENSOR_PATH 改判 PASS_SENSOR_PATH_14BIT —— 改走 sensor mode 数据表路径（4 qword）真机实拍确认真 14-bit RAW；模块归档于 已过实拍/S14_raw14bit_photo/。\nv1.6.0 (2026-12-15): 静态画质 5 组升格为已过实拍 —— still_sharp_heo / still_ltm_micro / still_chroma_rec / still_jpeg_q97 / still_jpeg_dezz（共 77 qword），真机实拍确认。这 5 组源数据是 32 位半字 edit，单半字 qword 必须用 ed 半字写，两半都覆盖的 qword 才固化 eq。模块归档于 已过实拍/still_*/。\nv1.7.0 (2026-12-15): ① 蓝牙闪光灯归档为 已过实拍/bt_flash/（作者 @blink1xxxx1，[wlxz-v/lumix-s9-mod PR #4](https://github.com/wlxz-v/lumix-s9-mod/pull/4) tools/bt_flash；作者称已完成实拍，本仓无独立证据；效果自观），三份规格 adi_ttl / ble_flash / bt_gatt 另记于本文件 author_claimed_archived_stages，不计入 verified_pass_stages；② 五个静态模块 still_sharp_heo / still_ltm_micro / still_chroma_rec / still_jpeg_q97 / still_jpeg_dezz 的 summary 标注「效果自观」；S14_raw14bit_photo 已实测，不标注。 \nv1.8.0 (2026-12-15): 激活器整体升级并同步 GitHub —— dist/web 重写为 schema 11 双语单页：已过实拍 24 个目录映射为功能激活 11（ProRes 菜单/0% NR/14-bit RAW/五组静态画质/两种蓝牙闪光灯静态补丁）与视频制式 14（3K Open Gate/6K-4K CinemaScope/HFR/H.264 4:2:2 及归档辅助层）；首页 ENGLISH/中文 一键整页切换并持久化；S14_raw14bit_photo 实测不标效果自观，still_* 与 bt_flash_* 静态补丁保留效果自观，bt_flash_gatt 动态 GATT 不生成静态计划。新增 tools/archive_cli.py 统一 CLI 与双语 S9_INJECT.bat，网页/批处理/启动脚本共用 payload.js；更新根 README、网页 README 与各平台启动器提示；离线校验 25 模块 1601 条写操作，无头浏览器实测中英切换与全部安装按钮。",
+  "author_claimed_archived_stages": [
+    {
+      "archive": "已过实拍/bt_flash",
+      "stage_id": "bt_flash_adi_ttl",
+      "author": "@blink1xxxx1",
+      "author_url": "https://github.com/blink1xxxx1",
+      "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+      "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+      "tool": "已过实拍/bt_flash/bt_flash_ram.py",
+      "spec": "已过实拍/bt_flash/adi_ttl.json",
+      "status": "AUTHOR_CLAIMED_PASS",
+      "evidence": "提交作者 @blink1xxxx1 称已完成实拍（本仓无独立实拍证据文件）",
+      "summary": "0ms 零延迟 ADI（距离 + 曝光）自动 TTL 快门钩子；效果自观"
+    },
+    {
+      "archive": "已过实拍/bt_flash",
+      "stage_id": "bt_flash_ble_fixed",
+      "author": "@blink1xxxx1",
+      "author_url": "https://github.com/blink1xxxx1",
+      "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+      "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+      "tool": "已过实拍/bt_flash/bt_flash_ram.py",
+      "spec": "已过实拍/bt_flash/ble_flash.json",
+      "status": "AUTHOR_CLAIMED_PASS",
+      "evidence": "提交作者 @blink1xxxx1 称已完成实拍（本仓无独立实拍证据文件）",
+      "summary": "固定功率快门→BLE 触发同步钩（56 B 最小版）；效果自观"
+    },
+    {
+      "archive": "已过实拍/bt_flash",
+      "stage_id": "bt_flash_gatt",
+      "author": "@blink1xxxx1",
+      "author_url": "https://github.com/blink1xxxx1",
+      "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+      "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+      "tool": "已过实拍/bt_flash/bt_flash_ram.py",
+      "spec": "已过实拍/bt_flash/bt_gatt.json",
+      "status": "AUTHOR_CLAIMED_PASS",
+      "evidence": "提交作者 @blink1xxxx1 称已完成实拍（本仓无独立实拍证据文件）",
+      "summary": "机身 /usr/pvc/bin/bt 活体热补丁（BLE GATT 客户端 968 B payload）；效果自观"
     }
   ]
 }

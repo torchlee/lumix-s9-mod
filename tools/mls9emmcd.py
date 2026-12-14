@@ -40,7 +40,7 @@ DIR_MAGICLUMIX = r"D:\DSH\work\magiclumix"
 PAYLOAD_DIR = os.path.join(DIR_MAGICLUMIX, "11_载荷_PAYLOADS")
 FIRMWARE_DIR = os.path.join(DIR_MAGICLUMIX, "20_固件数据_FIRMWARE")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DIST_DIR = os.path.join(ROOT, "dist_emmc")
+DIST_DIR = os.path.join(ROOT, "dist/emmc")
 
 DEPOSIT_BASE = 0x11E5AA2D0          # P06 解压输出末尾 = 0x11C336000 + 36127440
 DEPOSIT_SIZE = 0x770                # 1904

@@ -1,3 +1,18 @@
+## 2026-12-15 · v1.8.0 双语激活器 + 已过实拍两类归档上线
+
+- **网页激活器重写为 schema 11 双语单页**（`dist/web/`）：首页右上角 ENGLISH/中文 一键切换整页标题、分组、25 个模块名称与描述、按钮、提示、日志，语言写入 `localStorage`。保留成熟 WebUSB/WebSerial/安卓 CDC-ACM 传输栈，替换旧 ProRes-only 四步界面。
+- **已过实拍按两类展示**：功能激活 11（ProRes 43+42 菜单、Bank-7、真 0% NR/锐化、S14 真 14-bit RAW、五组静态画质、蓝牙闪光灯 ADI TTL 与 BLE 固定功率）与视频制式 14（3K Open Gate、CinemaScope、HFR、H.264 4:2:2 及归档辅助层）。载荷直接由 `tools/webgen/_emit_payload.py` 从模块 JSON 生成，共 25 个可执行条目 / 1601 条写操作。
+- **标注规则**：`S14_raw14bit_photo` 已实测确认，不标「效果自观」；五个 `still_*` 与 `bt_flash_*` 两个静态补丁标注「效果自观」；`bt_flash_gatt` 为现场动态 GATT，无静态写入计划。蓝牙条目按作者自述归档，不计入本仓独立 PASS 阶段。
+- **统一入口**：新增 `tools/archive_cli.py`（list / plan / install / dry-run / 双语 / 串口身份校验 / 整段回读）；`S9_INJECT.bat` 重写为双语菜单批处理；四平台网页启动器提示同步。网页、CLI 与批处理共用 `dist/web/payload.js`。
+- **文档与测试**：根 README、`dist/web/README.md`、manifest v1.8.0 同步；新增 `tools/webgen/test_payload.js` 离线校验全部计划，新增 `test_browser.js` 无头浏览器实测中英整页切换与 25 个模块安装 UI；重建 `dist/s9_web_bundle.zip`。
+
+## 2026-12-13 · S14 v3 真机判定: FAIL_NO_EFFECT_ON_SENSOR_PATH；读出位深定性为 sensor mode 属性
+
+- v3 单点补丁 (0x11C84E24C and w1,#0xf -> movz w1,#4, 位深决策函数 0x11C84E230 全链返回 14) 真机注入并回读 PATCHED, 在场期间拍 6 张 RW2 (P1057952-57): rawpy max=4095、IFD0 tag10=12、无 14bit 量级 —— 判定 FAIL_NO_EFFECT_ON_SENSOR_PATH。
+- 消费链闭环: 0x11CBE8FD4 (拍照请求) -> 0x11C84E230 -> 0x11CC2B8D0 转换 (表 @0x11E3E1320, 14->enum3 合法), 枚举正确进下游, 但照片仍 12bit。
+- 定性结论: 两条已改决策函数 (0x11C83A4A0 / 0x11C84E230) 只产请求值/元数据值; 传感器实际读出位深由 eSensorMode 表项属性决定, 请求 14 不改变读出模式。社区"同样技术手段开 14bit RAW"按现有证据不成立 (无 RW2 佐证 + 三级补丁均无读出效果)。
+- mlraw14.py v3 profile、docs/36、manifest 与 docs/23 已同步。
+
 ## 2026-12-10 · rec_test 全表实机遍历：25 项仅 1 项真接口（Track F 拍照路线纠偏）
 
 - **全表遍历**：USB 服务模式（`04DA:2370` → RAM 字 9340=1 → 拔插 → COM3 / HJ Shell v0.02）下逐条发送 `rec_test 1..25`，每条统一 2 次空行同步 + 8–12 s drain，排除回显延迟误判。
@@ -201,6 +216,17 @@ WebUSB 的过滤器就匹配不上，Chrome 直接把弹窗内容过滤成空，
 `dist_web/index.html` 重新内联（63881 字节），`dist_s9_web.zip` 同步；`docs/08` 补充 `FFFE` 情形说明。
 
 ---
+
+## [v1.4.2] - 2026-12-12
+
+### S1_nr0_full 拍照花屏修复：SPNR 拆组 + photo_safe 分档
+
+- **现象**：真机实测 S1_nr0_full 补丁态拍照（静态）花屏；视频此前 PASS —— 拍照路径从未被验收。
+- **静态根因**（P06 反汇编，docs/31）：28 点中唯一能造成结构破坏的是 SPNR0/1（0x11D37D110/0x11D37D11C）——改写传给共享打包助手 0x11D3E48A0 的模式字节；该 helper 被视频与照片两条管线共用，照片流程按错误布局填 SPNR 寄存器区即花屏。其余 26 点仅写零值/关使能位。
+- **修复**：`mlnr0_v2.py` 将 SPNR0/1 拆出为独立 `spnr` 组（`tdnr` 相应缩为 5 点），新增 `photo_safe`（18 点，tdnr+nr2d+chroma）；`full`/`nr` 行为与历史完全一致。selftest 28/28 PASS。
+- **验收流程**：restore full → install photo_safe → 切 Photo Style → 拍静态 3 张 + 视频复核；仍花屏则升级二分 3DNR_Weight_Max。
+- **文档**：新增 docs/31；docs/03 profile 表与故障排查表同步。
+- **教训**：共享打包助手是视频/拍照公共下游，ISP 补丁必须按消费管线分档验收；验收矩阵今后必须含拍照载体。
 
 ## [v1.7.1] - 2026-12-08
 

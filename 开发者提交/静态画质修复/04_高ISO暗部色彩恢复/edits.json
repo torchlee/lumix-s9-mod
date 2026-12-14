@@ -1,0 +1,26 @@
+{
+  "name": "still_fix_04_高_ISO_暗部色彩恢复",
+  "target_model": "DC-S9",
+  "target_fw": "0210",
+  "feature_id": "04",
+  "feature_title": "高 ISO 暗部色彩恢复",
+  "source_pack": "still_master_leica_v2_1",
+  "description": "关闭 R2Y_ChromaSupp_Setup 与 R2Y_ChromaSupp_Tune（2 条）。",
+  "post_action": "拔掉 USB 线切换一次照片风格重载 R2Y/LTM，即享 100% 对称无分块超精细 Q97 JPG + 真 14-bit RAW",
+  "edits": [
+    {
+      "va": "0x11D3DC4BC",
+      "kind": "arm64",
+      "expected": "0x33000047",
+      "patched": "0x121F78E7",
+      "note": "R2Y_ChromaSupp_Setup_OFF: bfxil w7,w2,#0,#1 -> and w7,w7,#0xfffffffe"
+    },
+    {
+      "va": "0x11D3DC6C8",
+      "kind": "arm64",
+      "expected": "0x33000062",
+      "patched": "0xD503201F",
+      "note": "R2Y_ChromaSupp_Tune_OFF: bfxil w2,w3,#0,#1 -> nop"
+    }
+  ]
+}

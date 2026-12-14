@@ -30,7 +30,7 @@ mls9keep.py — S9「长效保持」载荷生成器（suspend-to-RAM 快照）
 
 用法
 ----
-    python mls9keep.py build            生成 dist_keep/
+    python mls9keep.py build            生成 dist/keep/
     python mls9keep.py verify           逐字节核对快照与期望补丁
     python mls9keep.py selftest         unicorn 仿真 boot 段
     python mls9keep.py txt             生成文本脚本版
@@ -724,7 +724,7 @@ def build_chain_installers(imgs: bytes) -> Dict[str, bytes]:
 STAGE_PROBE = "p1_probe"
 STAGE_SNAPSHOT = "p2_snapshot"
 
-DIST_CLOSURE = os.path.join(ROOT, "dist_g5")
+DIST_CLOSURE = os.path.join(ROOT, "dist/g5")
 
 
 def _write(path: str, blob: bytes) -> str:
@@ -859,7 +859,7 @@ def cmd_backup(a) -> int:
     两段可注入的 ARM64 机器码十六进制，配合 s9direct.py 的 RAM 写入 + call
     使用（与 install-N 的 writer 同一套路）。
     """
-    out = os.path.join(ROOT, "dist_g5", "rollback")
+    out = os.path.join(ROOT, "dist/g5", "rollback")
     os.makedirs(out, exist_ok=True)
     lines = []
     lines.append("# eMMC 扇区备份 / 回滚桩（ARM64，call 方式注入）")
@@ -906,7 +906,7 @@ def cmd_backup(a) -> int:
 
 
 # ---------------------------------------------------------------- CLI
-DIST = os.path.join(ROOT, "dist_keep")
+DIST = os.path.join(ROOT, "dist/keep")
 
 
 def cmd_build(a):
@@ -935,7 +935,7 @@ def cmd_build(a):
     scr.echo("KEEP-END")
     with open(os.path.join(DIST, "S9KEEP.TXT"), "wb") as f:
         f.write(scr.text())
-    print("dist_keep/")
+    print("dist/keep/")
     print("  %-14s %6d B  %d records" % (KEEP_NAME, len(keep), len(records)))
     print("  %-14s %6d B" % ("bootdeposit.bin", len(imgs)))
     print("  %-14s %6d B  %d lines" % ("S9KEEP.TXT", len(scr.text()), len(scr)))

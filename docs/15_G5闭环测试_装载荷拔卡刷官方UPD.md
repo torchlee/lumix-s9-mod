@@ -29,7 +29,7 @@ python -X utf8 tools/mls9keep.py p1
 python -X utf8 tools/mls9keep.py p2
 python -X utf8 tools/mls9keep.py g5        # 判定清单
 python -X utf8 tools/mls9keep.py sectors   # 回滚扇区表
-python -X utf8 tools/mls9keep.py backup    # dist_g5/rollback/sector_plan.txt
+python -X utf8 tools/mls9keep.py backup    # dist/g5/rollback/sector_plan.txt
 python -X utf8 tools/mls9keep.py stage --stage p1_probe --to D:/DSH/work/s9g5/P1
 python -X utf8 tools/mls9keep.py stage --stage p2_snapshot --to D:/DSH/work/s9g5/P2
 ```
@@ -135,7 +135,7 @@ python -X utf8 tools/mls9keep.py sectors   # 7 个扇区的期望值
 
 ### 6.1 备份（装机前必做）
 
-`mls9keep.py backup` 生成的 `dist_g5/rollback/sector_plan.txt` 是读取计划：用 `emmc_read = 0x11CB45340(offset, buf, len)` 把 7 个扇区读进 `0x11E5AB400` 起（共 3584B），再用 `dq` 通道抓到电脑存盘。
+`mls9keep.py backup` 生成的 `dist/g5/rollback/sector_plan.txt` 是读取计划：用 `emmc_read = 0x11CB45340(offset, buf, len)` 把 7 个扇区读进 `0x11E5AB400` 起（共 3584B），再用 `dq` 通道抓到电脑存盘。
 
 七个扇区：
 

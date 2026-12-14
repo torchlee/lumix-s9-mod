@@ -1,0 +1,127 @@
+{
+  "id": "bt_flash_adi_ttl",
+  "name": "蓝牙闪光灯 · 0ms 零延迟 ADI 自动 TTL 快门钩子（距离 + 曝光）",
+  "note": "400 B ARM64 trampoline @ 0x11E5B4C00 + 64 B telemetry @ 0x11E5B4F00 + 32 B EXP2 LUT @ 0x11E5B4F40；挂钩 P06 0x11CBFF970（原 b 0x11CC29700）；读 p_cur / Tv / Av / Sv / Bv 实时算 bright_pct，经共享 BLE 邮箱 0x10169F100 触发单次闪光；效果自观",
+  "summary": "0ms 零延迟 ADI（距离 + 曝光）自动 TTL 闪光快门钩子；效果自观",
+  "firmware": "DC-S9 MC8259 FW 0210",
+  "track": "Track BT-Flash / 蓝牙闪光灯",
+  "risk": 3,
+  "flags": [
+    "bluetooth",
+    "needs_ble_lamp",
+    "effect_self_observe"
+  ],
+  "order": [
+    "fw"
+  ],
+  "provenance": {
+    "author": "@blink1xxxx1",
+    "author_url": "https://github.com/blink1xxxx1",
+    "source_pr": "wlxz-v/lumix-s9-mod#4 (tools/bt_flash)",
+    "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+    "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+    "source": "开发者提交/蓝牙闪光灯/bt_flash/hook_shutter_adi_ttl.py",
+    "extracted_by": "tools/_gen_bt_flash.py（2026-12-15 归档）",
+    "verified_offline": "钩子 trampoline/telemetry/LUT 由 keystone/struct 现场重组装，与归档 bin 的 sha256 逐一相符；7 组 Unicorn ARM64 单元测试全过（docs_31_原始PR说明.md §3.3/§4）",
+    "on_camera": "提交作者 @blink1xxxx1 称已完成实拍（本仓未见独立实拍证据文件，归档依据为作者声明）；效果自观",
+    "effect_note": "效果自观"
+  },
+  "semantics": {
+    "purpose": "机身内置蓝牙直连外置 BLE LED 闪光灯：原生实体快门在 0x11CBFF970 被劫持到 RAM 跳板，<2 µs 算光并写共享邮箱；无手机、无遥控器、无热靴引闪器；零 RTOS 休眠、零预闪、单次 BLE 指令",
+    "formula": "exp_ev = clamp((Tv_still - 1451) + Av_still - Sv_still + fec_bias, 0, 2560); bright_pct = clamp(cal_k * 2^(exp_ev/256) / clamp(p_cur, 100, 8000)^2, 15, 100)",
+    "ambient_fill": "Ev_still = Tv + Av - Sv；Bv >= Ev_still 时 bright_pct >>= 2；Bv >= Ev_still - 256 时 >>= 1",
+    "defaults": {
+      "cal_k": 140000,
+      "fec_q8": 0,
+      "main_ms": 200,
+      "exp2_lut": [
+        256,
+        267,
+        279,
+        292,
+        304,
+        318,
+        332,
+        347,
+        362,
+        378,
+        395,
+        412,
+        431,
+        450,
+        470,
+        490
+      ]
+    },
+    "registers": {
+      "HOOK_VA": "0x11cbff970",
+      "ORIG_VA": "0x11cc29700",
+      "TRAMP_VA": "0x11e5b4c00",
+      "TELEM_VA": "0x11e5b4f00",
+      "LUT_VA": "0x11e5b4f40",
+      "MAILBOX_VA": "0x10169f100",
+      "PCUR_VA": "0x1166fe630",
+      "PINF_VA": "0x1166fe7e4",
+      "BV_VA": "0x1162274b8",
+      "TV_VA": "0x1162e5246",
+      "AV_VA": "0x1162e5250",
+      "SV_VA": "0x1162e529e"
+    },
+    "mailbox": {
+      "magic": "0x5339464C ('S9FL')",
+      "state_ready_armed": 4,
+      "trigger_seq_off": "0x0C",
+      "bright_pct_off": "0x14",
+      "pulse_ms_off": "0x18"
+    },
+    "cli": {
+      "--test": "Capstone 反汇编 + 7 组 Unicorn 单元测试",
+      "--fec EV": "在线改 fec_bias",
+      "--cal N": "在线改 cal_k",
+      "--status": "读 0x11E5B4F00 遥测",
+      "--restore": "写回原厂 BL"
+    },
+    "effect_note": "效果自观",
+    "known_notes": [
+      "DEFAULT_CAL_K=140000（代码实际值）；--cal 的 argparse help 仍写 default 10000，以代码常量为准",
+      "DEFAULT_FEC_Q8=0（0.00 EV）；7 组单测都显式传 fec=-179（-0.70 EV），默认路径未单独入测",
+      "文件头注释里的 0x11E5B4800 / 0x11E5B4B00 是旧地址；实际常量 TRAMP_VA=0x11E5B4C00 / TELEM_VA=0x11E5B4F00",
+      "三套 hook 的写路径未见 ic iallu/ic ivau 清 I-cache（历史复核意见，见 开发者提交/PR4_复核结论.md）"
+    ],
+    "restore": "eq 写 0x11CBFF970 低 32 位回原厂 BL 0x9400A764；RAM-only，断电即复原"
+  },
+  "qwords": [
+    {
+      "va": "0x11cbff970",
+      "part": "P06",
+      "name": "adi_ttl_shutter_hook_bl",
+      "width": 32,
+      "stock_word": "0x9400A764",
+      "patch_word": "0x9466D4A4",
+      "desc": "0x11CBFF970 低 32 位：bl 0x11CC29700 → bl 0x11E5B4C00（高 32 位原样保留，只写低字）"
+    }
+  ],
+  "blobs": [
+    {
+      "name": "adi_tramp",
+      "va": "0x11e5b4c00",
+      "size": 400,
+      "file": "adi_ttl_tramp.bin",
+      "sha256": "4356ef88893ed5425aeadf4d7b1809d24c18317a86b3d62e9e08f4ccfc31f977"
+    },
+    {
+      "name": "adi_telem_init",
+      "va": "0x11e5b4f00",
+      "size": 64,
+      "file": "adi_ttl_telem.bin",
+      "sha256": "91a7300b418711f7c1129784e14acbfa884e751a084ca369c2f59faada56905a"
+    },
+    {
+      "name": "adi_exp2_lut",
+      "va": "0x11e5b4f40",
+      "size": 32,
+      "file": "adi_ttl_lut.bin",
+      "sha256": "0b075fdae80fff7431d1ad4f9db73bb4221f8d94abcfff546947052b4697b69b"
+    }
+  ]
+}

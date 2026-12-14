@@ -1,15 +1,16 @@
 @echo off
 chcp 65001 >nul 2>&1
 setlocal EnableDelayedExpansion
-title LUMIX DC-S9 网页激活器 · 本地启动器
+title LUMIX DC-S9 已过实拍模块激活器 · Local launcher
 cd /d "%~dp0"
 
 echo.
 echo  ============================================================
-echo    LUMIX DC-S9 (FW 0210)  ProRes 422 / 原生菜单  网页激活器
+echo    LUMIX DC-S9 (FW 0210)  已过实拍模块激活器 · Verified Module Activator
 echo  ============================================================
 echo.
 echo   这个窗口必须保持打开。关掉它，网页里的按钮就全部失效。
+ Keep this window open. Pages: 功能激活 Feature activation / 视频制式 Video formats. 首页点 ENGLISH 切换整页英文。
 echo.
 
 set "PORT=8731"
@@ -41,10 +42,10 @@ rem ---- 起服务 ----
 set "SCHEME=http"
 if defined PY (
   echo  [3/3] 启动本地服务 http://127.0.0.1:%PORT%/
-  start "S9-WEB-SERVER" /min cmd /c "cd /d \"%~dp0dist_web\" && !PY! -m http.server %PORT% --bind 127.0.0.1"
+  start "S9-WEB-SERVER" /min cmd /c "cd /d \"%~dp0dist\web\" && !PY! -m http.server %PORT% --bind 127.0.0.1"
 ) else (
   echo  [3/3] 用 PowerShell 起本地服务 http://127.0.0.1:%PORT%/
-  start "S9-WEB-SERVER" /min powershell -NoProfile -WindowStyle Hidden -Command "$l=New-Object Net.HttpListener;$l.Prefixes.Add('http://127.0.0.1:%PORT%/');$l.Start();$r='%~dp0dist_web';while($l.IsListening){$c=$l.GetContext();$p=$c.Request.Url.LocalPath.TrimStart('/');if($p -eq ''){$p='index.html'};$f=Join-Path $r $p;if(Test-Path $f){$b=[IO.File]::ReadAllBytes($f);$c.Response.ContentType=if($p -match '\.js$'){'application/javascript'}elseif($p -match '\.css$'){'text/css'}else{'text/html; charset=utf-8'};$c.Response.OutputStream.Write($b,0,$b.Length)}else{$c.Response.StatusCode=404};$c.Response.Close()}"
+  start "S9-WEB-SERVER" /min powershell -NoProfile -WindowStyle Hidden -Command "$l=New-Object Net.HttpListener;$l.Prefixes.Add('http://127.0.0.1:%PORT%/');$l.Start();$r='%~dp0dist\web';while($l.IsListening){$c=$l.GetContext();$p=$c.Request.Url.LocalPath.TrimStart('/');if($p -eq ''){$p='index.html'};$f=Join-Path $r $p;if(Test-Path $f){$b=[IO.File]::ReadAllBytes($f);$c.Response.ContentType=if($p -match '\.js$'){'application/javascript'}elseif($p -match '\.css$'){'text/css'}else{'text/html; charset=utf-8'};$c.Response.OutputStream.Write($b,0,$b.Length)}else{$c.Response.StatusCode=404};$c.Response.Close()}"
 )
 
 echo.

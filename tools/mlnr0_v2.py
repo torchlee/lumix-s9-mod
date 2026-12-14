@@ -49,8 +49,8 @@ SITES = [
     # --- 2. pq_3dnr 权重表读入口钳至最大 0x7FF (不碰 eep_fix) ---
     ("3DNR_Weight_Max",       "tdnr",   0x11CB58024, 0x12001C00, 0x52800000, "and w0, w0, #0xff",    "mov w0, #0"),
     # --- 3. 3DNR 模块内独立空间降噪 SPNR0/SPNR1 (+0x680 / +0x700) ---
-    ("3DNR_SPNR0_OFF",        "tdnr",   0x11D37D110, 0x39400042, 0x52800002, "ldrb w2, [x2]",        "mov w2, #0"),
-    ("3DNR_SPNR1_OFF",        "tdnr",   0x11D37D11C, 0x39400662, 0x52800002, "ldrb w2, [x19, #1]",   "mov w2, #0"),
+    ("3DNR_SPNR0_OFF",        "spnr",   0x11D37D110, 0x39400042, 0x52800002, "ldrb w2, [x2]",        "mov w2, #0"),
+    ("3DNR_SPNR1_OFF",        "spnr",   0x11D37D11C, 0x39400662, 0x52800002, "ldrb w2, [x19, #1]",   "mov w2, #0"),
     # --- 4. R2Y 2D 亮度 NR (+0x2F00) & 边缘平滑 EdgeNR/EGSM (+0x2F40) ---
     ("R2Y_YNR_OFF",           "nr2d",   0x11D3D9F18, 0xB92F0003, 0xB92F001F, "str w3, [x0, #0x2f00]", "str wzr, [x0, #0x2f00]"),
     ("R2Y_EdgeNR_OFF",        "nr2d",   0x11D3DA060, 0x39400023, 0x52800003, "ldrb w3, [x1]",        "mov w3, #0"),
@@ -81,12 +81,14 @@ SITES = [
 ]
 
 PROFILES = {
-    "full":    {"tdnr", "nr2d", "sharp", "chroma"},
-    "nr":      {"tdnr", "nr2d", "chroma"},
-    "sharp":   {"sharp"},
-    "tdnr":    {"tdnr"},
-    "chroma":  {"chroma"},
-    "minimal": {"tdnr", "nr2d"},
+    "full":        {"tdnr", "nr2d", "sharp", "chroma", "spnr"},   # 视频全链路 (历史行为不变)
+    "nr":          {"tdnr", "nr2d", "chroma", "spnr"},            # 视频降噪组 (历史行为不变)
+    "photo_safe":  {"tdnr", "nr2d", "chroma"},                    # 拍照安全: 不动 SPNR0/1 (27 点)
+    "sharp":       {"sharp"},
+    "tdnr":        {"tdnr"},                                      # 纯 tdnr (5 点, 不含 SPNR)
+    "spnr":        {"spnr"},                                      # 仅 SPNR0/1 (视频专用)
+    "chroma":      {"chroma"},
+    "minimal":     {"tdnr", "nr2d"},
 }
 
 

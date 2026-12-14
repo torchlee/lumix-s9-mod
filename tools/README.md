@@ -15,7 +15,8 @@
 | [`s9direct.py`](s9direct.py) | **稳定路径入口** | 串口直连注入：`list` / `selftest` / `install --pack {gates,menu,nr0,daily} --dry-run` / `mode <key>` / `status` / `restore --feature all`。逐条等回显下发，发完整段回读比对；不落 SD 卡、不依赖 `script` 解释器。web 端第 2/3 步走同一条通路 |
 | [`mls9txt.py`](mls9txt.py) | 构建器 | 把补丁编译成 shell 命令序列（`build_s0b` / `build_menu` / `build_s1` / `build_mode`），被 `s9direct.py` 与网页载荷共用，补丁字只有一份来源。`build --preset daily|menu|base --mode <key> --all` / `build --merge k1,k2`（多档合并：按地址去重、后档覆盖前档，输出 `S9_MERGE_<N>MODE_<hash>.TXT` 并打印同址冲突明细）/ `build --lowfps`（低帧 3 档）/ `build --x422`（4:2:2 十档，另出互斥合并 `S9AUTO_X422.TXT`）/ `verify` / `list`；产物写到归档目录 `archive/sd_activation/dist_txt_card/`。三套引擎（`mlmode_s9` / `mlmode_s9_lowfps_exp` / `experimental_hfr_120p_untested/tools/mlmode_s9_hfr_exp.py`）按 mode 归属自动选引擎编译 |
 | [`mlbin.py`](mlbin.py) | 容器库 | S9C1 载荷容器格式编码/解码（**已证伪，保留作历史参考**：相机 `script` 是行导向文本解释器，不认二进制容器） |
-| [`webgen/_emit_payload.py`](webgen/_emit_payload.py) | **网页载荷** | 从 `mlprores.py` / `mls9txt.py` / `mlmode_s9.py` 导出 schema 10 JSON（deflate-raw + base64），构建期逐模块校验；产物 `dist_web/payload.js` |
+| [`archive_cli.py`](archive_cli.py) | **v1.8.0 统一模块入口** | 读取 `dist/web/payload.js`（schema 11）的 25 个已过实拍模块（功能激活 11 + 视频制式 14）：`list [--en]` / `plan <id>` / `install <id> [--port COM3] [--dry-run] [--no-verify] [--en]`；离线 EEPROM/窗口/对齐校验，串口身份校验 + 回读；`S9_INJECT.bat` 调用本 CLI；`bt_flash_gatt` 动态计划不在此列 |
+| [`webgen/_emit_payload.py`](webgen/_emit_payload.py) | **网页载荷** | 从 `已过实拍/*/*.json` 生成 schema 11 双语 JSON（deflate-raw + base64，功能/视频两类，含自观标注与 14bit 例外），构建期逐模块校验；产物 `dist/web/payload.js`；配合 `_sync_inline.py`、`test_payload.js`、`test_browser.js` |
 | ~~`mls9c1.py`~~ | 旧方案（已归档） | S9C1 二进制载荷编译器，被真机证伪，移至 `archive/sd_activation/` |
 
 ## 二、量化验收分析工具（`analysis/`）
@@ -55,7 +56,23 @@
 | [`_gen_422_tables.py`](_gen_422_tables.py) | 上述表的生成器（读 P06 二进制）。重生成必须 `PYTHONIOENCODING=utf-8 python tools/_gen_422_tables.py > tools/_422_tables.py`，否则非 UTF-8 | 取证工具 |
 | [`audit_422.py`](audit_422.py) | 4:2:2 离线审计 **A1–A9**：build/compile、HEVC 区净空、可写区间+EEPROM 禁区、DESC 切片自洽、16 对齐与传感器窗、像素率包络（497.0 MP/s）、同址冲突、**A8 兄弟覆盖率**（整槽必须全改，命中率 100%）、**A9 缓冲容量**（每条 DESC 按自己几何算帧字节 vs 其 subA 池上界） | 离线门（`AUDIT PASS 10 档 / 1 警告`） |
 
-- `mls9emmcd.py` — eMMC 持久化载荷生成器（实验性）：stub/glue 自研，install-2..5 FNV 链重算；`build` 出 dist_emmc/，`selftest` 4 段含 unicorn 端到端仿真。见 docs/10。
+- `mls9emmcd.py` — eMMC 持久化载荷生成器（实验性）：stub/glue 自研，install-2..5 FNV 链重算；`build` 出 dist/emmc/，`selftest` 4 段含 unicorn 端到端仿真。见 docs/10。
 
 - `mls9keep.py` — S9 长效保持：生成 `A:\S9KEEP.DAT` 快照 + boot 阶段回放载荷，承载在 `mls9emmcd` 的 7 步 eMMC 链上。`build` / `verify` / `selftest`（7 段）。G5 闭环：`p1` 探针链 / `p2` 真链+快照 / `g5` 六条可逆性判定 / `sectors` 七个回滚扇区 / `backup` ARM64 备份桩计划 / `stage` 平铺到 U 盘。见 docs/14、docs/15。
 | `mls9upd.py` | 官方 .UPD 准备与核验（只读）：`fetch` 官网取包路径与两个坑 / `verify` magic·机型·BCD·大小·指纹 / `inspect` 列出 updater 会写哪些分区，G5 闭环前置 |
+
+---
+
+## 2026-12-15 归置说明
+
+- `tools/` 根目录只保留正式工具、活跃生成器与本 README；`__pycache__` 已清理。
+- 活跃生成器/同步器白名单（位于根目录，**不可移动或改名**，被 `已过实拍/` 归档脚本或正式引擎引用）：
+  - [`_422_tables.py`](_422_tables.py) — 自动生成的 4:2:2 表，被 `mlmode_s9_422_exp.py` import。
+  - [`_gen_422_tables.py`](_gen_422_tables.py) — `_422_tables.py` 的生成器。
+  - [`_gen_bt_flash.py`](_gen_bt_flash.py) — 生成/校验 `已过实拍/bt_flash/` 的 JSON 与 bin。
+  - [`_gen_still_stages.py`](_gen_still_stages.py) — 生成 `已过实拍/still_*` 六个静态模块。
+  - [`_sync_still_manifest.py`](_sync_still_manifest.py) — 把 `已过实拍/still_*` 同步进 `data/verified_modes_manifest.json`。
+- 116 个一次性探针 / 补丁 / 分析脚本已归拢到 [`_archive/oneoff_2026-12/`](_archive/oneoff_2026-12/)（参见该目录 README）。
+- 根目录的 4 个前端烟测脚本（`_dom_smoke2.js` / `_dqread_test.js` / `_pack_order_test.js` / `_rx_race_test.js`）已移到 [`_archive/js_smoke/`](_archive/js_smoke/)，在仓库根用 `node tools/_archive/js_smoke/_dom_smoke2.js` 仍可运行（内部读取路径已同步为 `dist/web/`）。
+- 原 `tools/webgen/_patch_cl.py`、`_dbg.json` 移到 [`_archive/webgen_dev/`](_archive/webgen_dev/)；`webgen/` 仅保留 `_emit_payload.py` 与 `_sync_inline.py`，产物目录改为 `dist/web/`。
+- 构建产物路径同步：`dist/web/`（网页）、`dist/emmc/`、`dist/keep/`、`dist/g5/`；后三者按 RAM-only 口径在 `.gitignore` 中排除，仅本地留档。

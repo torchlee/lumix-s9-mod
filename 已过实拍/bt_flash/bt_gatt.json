@@ -1,0 +1,91 @@
+{
+  "id": "bt_flash_gatt",
+  "name": "蓝牙闪光灯 · 机身 /usr/pvc/bin/bt 活体热补丁（BLE GATT 客户端 968 B payload）",
+  "note": "RAM 热补丁机身 Linux 蓝牙进程 /usr/pvc/bin/bt（Android 7 Fluoride，非 PIE 基址 0x400000）：把 968 B BLE GATT 客户端 payload 写进未使用工厂射频测试洞 0x4027E0..0x402BA8，改入口 BL / 回调表 / 1-shot printf@got.plt 拉起 s9_flash_thread，运行时按 --mac 注入目标灯 MAC；效果自观",
+  "summary": "机身蓝牙 /usr/pvc/bin/bt 活体热补丁：968 B GATT 客户端 payload + 回调表 + 1-shot GOT 钩子；效果自观",
+  "firmware": "DC-S9 MC8259 FW 0210",
+  "track": "Track BT-Flash / 蓝牙闪光灯",
+  "risk": 3,
+  "flags": [
+    "bluetooth",
+    "needs_ble_lamp",
+    "effect_self_observe"
+  ],
+  "order": [
+    "fw"
+  ],
+  "provenance": {
+    "author": "@blink1xxxx1",
+    "author_url": "https://github.com/blink1xxxx1",
+    "source_pr": "wlxz-v/lumix-s9-mod#4 (tools/bt_flash)",
+    "source_pr_url": "https://github.com/wlxz-v/lumix-s9-mod/pull/4",
+    "source_commit": "eed6470bb2e9d53f521ecbc471a5e8187e7d0012",
+    "source": "开发者提交/蓝牙闪光灯/bt_flash/hotpatch_live_bt.py + s9_bt_flash.c/.ld/.bin",
+    "extracted_by": "tools/_gen_bt_flash.py（2026-12-15 归档）",
+    "verified_offline": "payload 968 B sha256 e38024c4902d357ca817603d3c93ebfac7e87c2b24f2fed1ae3b4d827768c457；hotpatch_live_bt.py --dry-run --mac 正常输出 Patched 968 B payload；MAC 注入偏移 0x3B8/0x30C/0x310/0x320 自洽",
+    "on_camera": "提交作者 @blink1xxxx1 称已完成实拍（本仓未见独立实拍证据文件，归档依据为作者声明）；效果自观",
+    "effect_note": "效果自观"
+  },
+  "semantics": {
+    "target": "/usr/pvc/bin/bt（非 PIE ARM64 ELF，加载基址 0x400000；Android 7 Fluoride；开机由 nwa 预拉起常驻）",
+    "runtime_discovery": "hotpatch 不假设固定基址：用 RAM stub（STUB_VA/OUT_VA）扫描 0x103700000..0x10D700000 找 bt text base、COW .got.plt、.bss",
+    "payload": {
+      "rel_va": "0x27E0",
+      "sym_spawn": "0x4027e0",
+      "size": 968,
+      "file": "s9_bt_flash.bin",
+      "sha256": "e38024c4902d357ca817603d3c93ebfac7e87c2b24f2fed1ae3b4d827768c457"
+    },
+    "cave": "bt_base + 0x27E0（BtRadioLaw_* 未使用工厂射频测试函数洞，968 B）",
+    "callbacks": {
+      "open_cb": {
+        "rel_va": "0x17B90",
+        "value": "0x402ad4"
+      },
+      "close_cb": {
+        "rel_va": "0x17B98",
+        "value": "0x402b14"
+      },
+      "get_gatt_db_cb": {
+        "rel_va": "0x17C68",
+        "value": "0x402b38"
+      }
+    },
+    "entry_restore": {
+      "rel_va": "0x65A0",
+      "low_word": "0x97FFECB8",
+      "desc": "低 32 位写回 bl 0x401880"
+    },
+    "got_hook": "bt_data + 0x1F8（printf@got.plt）← SYM_SPAWN 0x4027E0（1-shot，触发后回调里恢复原厂 libc printf）；bt_bss + 0xF00/F08 清零，+0xF10 存 libc_printf",
+    "mailbox": {
+      "VA": "0x10169f100",
+      "layout": "magic/state/conn_id/trigger_seq/done_seq/bright_pct/pulse_ms/heartbeat（32 B）"
+    },
+    "mac_patch_offsets": {
+      "data": "0x3b8",
+      "cmp_lo16": "0x30c",
+      "cmp_hi16": "0x310",
+      "cmp_b45": "0x320"
+    },
+    "scanner": {
+      "STUB_VA": "0x11e5b7400",
+      "OUT_VA": "0x11e5b7500",
+      "WAIT_FNPTR": "0x11e0bc820",
+      "WAIT_STOCK": "0x11ca5b780"
+    },
+    "usage": "hotpatch_live_bt.py --port COM4 --mac AA:BB:CC:DD:EE:FF → 相机菜单点一次「蓝牙→配对」或开关蓝牙，3~5 秒自动连灯",
+    "effect_note": "效果自观",
+    "known_notes": [
+      "历史复核意见（开发者提交/PR4_复核结论.md）：s9_bt_flash.bin 与同 PR 的 s9_bt_flash.c 不是同版（0x402ae0 多写 st[3]；0xCE81 vs 0x81CE；msleep 2000/1500、600/1000 不等）；bin sha256 与 PR 一致，源码重建不出它",
+      "hotpatch_live_bt.py 无 --restore/undo 子命令，只回读 GOT 一处（历史复核意见）",
+      "bt 进程被重启（Wi-Fi 重启 / 断电 / 拨电源 OFF）后热补丁失效，需重新执行"
+    ]
+  },
+  "payload": {
+    "file": "s9_bt_flash.bin",
+    "size": 968,
+    "sha256": "e38024c4902d357ca817603d3c93ebfac7e87c2b24f2fed1ae3b4d827768c457"
+  },
+  "qwords": [],
+  "blobs": []
+}

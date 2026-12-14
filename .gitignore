@@ -18,7 +18,7 @@ tmp/
 
 # 试验分支产物与本地临时
 experimental_422_untested/__pycache__/
-dist_web/node_modules/
+dist/web/node_modules/
 *.log
 
 # Android/Gradle 构建中间产物（勿入库）
@@ -27,3 +27,14 @@ android/S9Mod/.gradle/
 android/S9Mod/app/build/
 android/S9Mod/build/
 *.apk.idsig
+
+# ---- 2026-12-15 归置：本地留档不入库 ----
+# eMMC 持久化载荷 / G5 / 长效保持实验产物（违反 RAM-only 口径，仅本地留档，永不推送）
+dist/emmc/
+dist/keep/
+dist/g5/
+# 失败实验本地档案（含 05 禁用载荷、03 一次性脚本、06 零散备份，仅本地保留）
+archive/error_attempts/
+
+# 本地无头浏览器测试档案
+.edge-cdp/
